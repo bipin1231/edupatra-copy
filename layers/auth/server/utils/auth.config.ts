@@ -9,7 +9,9 @@ import type { BetterAuthOptions } from 'better-auth'
 
 export const authConfig: BetterAuthOptions = {
   emailAndPassword: {
-    enabled: false,
+    enabled: true,
+    minPasswordLength: 8,
+    autoSignIn: true,
   },
   plugins: [
     bearer(),

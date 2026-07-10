@@ -3,28 +3,57 @@ import type { MiddlewareContext, MiddlewareOptions, User } from 'better-auth'
 
 type Ctx = MiddlewareContext<MiddlewareOptions>
 
-const { auth } = useRuntimeConfig()
+function getAllowedEmails() {
+  const config = useRuntimeConfig()
+  return config.auth.allowedEmails
+    ?.split(',')
+    .map(email => email.trim().toLowerCase())
+    .filter(Boolean) ?? []
+}
+
+function getAllowedDomains() {
+  const config = useRuntimeConfig()
+  return config.auth.allowedDomains
+    ?.split(',')
+    .map(domain => domain.trim())
+    .filter(Boolean) ?? []
+}
 
 export const allowDomains = (ctx: Ctx) => {
-  const signupPaths = ['/sign-up/email', '/sign-in/magic-link']
-  if (signupPaths.includes(ctx.path)) {
-    const allowedDomains = auth.allowedDomains?.split(',') || []
-    if (!allowedDomains.includes('*') && !allowedDomains.some(domain => ctx.body?.email.endsWith(`@${domain}`))) {
-      throw new APIError('BAD_REQUEST', {
-        message: 'You are not authorized to log in with this email.',
-      })
-    }
+  const signupPaths = ['/sign-up/email', '/sign-in/email', '/sign-in/magic-link']
+  if (!signupPaths.includes(ctx.path)) {
+    return
+  }
+
+  const allowedDomains = getAllowedDomains()
+  if (allowedDomains.length === 0 || allowedDomains.includes('*')) {
+    return
+  }
+
+  const email = ctx.body?.email?.trim().toLowerCase()
+  if (!email || !allowedDomains.some(domain => email.endsWith(`@${domain.toLowerCase()}`))) {
+    throw new APIError('BAD_REQUEST', {
+      message: 'You are not authorized to log in with this email.',
+    })
   }
 }
 
 export const allowEmails = (ctx: Ctx) => {
-  const signupPaths = ['/sign-up/email', '/sign-in/magic-link']
-  if (signupPaths.includes(ctx.path)) {
-    const allowedEmails = auth.allowedEmails?.split(',') || []
-    if (!allowedEmails.includes('*') && !allowedEmails.includes(ctx.body?.email))
-      throw new APIError('BAD_REQUEST', {
-        message: 'You are not authorized to log in with this email.',
-      })
+  const signupPaths = ['/sign-up/email', '/sign-in/email', '/sign-in/magic-link']
+  if (!signupPaths.includes(ctx.path)) {
+    return
+  }
+
+  const allowedEmails = getAllowedEmails()
+  if (allowedEmails.length === 0 || allowedEmails.includes('*')) {
+    return
+  }
+
+  const email = ctx.body?.email?.trim().toLowerCase()
+  if (!email || !allowedEmails.includes(email)) {
+    throw new APIError('BAD_REQUEST', {
+      message: 'You are not authorized to log in with this email.',
+    })
   }
 }
 

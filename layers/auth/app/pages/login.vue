@@ -1,11 +1,10 @@
 <template>
-  <div class="min-h-[60vh] flex items-center justify-center px-4">
-    <MagicLinkLogin />
-  </div>
+  <AuthLogin />
 </template>
 
 <script setup lang="ts">
 definePageMeta({
+  layout: 'login',
   auth: {
     only: 'guest',
   },

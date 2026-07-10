@@ -19,11 +19,8 @@ export default defineNuxtPlugin(() => {
       slug: ['title'],
     },
     formFields: ['title', 'slug', 'content',
-      // {
-      //   name: '___authors___authorId',
-      //   type: 'relation-many',
-      // },
-      'headerImage', 'featureImageSource', 'featureImage', 'generateExcerpt', 'excerpt', 'published', 'publishedAt'],
+      'headerImage', 'featureImageSource', 'featureImage', 'generateExcerpt', 'excerpt',
+      'published', 'publishedAt', 'pinned', 'hideAuthorName', 'authorId'],
     fields: [
       {
         name: 'content',
@@ -68,6 +65,24 @@ export default defineNuxtPlugin(() => {
       },
       {
         name: 'publishedAt',
+        fieldAttrs: {
+          class: 'md:w-1/2',
+        },
+      },
+      {
+        name: 'pinned',
+        fieldAttrs: {
+          class: 'md:w-1/2',
+        },
+      },
+      {
+        name: 'hideAuthorName',
+        fieldAttrs: {
+          class: 'md:w-1/2',
+        },
+      },
+      {
+        name: 'authorId',
         fieldAttrs: {
           class: 'md:w-1/2',
         },

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="w-full max-w-md border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"
+    class="w-full max-w-md border-0 bg-transparent p-0 shadow-none dark:bg-transparent text-neutral-900 dark:text-neutral-100"
   >
     <form
       v-if="sent"

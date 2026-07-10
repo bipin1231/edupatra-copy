@@ -14,6 +14,9 @@
     "db:generate": "pnpm db:drizzle generate",
     "db:migrate": "pnpm db:drizzle migrate",
     "db:migrate:d1": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:django": "tsx --tsconfig ./.nuxt/tsconfig.server.json scripts/migrate-django-data.ts",
+    "db:create-admin": "tsx --tsconfig ./.nuxt/tsconfig.server.json scripts/create-admin-user.ts",
+    "test": "vitest run",
     "deploy": "pnpm db:migrate:d1 && wrangler deploy"
   },
   "dependencies": {
@@ -53,6 +56,7 @@
     "tsx": "^4.23.0",
     "typescript": "^5.9.3",
     "vite": "^8.1.4",
+    "vitest": "^4.1.10",
     "wrangler": "^4.110.0"
   },
   "pnpm": {

@@ -2,8 +2,8 @@ import {
   getArticleBySlug,
   getArticleRelations,
   getRecommendedArticles,
-} from '#layers/article/server/services/articleQueries'
-import { toModernArticleDetail } from '#layers/article/server/services/articleSerializers'
+} from '~~/server/services/article/articleQueries'
+import { toModernArticleDetail } from '~~/server/services/article/articleSerializers'
 import { articlesToCategories } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
 

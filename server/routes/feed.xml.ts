@@ -1,4 +1,4 @@
-import { getPublishedArticlesQuery } from '#layers/article/server/services/articleQueries'
+import { getPublishedArticlesQuery } from '~~/server/services/article/articleQueries'
 import { resolveArticleUrl } from '#layers/base/server/utils/excerpt'
 import { stripHtml } from '#layers/base/server/utils/excerpt'
 

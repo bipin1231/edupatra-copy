@@ -1,4 +1,4 @@
-import { getCartoonsQuery, getCartoonBySlug, toCartoonListItem, toCartoonDetail } from '#layers/cartoon/server/services/cartoonQueries'
+import { getCartoonsQuery, getCartoonBySlug, toCartoonListItem, toCartoonDetail } from '~~/server/services/cartoon/cartoonQueries'
 
 export default defineEventHandler(async () => {
   const db = useDb()

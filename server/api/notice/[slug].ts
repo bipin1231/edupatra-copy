@@ -1,5 +1,5 @@
-import { getNoticeBySlug, getNoticeRelations } from '#layers/notice/server/services/noticeQueries'
-import { toNoticeDetail } from '#layers/notice/server/services/noticeSerializers'
+import { getNoticeBySlug, getNoticeRelations } from '~~/server/services/notice/noticeQueries'
+import { toNoticeDetail } from '~~/server/services/notice/noticeSerializers'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')

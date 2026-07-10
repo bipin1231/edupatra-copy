@@ -1,5 +1,5 @@
-import { getPublishedNoticesQuery } from '#layers/notice/server/services/noticeQueries'
-import { toModernNoticeListItem } from '#layers/notice/server/services/noticeSerializers'
+import { getPublishedNoticesQuery } from '~~/server/services/notice/noticeQueries'
+import { toModernNoticeListItem } from '~~/server/services/notice/noticeSerializers'
 
 export default defineEventHandler(async (event) => {
   const db = useDb()

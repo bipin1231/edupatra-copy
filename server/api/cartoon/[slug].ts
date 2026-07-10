@@ -1,4 +1,4 @@
-import { getCartoonBySlug, toCartoonDetail } from '#layers/cartoon/server/services/cartoonQueries'
+import { getCartoonBySlug, toCartoonDetail } from '~~/server/services/cartoon/cartoonQueries'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')

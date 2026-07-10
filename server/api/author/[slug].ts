@@ -1,7 +1,7 @@
 import { authors } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
-import { getArticlesByAuthorSlugQuery } from '#layers/article/server/services/articleQueries'
-import { toModernArticleListItem } from '#layers/article/server/services/articleSerializers'
+import { getArticlesByAuthorSlugQuery } from '~~/server/services/article/articleQueries'
+import { toModernArticleListItem } from '~~/server/services/article/articleSerializers'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')

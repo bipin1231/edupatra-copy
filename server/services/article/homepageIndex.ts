@@ -1,21 +1,11 @@
 import type { DbType } from '#layers/base/server/utils/db'
 import { siteSettings, siteSettingsToTrendingTags, tags } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
-import {
-  getArticlesByCategorySlug,
-  getArticlesByTagId,
-  getLatestArticles,
-  getPinnedArticles,
-} from '#layers/article/server/services/articleQueries'
-import {
-  toArticleAgo,
-  toArticleEdusanjal,
-  toArticleExcerptAgo,
-  toArticleFeature,
-} from '#layers/article/server/services/articleSerializers'
-import { getLatestNotices } from '#layers/notice/server/services/noticeQueries'
-import { toNoticeHome } from '#layers/notice/server/services/noticeSerializers'
-import { getLatestCartoon, getLatestCartoonData } from '#layers/cartoon/server/services/cartoonQueries'
+import { getArticlesByCategorySlug, getArticlesByTagId, getLatestArticles, getPinnedArticles } from '~~/server/services/article/articleQueries'
+import { toArticleAgo, toArticleEdusanjal, toArticleExcerptAgo, toArticleFeature } from '~~/server/services/article/articleSerializers'
+import { getLatestNotices } from '~~/server/services/notice/noticeQueries'
+import { toNoticeHome } from '~~/server/services/notice/noticeSerializers'
+import { getLatestCartoon, getLatestCartoonData } from '~~/server/services/cartoon/cartoonQueries'
 
 async function getCurrentColumnTag(db: DbType) {
   const [settings] = await db.select().from(siteSettings).limit(1)

@@ -1,5 +1,5 @@
-import { getTrendingTags } from '#layers/article/server/services/homepageIndex'
-import { getActiveAdsBySlot } from '#layers/site/server/services/adQueries'
+import { getTrendingTags } from '~~/server/services/article/homepageIndex'
+import { getActiveAdsBySlot } from '~~/server/services/site/adQueries'
 
 export default defineEventHandler(async () => {
   const db = useDb()

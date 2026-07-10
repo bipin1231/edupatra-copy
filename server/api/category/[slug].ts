@@ -1,6 +1,6 @@
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
-import { getArticlesByCategoryIdsQuery } from '#layers/article/server/services/articleQueries'
-import { toCategoryV1, toModernArticleListItem } from '#layers/article/server/services/articleSerializers'
+import { getArticlesByCategoryIdsQuery } from '~~/server/services/article/articleQueries'
+import { toCategoryV1, toModernArticleListItem } from '~~/server/services/article/articleSerializers'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')

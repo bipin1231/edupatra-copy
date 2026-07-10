@@ -1,5 +1,5 @@
-import { getPublishedArticlesQuery } from '#layers/article/server/services/articleQueries'
-import { toModernArticleListItem } from '#layers/article/server/services/articleSerializers'
+import { getPublishedArticlesQuery } from '~~/server/services/article/articleQueries'
+import { toModernArticleListItem } from '~~/server/services/article/articleSerializers'
 
 export default defineEventHandler(async (event) => {
   const db = useDb()

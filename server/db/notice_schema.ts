@@ -1,6 +1,6 @@
 import { relations } from 'drizzle-orm'
 import { boolean, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
-import { categories, tags } from '../../article/server/schema'
+import { categories, tags } from './article_schema'
 
 export const notices = pgTable('notices', {
   id: serial().primaryKey(),

@@ -12,20 +12,20 @@ import {
   getPublishedArticlesQuery,
   getRecommendedArticles,
   searchArticlesQuery,
-} from '#layers/article/server/services/articleQueries'
+} from '~~/server/services/article/articleQueries'
 import {
   toArticleDetail,
   toArticleExcerpt,
   toAuthorV1,
   toCategoryV1,
   toTagV1,
-} from '#layers/article/server/services/articleSerializers'
+} from '~~/server/services/article/articleSerializers'
 import {
   buildEdusanjalIndexData,
   buildMobileIndexData,
   buildWebIndexData,
   getTrendingTags,
-} from '#layers/article/server/services/homepageIndex'
+} from '~~/server/services/article/homepageIndex'
 import {
   getNoticeBySlug,
   getNoticeRelations,
@@ -33,15 +33,15 @@ import {
   getNoticesByOrganizationSlugQuery,
   getNoticesByTagSlugQuery,
   getPublishedNoticesQuery,
-} from '#layers/notice/server/services/noticeQueries'
-import { toNoticeDetail, toNoticeListItem } from '#layers/notice/server/services/noticeSerializers'
+} from '~~/server/services/notice/noticeQueries'
+import { toNoticeDetail, toNoticeListItem } from '~~/server/services/notice/noticeSerializers'
 import {
   getCartoonBySlug,
   getCartoonsQuery,
   toCartoonDetail,
   toCartoonListItem,
-} from '#layers/cartoon/server/services/cartoonQueries'
-import { getActiveAdsBySlot } from '#layers/site/server/services/adQueries'
+} from '~~/server/services/cartoon/cartoonQueries'
+import { getActiveAdsBySlot } from '~~/server/services/site/adQueries'
 
 export async function handleV1Index() {
   return await buildWebIndexData(useDb())

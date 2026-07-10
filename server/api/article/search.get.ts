@@ -1,5 +1,5 @@
-import { searchArticlesQuery } from '#layers/article/server/services/articleQueries'
-import { toModernArticleListItem } from '#layers/article/server/services/articleSerializers'
+import { searchArticlesQuery } from '~~/server/services/article/articleQueries'
+import { toModernArticleListItem } from '~~/server/services/article/articleSerializers'
 
 export default defineEventHandler(async (event) => {
   const queryParams = getQuery(event)

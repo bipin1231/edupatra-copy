@@ -1,4 +1,4 @@
-import { getHomepageArticles } from '#layers/article/server/services/articleQueries'
+import { getHomepageArticles } from '~~/server/services/article/articleQueries'
 
 export default defineEventHandler(async () => {
   const db = useDb()

@@ -1,7 +1,7 @@
 import { tags } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
-import { getArticlesByTagSlugQuery } from '#layers/article/server/services/articleQueries'
-import { toModernArticleListItem, toTagV1 } from '#layers/article/server/services/articleSerializers'
+import { getArticlesByTagSlugQuery } from '~~/server/services/article/articleQueries'
+import { toModernArticleListItem, toTagV1 } from '~~/server/services/article/articleSerializers'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')

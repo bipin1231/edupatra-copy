@@ -1,4 +1,4 @@
-import { getActiveAdsBySlot } from '#layers/site/server/services/adQueries'
+import { getActiveAdsBySlot } from '~~/server/services/site/adQueries'
 
 export default defineEventHandler(async () => {
   return await getActiveAdsBySlot(useDb())

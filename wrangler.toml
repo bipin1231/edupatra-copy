@@ -1,0 +1,21 @@
+name = "edupatra"
+compatibility_flags = [ "nodejs_compat" ]
+compatibility_date = "2025-12-19"
+keep_vars= true
+
+[[ d1_databases ]]
+binding = "DB"
+database_name = "edupatra"
+database_id = "e72617b3-9a86-4917-8b69-b43e9476a822"
+migrations_dir = "server/db/migrations"
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "edupatra"
+
+[vars]
+NUXT_PUBLIC_BASE_URL = "https://edupatra.com"
+NUXT_AUTH_ADMIN_EMAILS = "dipesh@awecode.com,bidur@edusanjal.com"
+NUXT_SES_FROM_EMAIL= "Edupatra<support@awecode.com>"
+NUXT_SES_REGION= "us-east-1"
+NUXT_R2_PUBLIC_URL = "https://media.edupatra.com/"

@@ -1,0 +1,20 @@
+@source "../../../../../layers/";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Base styles */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  
+.main{
+@apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+}
+
+.heading{
+@apply text-3xl sm:text-4xl font-bold text-black dark:text-neutral-100 mb-4;
+}
+
+.subheading{
+@apply text-lg text-neutral-600 dark:text-neutral-400;
+}

@@ -7,7 +7,7 @@ import {
   getArticleBySlug,
   getArticleRelations,
   getArticlesByAuthorSlugQuery,
-  getArticlesByCategoryTreeQuery,
+  getArticlesByCategoryIdsQuery,
   getArticlesByTagSlugQuery,
   getPublishedArticlesQuery,
   getRecommendedArticles,
@@ -112,8 +112,8 @@ export async function handleV1CategoryDetail(event: H3Event, slug: string) {
   if (!categoryData) {
     throw createError({ statusCode: 404, statusMessage: 'Not found' })
   }
-  const query = await getArticlesByCategoryTreeQuery(db, slug)
-  const news = await paginateResultsV1(query!, event, { pageSize: V1_NESTED_PAGE_SIZE })
+  const query = getArticlesByCategoryIdsQuery(db, categoryData.ids)
+  const news = await paginateResultsV1(query, event, { pageSize: V1_NESTED_PAGE_SIZE })
   return {
     ...toCategoryV1(categoryData.category),
     news: { ...news, results: news.results.map(toArticleExcerpt) },
@@ -122,10 +122,11 @@ export async function handleV1CategoryDetail(event: H3Event, slug: string) {
 
 export async function handleV1CategoryNews(event: H3Event, slug: string) {
   const db = useDb()
-  const query = await getArticlesByCategoryTreeQuery(db, slug)
-  if (!query) {
+  const categoryData = await getCategoryIdsBySlugWithDescendants(db, slug)
+  if (!categoryData) {
     throw createError({ statusCode: 404, statusMessage: 'Not found' })
   }
+  const query = getArticlesByCategoryIdsQuery(db, categoryData.ids)
   const paginated = await paginateResultsV1(query, event, { pageSize: V1_NESTED_PAGE_SIZE })
   return { ...paginated, results: paginated.results.map(toArticleExcerpt) }
 }

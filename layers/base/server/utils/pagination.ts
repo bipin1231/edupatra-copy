@@ -39,9 +39,9 @@ export async function paginateResults<TQuery>(
   query.config.fields = { resultCount: count() }
 
   const [{ resultCount }] = await (query as PaginateableQuery<TQuery>).limit(undefined).offset(undefined).orderBy('1') as unknown as { resultCount: number }[]
-  const pages = Math.ceil(resultCount / size)
+  const pages = Math.max(1, Math.ceil(resultCount / size))
 
-  if (page > pages) {
+  if (resultCount > 0 && page > pages) {
     throw createError({
       statusCode: 404,
       statusMessage: 'Page not found',

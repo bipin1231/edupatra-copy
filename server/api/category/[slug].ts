@@ -1,5 +1,5 @@
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
-import { getArticlesByCategoryTreeQuery } from '#layers/article/server/services/articleQueries'
+import { getArticlesByCategoryIdsQuery } from '#layers/article/server/services/articleQueries'
 import { toCategoryV1, toModernArticleListItem } from '#layers/article/server/services/articleSerializers'
 
 export default defineEventHandler(async (event) => {
@@ -14,8 +14,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Category not found' })
   }
 
-  const query = await getArticlesByCategoryTreeQuery(db, slug)
-  const articlesResult = await paginateResults(query!, event)
+  const query = getArticlesByCategoryIdsQuery(db, categoryData.ids)
+  const articlesResult = await paginateResults(query, event)
 
   return {
     ...toCategoryV1(categoryData.category),

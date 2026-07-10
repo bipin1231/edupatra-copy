@@ -63,18 +63,21 @@ export function getArticlesByCategorySlugQuery(db: DbType, categorySlug: string)
     .orderBy(desc(articles.createdAt))
 }
 
-export async function getArticlesByCategoryTreeQuery(db: DbType, categorySlug: string) {
-  const categoryData = await getCategoryIdsBySlugWithDescendants(db, categorySlug)
-  if (!categoryData) {
-    return null
+export function getArticlesByCategoryIdsQuery(db: DbType, categoryIds: number[]) {
+  if (!categoryIds.length) {
+    return db.select(articleListSelect())
+      .from(articles)
+      .leftJoin(authors, eq(articles.authorId, authors.id))
+      .where(sql`1 = 0`)
   }
+
   return db.select(articleListSelect())
     .from(articles)
     .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
     .leftJoin(authors, eq(articles.authorId, authors.id))
     .where(and(
       publishedArticlesFilter(),
-      inArray(articlesToCategories.categoryId, categoryData.ids),
+      inArray(articlesToCategories.categoryId, categoryIds),
     ))
     .orderBy(desc(articles.createdAt))
 }

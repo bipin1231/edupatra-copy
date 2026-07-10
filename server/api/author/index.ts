@@ -9,13 +9,13 @@ export default defineEventHandler(async () => {
     slug: authors.slug,
     description: authors.description,
     image: authors.image,
-    articleCount: sql<number>`COUNT(DISTINCT CASE WHEN ${articles.published} = 1 THEN ${articlesToAuthors.articleId} ELSE NULL END)`.as('articleCount'),
+    articleCount: sql<number>`COUNT(DISTINCT CASE WHEN ${articles.published} = true THEN ${articlesToAuthors.articleId} ELSE NULL END)`.as('articleCount'),
   })
     .from(authors)
     .leftJoin(articlesToAuthors, eq(authors.id, articlesToAuthors.authorId))
     .leftJoin(articles, eq(articlesToAuthors.articleId, articles.id))
     .groupBy(authors.id, authors.name, authors.slug, authors.description, authors.image)
-    .orderBy(desc(sql`articleCount`))
+    .orderBy(desc(sql`"articleCount"`))
 
   return authorsResult
 })

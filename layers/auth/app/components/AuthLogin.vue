@@ -2,6 +2,8 @@
   <div
     class="w-full max-w-md border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"
   >
+    <!-- Password login disabled for now -->
+    <!--
     <div class="mb-4 flex gap-2 border-b border-neutral-200 pb-4 dark:border-neutral-800">
       <button
         type="button"
@@ -27,9 +29,12 @@
 
     <EmailPasswordLogin v-if="activeTab === 'password'" />
     <MagicLinkLogin v-else />
+    -->
+
+    <MagicLinkLogin />
   </div>
 </template>
 
 <script setup lang="ts">
-const activeTab = ref<'password' | 'magic-link'>('password')
+// const activeTab = ref<'password' | 'magic-link'>('password')
 </script>

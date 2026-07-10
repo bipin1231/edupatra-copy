@@ -20,7 +20,11 @@ function getAllowedDomains() {
 }
 
 export const allowDomains = (ctx: Ctx) => {
-  const signupPaths = ['/sign-up/email', '/sign-in/email', '/sign-in/magic-link']
+  const signupPaths = [
+    // '/sign-up/email',
+    // '/sign-in/email',
+    '/sign-in/magic-link',
+  ]
   if (!signupPaths.includes(ctx.path)) {
     return
   }
@@ -39,7 +43,11 @@ export const allowDomains = (ctx: Ctx) => {
 }
 
 export const allowEmails = (ctx: Ctx) => {
-  const signupPaths = ['/sign-up/email', '/sign-in/email', '/sign-in/magic-link']
+  const signupPaths = [
+    // '/sign-up/email',
+    // '/sign-in/email',
+    '/sign-in/magic-link',
+  ]
   if (!signupPaths.includes(ctx.path)) {
     return
   }

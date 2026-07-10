@@ -8,11 +8,11 @@ import { sendMagicLinkEmail } from './email'
 import type { BetterAuthOptions } from 'better-auth'
 
 export const authConfig: BetterAuthOptions = {
-  emailAndPassword: {
-    enabled: true,
-    minPasswordLength: 8,
-    autoSignIn: true,
-  },
+  // emailAndPassword: {
+  //   enabled: true,
+  //   minPasswordLength: 8,
+  //   autoSignIn: true,
+  // },
   plugins: [
     bearer(),
     admin(),

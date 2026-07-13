@@ -107,7 +107,7 @@ function categoryFor(article: Article): { name: string, slug: string } | null {
       >
         <NuxtLink
           v-if="!featured.hasFeaturedContent"
-          :to="`/${featured.slug}`"
+          :to="`/news/${featured.slug}`"
           aria-label="Read article"
           :class="[
             'relative mx-auto block w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900',
@@ -224,7 +224,7 @@ function categoryFor(article: Article): { name: string, slug: string } | null {
         </span> -->
 
         <NuxtLink
-          :to="`/${featured.slug}`"
+          :to="`/news/${featured.slug}`"
           class="group mt-4 block"
         >
           <h2
@@ -235,7 +235,7 @@ function categoryFor(article: Article): { name: string, slug: string } | null {
         </NuxtLink>
         <NuxtLink
           v-if="featured.excerpt?.trim()"
-          :to="`/${featured.slug}`"
+          :to="`/news/${featured.slug}`"
           data-disable-active-color
           :class="[
             'mt-1 w-full leading-relaxed text-neutral-600 dark:text-neutral-400 font-sans',
@@ -246,7 +246,7 @@ function categoryFor(article: Article): { name: string, slug: string } | null {
         </NuxtLink>
         <NuxtLink
           v-if="creditLine(featured)"
-          :to="`/${featured.slug}`"
+          :to="`/news/${featured.slug}`"
           data-disable-active-color
           :class="[
             'mt-3 w-full text-sm text-neutral-700 dark:text-neutral-300 font-semibold font-sans',
@@ -271,7 +271,7 @@ function categoryFor(article: Article): { name: string, slug: string } | null {
           ]"
         >
           <NuxtLink
-            :to="`/${item.slug}`"
+            :to="`/news/${item.slug}`"
             class="group flex flex-col sm:flex-row sm:items-start sm:gap-4"
           >
             <div

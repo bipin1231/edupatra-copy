@@ -1,7 +1,7 @@
 <template>
   <article class="border-t border-neutral-200 bg-white pt-8 dark:border-neutral-700 dark:bg-neutral-900">
     <NuxtLink
-      :to="`/${article.slug}`"
+      :to="`/news/${article.slug}`"
       class="group block"
       aria-label="Open related article"
     >
@@ -52,7 +52,7 @@
     </NuxtLink>
 
     <NuxtLink
-      :to="`/${article.slug}`"
+      :to="`/news/${article.slug}`"
       class="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-neutral-200 bg-white px-6 py-4 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
       aria-label="Continue reading"
     >

@@ -42,7 +42,7 @@
           class="py-1"
         >
           <NuxtLink
-            :to="`/${item.slug}`"
+            :to="`/news/${item.slug}`"
             class="group block"
           >
             <p class="text-lg font-semibold leading-snug text-neutral-900 transition-opacity group-hover:opacity-70 dark:text-neutral-100">

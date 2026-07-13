@@ -40,7 +40,7 @@ defineProps<{ obj: Article | null }>()
           </div>
 
           <NuxtLink
-            :to="`/${obj.slug}`"
+            :to="`/news/${obj.slug}`"
             class="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
           >
             {{ obj.title }}
@@ -48,7 +48,7 @@ defineProps<{ obj: Article | null }>()
 
           <div class="mt-6">
             <NuxtLink
-              :to="`/${obj.slug}`"
+              :to="`/news/${obj.slug}`"
               class="inline-flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
             >
               Read article
@@ -64,7 +64,7 @@ defineProps<{ obj: Article | null }>()
         <div class="flex items-center order-1 mx-auto">
           <NuxtLink
             v-if="obj.featureImage"
-            :to="`/${obj.slug}`"
+            :to="`/news/${obj.slug}`"
             class="block"
             style="min-width: 14rem;"
           >

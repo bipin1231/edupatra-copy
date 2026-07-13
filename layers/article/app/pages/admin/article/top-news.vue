@@ -379,7 +379,7 @@ function onReorderDrop(event: DragEvent, targetArticle: TopNewsArticle) {
 
             <div class="flex shrink-0 items-start gap-2">
               <UButton
-                :to="`/${article.slug}`"
+                :to="`/news/${article.slug}`"
                 target="_blank"
                 rel="noopener noreferrer"
                 icon="i-lucide-eye"

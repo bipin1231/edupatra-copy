@@ -1,6 +1,6 @@
 <template>
   <NuxtLink
-    :to="`/${obj.slug}`"
+    :to="`/news/${obj.slug}`"
     class="block group h-full"
   >
     <div class="h-full flex flex-col bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">

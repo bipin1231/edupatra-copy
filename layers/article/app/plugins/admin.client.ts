@@ -46,7 +46,7 @@ const articleContentRichText = {
 export default defineNuxtPlugin(() => {
   const { register } = useAdminClient()
 
-  for (const modelKey of ['articles', 'article-drafts'] as const) {
+  for (const modelKey of ['articles', 'article', 'article-drafts'] as const) {
     register(modelKey, {
       richText: {
         content: articleContentRichText,

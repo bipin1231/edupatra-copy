@@ -163,7 +163,7 @@ const isPublished = (a: ArticlePreview) => a.published !== false
           <div class="flex items-center gap-2 shrink-0">
             <NuxtLink
               v-if="article.slug"
-              :to="`/${article.slug}`"
+              :to="`/news/${article.slug}`"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-neutral-100 text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"

@@ -3,7 +3,7 @@
     class="group flex h-full flex-col overflow-hidden border-b border-neutral-200 bg-transparent lg:pb-2 transition-colors dark:border-neutral-700 md:border md:bg-white md:pb-0 md:transition-shadow md:hover:shadow-lg md:dark:bg-neutral-800"
   >
     <NuxtLink
-      :to="`/${obj.slug}`"
+      :to="`/news/${obj.slug}`"
       class="block"
     >
       <div
@@ -54,7 +54,7 @@
       </NuxtLink>
 
       <NuxtLink
-        :to="`/${obj.slug}`"
+        :to="`/news/${obj.slug}`"
         class="group/article block"
       >
         <h3 class="mb-2 text-2xl font-semibold text-neutral-900 transition-opacity group-hover/article:opacity-70 dark:text-neutral-100">

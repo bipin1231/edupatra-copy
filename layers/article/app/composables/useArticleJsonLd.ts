@@ -100,7 +100,7 @@ function buildArticleJsonLd(
   origin: string,
   siteName: string,
 ) {
-  const pageUrl = new URL(`/${slug}`, origin).href
+  const pageUrl = new URL(`/news/${slug}`, origin).href
   const images = [article.featureImage, article.headerImage]
     .filter((url): url is string => !!url?.trim())
     .map(url => toAbsoluteUrl(url, origin))

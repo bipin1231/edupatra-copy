@@ -28,28 +28,6 @@ export default defineNitroPlugin(() => {
   })
 
   registry.register(articles, {
-    key: 'article',
-    enableIndex: false,
-    ...articleAdminCrudOptions,
-    list: {
-      fields: [
-        'title',
-        'published',
-        'publishedAt',
-      ],
-      bulkActions: [articlePublishBulkAction],
-      filterFields: [
-        'published',
-        'publishedAt',
-        'updatedAt',
-        ...articleCategoryAuthorFilterFields,
-      ],
-      defaultOrdering: 'publishedAt:desc',
-      searchFields: ['title', 'byline'],
-    },
-  })
-
-  registry.register(articles, {
     order: -98,
     ...articleAdminCrudOptions,
     key: 'article-drafts',

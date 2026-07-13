@@ -80,6 +80,7 @@ export function toModernNoticeListItem(notice: NoticeListInput) {
     excerpt: notice.content ? notice.content.slice(0, 200) : '',
     thumbnail: buildImageUrl(notice.thumbnail, 'snippet'),
     publishedAt: date,
+    bsDate: notice.bsDate || adToBsStr(date),
     organization: toOrganizationObj(notice),
   }
 }

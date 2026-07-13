@@ -50,7 +50,7 @@ export default defineAppConfig({
         links: [
           { label: 'कार्टून', to: '/cartoon' },
           { label: 'फिचर', to: '/category/feature' },
-          { label: 'सूचना', to: '/category/notices' },
+          { label: 'सूचना', to: '/notice' },
           { label: 'अन्तर्वार्ता', to: '/inerview' },
         ],
       },

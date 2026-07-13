@@ -19,11 +19,11 @@
           v-if="obj?.image"
           class="w-48 h-48 shrink-0"
         >
+          <!-- provider="cloudflare" -->
           <NuxtImg
             :src="obj.image"
             :alt="obj.name"
             class="w-full h-full object-cover rounded-xl shadow-md"
-            provider="cloudflare"
             width="300"
             height="300"
             loading="lazy"

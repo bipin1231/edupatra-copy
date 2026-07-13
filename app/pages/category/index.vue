@@ -26,11 +26,11 @@
           v-if="category.image"
           class="mb-4"
         >
+          <!-- provider="cloudflare" -->
           <NuxtImg
             :src="category.image"
             :alt="category.name"
             class="w-full h-48 object-cover rounded"
-            provider="cloudflare"
             width="360"
             height="360"
             loading="lazy"

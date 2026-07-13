@@ -68,10 +68,10 @@ defineProps<{ obj: Article | null }>()
             class="block"
             style="min-width: 14rem;"
           >
+            <!-- provider="cloudflare" -->
             <NuxtImg
               :src="obj.featureImage"
               :alt="obj.title"
-              provider="cloudflare"
               class="max-h-52 object-cover w-full h-full hover:scale-105 transition-transform duration-300"
               width="700"
               height="400"

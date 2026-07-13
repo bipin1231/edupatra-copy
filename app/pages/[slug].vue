@@ -25,11 +25,11 @@
           :to="`/author/${author.slug}`"
           class="flex items-center gap-3 bg-neutral-100 dark:bg-neutral-700 px-4 py-3 rounded-lg"
         >
+          <!-- provider="cloudflare" -->
           <NuxtImg
             v-if="author.image"
             :src="author.image"
             :alt="author.name"
-            provider="cloudflare"
             class="w-12 h-12 rounded-full object-cover"
             width="96"
             height="96"
@@ -65,10 +65,10 @@
       v-if="obj.featureImage"
       class="mb-8"
     >
+      <!-- provider="cloudflare" -->
       <NuxtImg
         :src="obj.featureImage"
         :alt="obj.title"
-        provider="cloudflare"
         class="max-h-96 w-auto object-contain"
         width="1200"
         height="400"

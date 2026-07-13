@@ -27,11 +27,11 @@
             v-if="author.image"
             class="w-16 h-16 shrink-0"
           >
+            <!-- provider="cloudflare" -->
             <NuxtImg
               :src="author.image"
               :alt="author.name"
               class="w-full h-full object-cover rounded-full"
-              provider="cloudflare"
               width="96"
               height="96"
               loading="lazy"

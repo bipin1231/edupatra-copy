@@ -9,11 +9,11 @@
       </h1>
     </header>
 
+    <!-- provider="cloudflare" -->
     <NuxtImg
       v-if="obj.full"
       :src="obj.full"
       :alt="obj.title"
-      provider="cloudflare"
       class="w-full h-auto"
       width="1200"
       height="882"

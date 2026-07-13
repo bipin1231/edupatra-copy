@@ -20,11 +20,11 @@
         v-if="obj?.image"
         class="mb-4"
       >
+        <!-- provider="cloudflare" -->
         <NuxtImg
           :src="obj.image"
           :alt="obj.name"
           class="max-h-96 object-cover rounded-lg"
-          provider="cloudflare"
           width="720"
           height="720"
           loading="lazy"

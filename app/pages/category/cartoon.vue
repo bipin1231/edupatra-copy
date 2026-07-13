@@ -16,11 +16,11 @@
         :to="`/cartoon/${cartoon.slug}`"
         class="block"
       >
+        <!-- provider="cloudflare" -->
         <NuxtImg
           v-if="cartoon.thumb"
           :src="cartoon.thumb"
           :alt="cartoon.title"
-          provider="cloudflare"
           class="w-full h-auto rounded-lg"
           width="600"
           height="441"

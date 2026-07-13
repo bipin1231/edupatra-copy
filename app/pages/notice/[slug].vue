@@ -19,10 +19,10 @@
       v-if="obj.thumbnail"
       class="mb-8"
     >
+      <!-- provider="cloudflare" -->
       <NuxtImg
         :src="obj.thumbnail"
         :alt="obj.title"
-        provider="cloudflare"
         class="max-h-96 w-auto object-contain"
         width="1200"
         height="400"

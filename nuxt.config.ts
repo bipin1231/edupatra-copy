@@ -52,9 +52,9 @@ export default defineNuxtConfig({
     },
   },
 
-  image: {
-    cloudflare: {
-      baseURL: process.env.NUXT_PUBLIC_BASE_URL,
-    },
-  },
+  // image: {
+  //   cloudflare: {
+  //     baseURL: process.env.NUXT_PUBLIC_BASE_URL,
+  //   },
+  // },
 })

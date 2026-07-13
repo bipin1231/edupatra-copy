@@ -60,7 +60,7 @@
     </div>
 
     <div
-      v-else
+      v-else-if="!obj?.articles?.results?.length"
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">

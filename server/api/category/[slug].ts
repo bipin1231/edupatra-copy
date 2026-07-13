@@ -1,6 +1,6 @@
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
-import { getArticlesByCategoryIdsQuery } from '~~/server/services/article/articleQueries'
-import { toCategoryV1, toModernArticleListItem } from '~~/server/services/article/articleSerializers'
+import { articles, articlesToCategories, categories } from '~~/server/db/schema'
+import { and, desc, eq, inArray } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -14,14 +14,28 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Category not found' })
   }
 
-  const query = getArticlesByCategoryIdsQuery(db, categoryData.ids)
+  const query = db.select({
+    title: articles.title,
+    slug: articles.slug,
+    excerpt: articles.excerpt,
+    featureImage: articles.featureImage,
+    publishedAt: articles.publishedAt,
+  })
+    .from(articles)
+    .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
+    .where(and(
+      eq(articles.published, true),
+      inArray(articlesToCategories.categoryId, categoryData.ids),
+    ))
+    .orderBy(desc(articles.publishedAt))
+
   const articlesResult = await paginateResults(query, event)
 
   return {
-    ...toCategoryV1(categoryData.category),
-    articles: {
-      ...articlesResult,
-      results: articlesResult.results.map(toModernArticleListItem),
-    },
+    name: categoryData.category.name,
+    slug: categoryData.category.slug,
+    description: categoryData.category.description,
+    image: categoryData.category.image,
+    articles: articlesResult,
   }
 })

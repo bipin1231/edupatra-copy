@@ -1,4 +1,4 @@
-import { getTrendingTags } from '~~/server/services/article/homepageIndex'
+import { getTrendingTags } from '~~/server/services/site/trendingTags'
 import { getActiveAdsBySlot } from '~~/server/services/site/adQueries'
 
 export default defineEventHandler(async () => {

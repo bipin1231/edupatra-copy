@@ -28,20 +28,10 @@
 
         <p
           v-if="obj.excerpt"
-          class="text-neutral-600 dark:text-neutral-400 mb-4 line-clamp-2"
+          class="text-neutral-600 dark:text-neutral-400 line-clamp-2"
         >
           {{ obj.excerpt }}
         </p>
-
-        <div
-          v-if="obj.publishedAt"
-          class="mt-auto flex items-center text-sm text-neutral-500 dark:text-neutral-400"
-        >
-          <NuxtTime
-            :datetime="obj.publishedAt"
-            date-style="medium"
-          />
-        </div>
       </div>
     </div>
   </NuxtLink>
@@ -53,7 +43,6 @@ interface Article {
   slug: string
   excerpt?: string | null
   featureImage?: string | null
-  publishedAt?: string | number | Date | null
 }
 
 defineProps<{

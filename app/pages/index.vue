@@ -17,9 +17,36 @@
       </div>
     </section>
 
-    <!-- Remaining grouped by category -->
+    <!-- विचार -->
+    <section class="mb-14">
+      <div class="flex items-baseline justify-between gap-4 mb-4">
+        <NuxtLink
+          :to="`/category/${vichar.categorySlug}`"
+          class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
+        >
+          {{ vichar.categoryName }}
+        </NuxtLink>
+
+        <NuxtLink
+          :to="`/category/${vichar.categorySlug}`"
+          class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors min-w-16"
+        >
+          View all
+        </NuxtLink>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-4 sm:grid-cols-1 md:grid-cols-2">
+        <ArticleCard
+          v-for="article in vichar.articles"
+          :key="article.slug"
+          :obj="article"
+        />
+      </div>
+    </section>
+
+    <!-- Category sections -->
     <section
-      v-for="group in remainingByCategory"
+      v-for="group in categorySections"
       :key="group.categorySlug"
       class="mb-14"
     >
@@ -49,7 +76,7 @@
     </section>
 
     <div
-      v-if="!items.length"
+      v-if="!featured && nextSix.length === 0 && vichar.articles.length === 0 && categorySections.every(section => section.articles.length === 0)"
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
@@ -60,36 +87,29 @@
 </template>
 
 <script setup lang="ts">
-type Article = {
-  slug: string
-  title: string
-  featureImage: string | null
-  publishedAt: number | null
-  categorySlug: string
-  categoryName: string
-}
+import type { HomeArticle, HomepageArticlesResponse } from '#layers/article/server/utils/homepageArticlesData'
 
-const { data: results, error } = await useFetch<Article[]>('/api/homepage-articles')
+const { data: results, error } = await useFetch<HomepageArticlesResponse>('/api/homepage-articles')
 
-const items: Article[] = results.value ?? []
-const featured: Article | null = items[0] ?? null
-const nextSix: Article[] = items.slice(1, 7)
-const remaining: Article[] = items.slice(7)
+const featured = results.value?.featured ?? null
+const nextSix: HomeArticle[] = results.value?.nextSix ?? []
+const vichar = results.value?.vichar ?? { categorySlug: 'opinion', categoryName: 'विचार', articles: [] }
 
-const map = new Map<string, { categorySlug: string, categoryName: string, articles: Article[] }>()
+const HOME_CATEGORY_SECTIONS = [
+  { categorySlug: 'school', categoryName: 'विद्यालय' },
+  { categorySlug: 'higher-education', categoryName: 'उच्च शिक्षा' },
+  { categorySlug: 'teacher', categoryName: 'शिक्षक' },
+  { categorySlug: 'miscellaneous', categoryName: 'विविध' },
+] as const
 
-for (const article of remaining) {
-  const slug = article.categorySlug || 'uncategorized'
-  const name = article.categoryName || 'Uncategorized'
-
-  if (!map.has(slug)) {
-    map.set(slug, { categorySlug: slug, categoryName: name, articles: [] })
+const categorySections = HOME_CATEGORY_SECTIONS.map((fallbackSection) => {
+  const apiSection = results.value?.categories.find(section => section.categorySlug === fallbackSection.categorySlug)
+  return {
+    categorySlug: fallbackSection.categorySlug,
+    categoryName: apiSection?.categoryName ?? fallbackSection.categoryName,
+    articles: apiSection?.articles ?? [],
   }
-
-  map.get(slug)!.articles.push(article)
-}
-
-const remainingByCategory = Array.from(map.values())
+})
 
 if (error.value) {
   showError({

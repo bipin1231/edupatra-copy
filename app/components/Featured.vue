@@ -3,7 +3,7 @@ interface Article {
   slug: string
   title: string
   featureImage: string | null
-  publishedAt: number | null
+  publishedAt: string | number | null
   categorySlug: string
   categoryName: string
 }

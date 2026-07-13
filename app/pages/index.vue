@@ -1,14 +1,18 @@
 <template>
   <div class="main">
-    <!-- Featured -->
-    <Featured :obj="featured" />
+    <!-- Top news -->
+    <Featured
+      v-for="article in topNews"
+      :key="article.slug"
+      :obj="article"
+    />
 
     <!-- Next 6 -->
     <section
       v-if="nextSix.length > 0"
       class="mb-14"
     >
-      <div class="grid gap-5 lg:grid-cols-3 sm:grid-cols-1 md:grid-cols-2">
+      <div class="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         <ArticleCard
           v-for="article in nextSix"
           :key="article.slug"
@@ -18,7 +22,10 @@
     </section>
 
     <!-- विचार -->
-    <section class="mb-14">
+    <section
+      v-if="vichar.articles.length > 0"
+      class="mb-14"
+    >
       <div class="flex items-baseline justify-between gap-4 mb-4">
         <NuxtLink
           :to="`/category/${vichar.categorySlug}`"
@@ -50,7 +57,10 @@
       :key="group.categorySlug"
       class="mb-14"
     >
-      <div class="flex items-baseline justify-between gap-4 mb-4">
+      <div
+        v-if="group.articles.length > 0"
+        class="flex items-baseline justify-between gap-4 mb-4"
+      >
         <NuxtLink
           :to="`/category/${group.categorySlug}`"
           class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
@@ -66,7 +76,10 @@
         </NuxtLink>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-3 sm:grid-cols-1 md:grid-cols-2">
+      <div
+        v-if="group.articles.length > 0"
+        class="grid gap-5 lg:grid-cols-3 sm:grid-cols-1 md:grid-cols-2"
+      >
         <ArticleCard
           v-for="article in group.articles"
           :key="article.slug"
@@ -76,7 +89,7 @@
     </section>
 
     <div
-      v-if="!featured && nextSix.length === 0 && vichar.articles.length === 0 && categorySections.every(section => section.articles.length === 0)"
+      v-if="topNews.length === 0 && nextSix.length === 0 && vichar.articles.length === 0 && categorySections.every(section => section.articles.length === 0)"
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
@@ -91,7 +104,7 @@ import type { HomeArticle, HomepageArticlesResponse } from '#layers/article/serv
 
 const { data: results, error } = await useFetch<HomepageArticlesResponse>('/api/homepage-articles')
 
-const featured = results.value?.featured ?? null
+const topNews: HomeArticle[] = results.value?.topNews ?? []
 const nextSix: HomeArticle[] = results.value?.nextSix ?? []
 const vichar = results.value?.vichar ?? { categorySlug: 'opinion', categoryName: 'विचार', articles: [] }
 

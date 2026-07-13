@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, lt, notInArray } from 'drizzle-orm'
 import { articles, articlesToCategories, categories, homepageTopNews } from '~~/server/db/schema'
+import { TOP_NEWS_LIMIT } from './topNewsAdmin'
 
 export type HomeArticle = {
   slug: string
@@ -12,7 +13,7 @@ export type HomeArticle = {
 }
 
 export type HomepageArticlesResponse = {
-  featured: HomeArticle | null
+  topNews: HomeArticle[]
   nextSix: HomeArticle[]
   vichar: { categorySlug: string, categoryName: string, articles: HomeArticle[] }
   categories: { categorySlug: string, categoryName: string, articles: HomeArticle[] }[]
@@ -161,8 +162,9 @@ async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<Artic
     .leftJoin(categories, eq(articlesToCategories.categoryId, categories.id))
     .where(publishedArticlesFilter())
     .orderBy(asc(homepageTopNews.order))
+    .limit(TOP_NEWS_LIMIT)
 
-  return dedupeByArticleId(rows)
+  return dedupeByArticleId(rows).slice(0, TOP_NEWS_LIMIT)
 }
 
 function addExcludedIds(excludedIds: number[], rows: ArticleRow[]) {
@@ -175,22 +177,19 @@ export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse>
   const excludedIds: number[] = []
 
   const topNewsRows = await fetchTopNewsArticles(db)
-  let featured: HomeArticle | null = null
+  let topNewsArticleRows: ArticleRow[]
 
   if (topNewsRows.length > 0) {
-    addExcludedIds(excludedIds, topNewsRows)
-    featured = serializeArticle(topNewsRows[0]!)
+    topNewsArticleRows = topNewsRows
   }
   else {
-    const fallbackRows = await fetchLatestArticles(db, TOP_NEWS_FALLBACK_COUNT, [])
-    if (fallbackRows.length > 0) {
-      addExcludedIds(excludedIds, fallbackRows)
-      featured = serializeArticle(fallbackRows[0]!)
-    }
+    topNewsArticleRows = await fetchLatestArticles(db, TOP_NEWS_FALLBACK_COUNT, [])
   }
 
+  addExcludedIds(excludedIds, topNewsArticleRows)
+
   const nextSixRows = await fetchNextGridArticles(db, excludedIds)
-  // Keep category articles for their dedicated sections below.
+  addExcludedIds(excludedIds, nextSixRows)
 
   const vicharRows = await fetchLatestArticles(db, VICHAR_COUNT, excludedIds, VICHAR_SLUG)
   addExcludedIds(excludedIds, vicharRows)
@@ -232,7 +231,7 @@ export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse>
   }
 
   return {
-    featured,
+    topNews: topNewsArticleRows.map(serializeArticle),
     nextSix: nextSixRows.map(serializeArticle),
     vichar: {
       categorySlug: vicharCategory[0]?.slug ?? VICHAR_SLUG,

@@ -10,7 +10,7 @@ export default defineAppConfig({
           { label: 'Tags', to: '/tag' },
           { label: 'Authors', to: '/author' },
           { label: 'Notices', to: '/category/notices' },
-          { label: 'Cartoons', to: '/category/cartoon' },
+          { label: 'Cartoons', to: '/cartoon' },
         ],
       },
       archive: {

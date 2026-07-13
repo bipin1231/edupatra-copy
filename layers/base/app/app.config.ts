@@ -48,7 +48,7 @@ export default defineAppConfig({
       archive: {
         label: 'अभिलेख',
         links: [
-          { label: 'कार्टून', to: '/category/cartoon' },
+          { label: 'कार्टून', to: '/cartoon' },
           { label: 'फिचर', to: '/category/feature' },
           { label: 'सूचना', to: '/category/notices' },
           { label: 'अन्तर्वार्ता', to: '/inerview' },

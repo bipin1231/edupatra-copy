@@ -1,10 +1,73 @@
 <template>
   <div class="main">
-    <header>
+    <header class="mb-6">
       <h1 class="heading">
         All Articles
       </h1>
     </header>
+
+    <div
+      class="mb-8 rounded-lg border border-neutral-200 bg-neutral-50/80 p-3 dark:border-neutral-700 dark:bg-neutral-900/50 sm:p-4"
+    >
+      <div class="grid gap-3 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-[1fr_auto] lg:items-end">
+        <form
+          class="flex min-w-0 flex-col gap-1"
+          @submit.prevent="applyFilters"
+        >
+          <label
+            for="article-search"
+            class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
+          >Search titles</label>
+          <div class="flex gap-2">
+            <input
+              id="article-search"
+              v-model="searchInput"
+              type="search"
+              placeholder="e.g. शिक्षा"
+              class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+            >
+            <button
+              type="submit"
+              class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+            >
+              Find
+            </button>
+          </div>
+        </form>
+
+        <div class="flex min-w-0 flex-col gap-1">
+          <label
+            for="article-year"
+            class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
+          >Year</label>
+          <div class="flex gap-2">
+            <select
+              id="article-year"
+              v-model="yearInput"
+              class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+            >
+              <option value="">
+                All years
+              </option>
+              <option
+                v-for="y in availableYears"
+                :key="y"
+                :value="String(y)"
+              >
+                {{ y }}
+              </option>
+            </select>
+            <button
+              type="button"
+              class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+              @click="applyFilters"
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div
       v-if="data?.results?.length"
@@ -39,11 +102,45 @@
 import { useRouteQuery } from '@vueuse/router'
 
 const page = useRouteQuery('page', 1, { transform: Number })
+const year = useRouteQuery('year', '')
+const q = useRouteQuery('q', '')
+
+const searchInput = ref(q.value || '')
+const yearInput = ref(year.value || '')
+
+watch(q, (value) => {
+  searchInput.value = value || ''
+})
+watch(year, (value) => {
+  yearInput.value = value || ''
+})
+
+const availableYears: number[] = []
+for (let y = new Date().getFullYear(); y >= 2010; y--) {
+  availableYears.push(y)
+}
+
+function applyFilters() {
+  const query: Record<string, string> = { page: '1' }
+  const search = searchInput.value.trim()
+  if (search)
+    query.q = search
+  if (yearInput.value)
+    query.year = yearInput.value
+  navigateTo({ path: '/article', query })
+}
 
 const { data, pending, error } = await useFetch('/api/article', {
-  query: computed(() => ({
-    page: page.value,
-  })),
+  query: computed(() => {
+    const query: Record<string, string | number> = {
+      page: page.value,
+    }
+    if (year.value)
+      query.year = year.value
+    if (q.value)
+      query.q = q.value
+    return query
+  }),
 })
 
 if (error.value) {

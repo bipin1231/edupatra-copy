@@ -49,6 +49,14 @@
           {{ category.articleCount }} {{ category.articleCount === 1 ? 'article' : 'articles' }}
         </p>
       </NuxtLink>
+      <div class="mt-8 flex justify-center md:col-span-2 lg:col-span-3">
+        <NuxtLink
+          to="/category/archived"
+          class="inline-flex items-center border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-700 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-accent dark:hover:text-accent"
+        >
+          अभिलेख श्रेणीहरू हेर्नुहोस्
+        </NuxtLink>
+      </div>
     </div>
 
     <div

@@ -15,6 +15,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     DATABASE_URL: '',
     databaseUrl: '',
+    public: {
+      googleCseId: process.env.NUXT_PUBLIC_GOOGLE_CSE_ID ?? '',
+    },
   },
   hooks: {
     'pages:extend'(pages) {

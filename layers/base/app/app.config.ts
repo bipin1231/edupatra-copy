@@ -61,6 +61,21 @@ export default defineAppConfig({
           { icon: 'i-lucide-twitter', label: 'ट्विट्टर (एक्स)', to: 'https://twitter.com/edu_patra/' },
         ],
       },
+      apps: {
+        label: 'मोबाइल एप',
+        links: [
+          {
+            icon: 'i-simple-icons-googleplay',
+            label: 'Google Play',
+            href: 'https://play.google.com/store/apps/details?id=com.edusanjal.edupatra',
+          },
+          {
+            icon: 'i-simple-icons-apple',
+            label: 'App Store',
+            href: 'https://apps.apple.com/us/app/edupatra/id1532241231',
+          },
+        ],
+      },
     } as Record<string, FooterSection>,
     bottomLinks: [
       { label: 'Advertise with us', to: '/advertise-with-us' },

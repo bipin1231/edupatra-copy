@@ -32,10 +32,12 @@ const HOME_CATEGORIES = [
   { slug: 'miscellaneous', name: 'विविध' },
 ] as const
 
-const RESERVED_HOME_CATEGORY_SLUGS = new Set([
+const RESERVED_HOME_CATEGORY_SLUGS = [
   VICHAR_SLUG,
   ...HOME_CATEGORIES.map(category => category.slug),
-])
+] as const
+
+const HOMEPAGE_CATEGORY_SLUGS = [...RESERVED_HOME_CATEGORY_SLUGS]
 
 type ArticleRow = {
   id: number
@@ -48,6 +50,10 @@ type ArticleRow = {
   createdAt: Date
   categorySlug: string | null
   categoryName: string | null
+}
+
+type FetchLatestArticlesOptions = {
+  excludeReservedHomeCategories?: boolean
 }
 
 function publishedArticlesFilter() {
@@ -88,16 +94,43 @@ function excludeFilter(excludedIds: number[]) {
   return notInArray(articles.id, excludedIds)
 }
 
+function reservedHomeCategoryArticleIds(db: ReturnType<typeof useDb>) {
+  return db
+    .selectDistinct({ articleId: articlesToCategories.articleId })
+    .from(articlesToCategories)
+    .innerJoin(categories, eq(articlesToCategories.categoryId, categories.id))
+    .where(inArray(categories.slug, [...RESERVED_HOME_CATEGORY_SLUGS]))
+}
+
+async function fetchCategoryNamesBySlug(
+  db: ReturnType<typeof useDb>,
+  slugs: readonly string[],
+) {
+  const rows = await db.select({
+    slug: categories.slug,
+    name: categories.name,
+  })
+    .from(categories)
+    .where(inArray(categories.slug, [...slugs]))
+
+  return new Map(rows.map(category => [category.slug, category.name]))
+}
+
 async function fetchLatestArticles(
   db: ReturnType<typeof useDb>,
   limit: number,
   excludedIds: number[],
   categorySlug?: string,
+  options?: FetchLatestArticlesOptions,
 ): Promise<ArticleRow[]> {
   const conditions = [publishedArticlesFilter()]
   const exclude = excludeFilter(excludedIds)
   if (exclude)
     conditions.push(exclude)
+
+  if (options?.excludeReservedHomeCategories) {
+    conditions.push(notInArray(articles.id, reservedHomeCategoryArticleIds(db)))
+  }
 
   const baseSelect = {
     id: articles.id,
@@ -112,6 +145,8 @@ async function fetchLatestArticles(
     categoryName: categories.name,
   }
 
+  const fetchLimit = categorySlug ? limit : limit * 2
+
   const rows = categorySlug
     ? await db.select(baseSelect)
         .from(articles)
@@ -122,14 +157,14 @@ async function fetchLatestArticles(
         ))
         .where(and(...conditions))
         .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
-        .limit(limit * 3)
+        .limit(fetchLimit)
     : await db.select(baseSelect)
         .from(articles)
         .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
         .leftJoin(categories, eq(articlesToCategories.categoryId, categories.id))
         .where(and(...conditions))
         .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
-        .limit(limit * 3)
+        .limit(fetchLimit)
 
   return dedupeByArticleId(rows).slice(0, limit)
 }
@@ -138,9 +173,9 @@ async function fetchNextGridArticles(
   db: ReturnType<typeof useDb>,
   excludedIds: number[],
 ): Promise<ArticleRow[]> {
-  const preferredRows = await fetchLatestArticles(db, NEXT_GRID_COUNT * 4, excludedIds)
-  const generalRows = preferredRows.filter(row => !row.categorySlug || !RESERVED_HOME_CATEGORY_SLUGS.has(row.categorySlug))
-  return generalRows.slice(0, NEXT_GRID_COUNT)
+  return fetchLatestArticles(db, NEXT_GRID_COUNT, excludedIds, undefined, {
+    excludeReservedHomeCategories: true,
+  })
 }
 
 async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<ArticleRow[]> {
@@ -176,7 +211,11 @@ export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse>
   const db = useDb()
   const excludedIds: number[] = []
 
-  const topNewsRows = await fetchTopNewsArticles(db)
+  const [topNewsRows, categoryNameBySlug] = await Promise.all([
+    fetchTopNewsArticles(db),
+    fetchCategoryNamesBySlug(db, HOMEPAGE_CATEGORY_SLUGS),
+  ])
+
   let topNewsArticleRows: ArticleRow[]
 
   if (topNewsRows.length > 0) {
@@ -193,24 +232,6 @@ export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse>
 
   const vicharRows = await fetchLatestArticles(db, VICHAR_COUNT, excludedIds, VICHAR_SLUG)
   addExcludedIds(excludedIds, vicharRows)
-
-  const vicharCategory = await db.select({
-    slug: categories.slug,
-    name: categories.name,
-  })
-    .from(categories)
-    .where(eq(categories.slug, VICHAR_SLUG))
-    .limit(1)
-
-  const categoryNameBySlug = new Map(
-    (await db.select({
-      slug: categories.slug,
-      name: categories.name,
-    })
-      .from(categories)
-      .where(inArray(categories.slug, HOME_CATEGORIES.map(category => category.slug))))
-      .map(category => [category.slug, category.name]),
-  )
 
   const categorySections: HomepageArticlesResponse['categories'] = []
 
@@ -234,8 +255,8 @@ export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse>
     topNews: topNewsArticleRows.map(serializeArticle),
     nextSix: nextSixRows.map(serializeArticle),
     vichar: {
-      categorySlug: vicharCategory[0]?.slug ?? VICHAR_SLUG,
-      categoryName: vicharCategory[0]?.name ?? 'विचार',
+      categorySlug: VICHAR_SLUG,
+      categoryName: categoryNameBySlug.get(VICHAR_SLUG) ?? 'विचार',
       articles: vicharRows.map(serializeArticle),
     },
     categories: categorySections,

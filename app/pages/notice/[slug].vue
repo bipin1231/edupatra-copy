@@ -39,15 +39,10 @@
 </template>
 
 <script setup lang="ts">
-import { getPublishedNoticeDetail } from '~~/server/utils/notice/noticePublic'
-
 const route = useRoute()
 const slug = route.params.slug as string
 
-const { data: obj, error } = await useAsyncData(
-  () => `notice-${slug}`,
-  () => getPublishedNoticeDetail(slug),
-)
+const { data: obj, error } = await useFetch(`/api/notice/${slug}`)
 
 if (error.value) {
   showError({

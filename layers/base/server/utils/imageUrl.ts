@@ -21,6 +21,7 @@ function getPublicMediaBaseUrl() {
   return (
     process.env.NUXT_R2_PUBLIC_URL
     || process.env.NUXT_S3_PUBLIC_URL
+    || process.env.NUXT_S3_MEDIA_URL
     || 'https://media.edupatra.com/'
   ).replace(/\/+$/, '')
 }
@@ -66,3 +67,32 @@ export function buildImageUrl(path: string | null | undefined, rendition?: Image
 export function buildLargeThumbnailUrl(path: string | null | undefined) {
   return buildImageUrl(path, '800x500')
 }
+
+/** Resolve relative media paths on a public API payload (leaves admin raw paths alone). */
+export function resolveImageFields<T extends Record<string, unknown>>(
+  item: T,
+  fields: readonly (keyof T & string)[],
+): T {
+  const resolved = { ...item }
+  for (const field of fields) {
+    const value = resolved[field]
+    if (value === undefined) {
+      continue
+    }
+    resolved[field] = buildImageUrl(
+      typeof value === 'string' || value === null ? value : null,
+    ) as T[keyof T]
+  }
+  return resolved
+}
+
+export function resolvePaginatedImageFields<T extends Record<string, unknown>>(
+  payload: { results: T[], pagination: unknown },
+  fields: readonly (keyof T & string)[],
+) {
+  return {
+    ...payload,
+    results: payload.results.map(item => resolveImageFields(item, fields)),
+  }
+}
+

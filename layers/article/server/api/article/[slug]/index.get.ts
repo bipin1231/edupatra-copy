@@ -1,5 +1,6 @@
 import { articles, articlesToAuthors, articlesToCategories, articlesToTags, authors, categories, tags } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -67,8 +68,13 @@ export default defineEventHandler(async (event) => {
 
   return {
     ...article,
+    headerImage: buildImageUrl(article.headerImage),
+    featureImage: buildImageUrl(article.featureImage),
     tags: tagsResult,
     categories: categoriesResult,
-    authors: authorsResult,
+    authors: authorsResult.map(author => ({
+      ...author,
+      image: buildImageUrl(author.image),
+    })),
   }
 })

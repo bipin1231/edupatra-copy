@@ -1,5 +1,6 @@
 import { articles } from '~~/server/db/schema'
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
+import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 
 /** Escape `%`, `_`, and `\` for use in `ILIKE ... ESCAPE '\\'`. */
 function escapeLikePattern(value: string): string {
@@ -45,5 +46,5 @@ export default defineEventHandler(async (event) => {
     .where(and(...conditions))
     .orderBy(desc(articles.publishedAt), asc(articles.slug))
 
-  return await paginateResults(query, event)
+  return resolvePaginatedImageFields(await paginateResults(query, event), ['featureImage'])
 })

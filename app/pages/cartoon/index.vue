@@ -13,6 +13,7 @@
         :to="`/cartoon/${cartoon.slug}`"
         class="block"
       >
+        <!-- provider="cloudflare" disabled: absolute media URLs -->
         <NuxtImg
           :src="cartoon.thumb"
           :alt="cartoon.title"

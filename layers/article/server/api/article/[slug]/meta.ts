@@ -1,5 +1,6 @@
 import { articles } from '~~/server/db/schema'
 import { eq } from 'drizzle-orm'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -33,5 +34,9 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return articleResult[0]
+  return {
+    ...articleResult[0],
+    headerImage: buildImageUrl(articleResult[0].headerImage),
+    featureImage: buildImageUrl(articleResult[0].featureImage),
+  }
 })

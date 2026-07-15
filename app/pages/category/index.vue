@@ -26,7 +26,7 @@
           v-if="category.image"
           class="mb-4"
         >
-          <!-- provider="cloudflare" -->
+          <!-- provider="cloudflare" disabled: absolute media URLs -->
           <NuxtImg
             :src="category.image"
             :alt="category.name"

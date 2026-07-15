@@ -1,5 +1,6 @@
 import { articles } from '~~/server/db/schema'
 import { and, desc, eq, or, sql } from 'drizzle-orm'
+import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 
 /** Toggle in code: true => fast title-only search, false => weighted full search. */
 const TITLE_ONLY_SEARCH = true
@@ -42,7 +43,7 @@ export default defineEventHandler(async (event) => {
       )
       .orderBy(desc(articles.publishedAt))
 
-    return await paginateResults(query, event)
+    return resolvePaginatedImageFields(await paginateResults(query, event), ['featureImage'])
   }
 
   /*
@@ -98,5 +99,5 @@ export default defineEventHandler(async (event) => {
       desc(articles.publishedAt),
     )
 
-  return await paginateResults(query, event)
+  return resolvePaginatedImageFields(await paginateResults(query, event), ['featureImage'])
 })

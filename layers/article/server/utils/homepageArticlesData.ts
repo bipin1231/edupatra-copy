@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, lt, notInArray } from 'drizzle-orm'
 import { articles, articlesToCategories, categories, homepageTopNews } from '~~/server/db/schema'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 import { TOP_NEWS_LIMIT } from './topNewsAdmin'
 
 export type HomeArticle = {
@@ -69,7 +70,7 @@ function serializeArticle(row: ArticleRow): HomeArticle {
     slug: row.slug,
     title: row.title,
     excerpt: row.excerpt,
-    featureImage: row.featureImage || row.thumbnail || null,
+    featureImage: buildImageUrl(row.featureImage || row.thumbnail || null),
     publishedAt: date ? date.toISOString() : null,
     categorySlug: row.categorySlug || '',
     categoryName: row.categoryName || 'Uncategorized',

@@ -1,5 +1,6 @@
 import { articles, articlesToTags, tags } from '~~/server/db/schema'
 import { and, desc, eq } from 'drizzle-orm'
+import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -38,10 +39,14 @@ export default defineEventHandler(async (event) => {
     publishedAt: articles.publishedAt,
   }).from(articles).innerJoin(articlesToTags, eq(articles.id, articlesToTags.articleId)).where(and(eq(articlesToTags.tagId, tag.id), eq(articles.published, true))).orderBy(desc(articles.publishedAt))
 
-  const articlesResult = await paginateResults(query, event)
+  const articlesResult = resolvePaginatedImageFields(
+    await paginateResults(query, event),
+    ['featureImage'],
+  )
 
   return {
     ...tag,
+    image: buildImageUrl(tag.image),
     articles: articlesResult,
   }
 })

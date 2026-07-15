@@ -55,9 +55,16 @@ export default defineNuxtConfig({
     },
   },
 
-  // image: {
-  //   cloudflare: {
-  //     baseURL: process.env.NUXT_PUBLIC_BASE_URL,
-  //   },
-  // },
+  // Absolute media URLs from the API must not go through Cloudflare Image Resizing
+  // (that wraps as {baseURL}/cdn-cgi/image/.../https://media.../path).
+  // Nuxt Image v2 pass-through provider.
+  image: {
+    provider: 'none',
+    // cloudflare: {
+    //   baseURL: process.env.NUXT_R2_PUBLIC_URL
+    //     || process.env.NUXT_S3_PUBLIC_URL
+    //     || process.env.NUXT_S3_MEDIA_URL
+    //     || process.env.NUXT_PUBLIC_BASE_URL,
+    // },
+  },
 })

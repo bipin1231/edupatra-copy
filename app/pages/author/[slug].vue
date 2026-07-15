@@ -19,7 +19,7 @@
           v-if="obj?.image"
           class="w-48 h-48 shrink-0"
         >
-          <!-- provider="cloudflare" -->
+          <!-- provider="cloudflare" disabled: absolute media URLs -->
           <NuxtImg
             :src="obj.image"
             :alt="obj.name"

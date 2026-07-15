@@ -1,5 +1,6 @@
 import { articles, articlesToAuthors, authors } from '~~/server/db/schema'
 import { desc, eq, sql } from 'drizzle-orm'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 export default defineEventHandler(async () => {
   const db = useDb()
@@ -18,5 +19,8 @@ export default defineEventHandler(async () => {
     .groupBy(authors.id, authors.name, authors.slug, authors.description, authors.image)
     .orderBy(desc(sql`"latestArticleAt"`))
 
-  return authorsResult
+  return authorsResult.map(author => ({
+    ...author,
+    image: buildImageUrl(author.image),
+  }))
 })

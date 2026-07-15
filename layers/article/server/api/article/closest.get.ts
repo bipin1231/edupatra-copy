@@ -1,5 +1,6 @@
 import { and, desc, eq, isNotNull, lte } from 'drizzle-orm'
 import { articles } from '~~/server/db/schema'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 /**
  * Query: `date=YYYY-MM-DD` - returns the published article with the latest
@@ -44,5 +45,8 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return row
+  return {
+    ...row,
+    featureImage: buildImageUrl(row.featureImage),
+  }
 })

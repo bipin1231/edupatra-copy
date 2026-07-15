@@ -25,7 +25,7 @@
           :to="`/author/${author.slug}`"
           class="flex items-center gap-3 bg-neutral-100 dark:bg-neutral-700 px-4 py-3 rounded-lg"
         >
-          <!-- provider="cloudflare" -->
+          <!-- provider="cloudflare" disabled: absolute media URLs -->
           <NuxtImg
             v-if="author.image"
             :src="author.image"
@@ -65,7 +65,7 @@
       v-if="obj.featureImage"
       class="mb-8"
     >
-      <!-- provider="cloudflare" -->
+      <!-- provider="cloudflare" disabled: absolute media URLs -->
       <NuxtImg
         :src="obj.featureImage"
         :alt="obj.title"

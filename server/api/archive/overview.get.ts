@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, gte, isNotNull, lte } from 'drizzle-orm'
 import { articles } from '~~/server/db/schema'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 const articleSelect = {
   title: articles.title,
@@ -26,6 +27,13 @@ function isoDateYmd(date: Date): string {
   const month = String(date.getUTCMonth() + 1).padStart(2, '0')
   const day = String(date.getUTCDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+function withResolvedFeatureImage<T extends { featureImage: string | null }>(item: T) {
+  return {
+    ...item,
+    featureImage: buildImageUrl(item.featureImage),
+  }
 }
 
 /**
@@ -88,13 +96,13 @@ export default defineEventHandler(async () => {
   }
 
   return {
-    recentArticles,
+    recentArticles: recentArticles.map(withResolvedFeatureImage),
     articlesFiveYearsAgo: {
       targetDate: targetDateYmd,
       matchedDate: closestArticle?.publishedAt
         ? isoDateYmd(closestArticle.publishedAt)
         : null,
-      items: articlesFiveYearsAgo,
+      items: articlesFiveYearsAgo.map(withResolvedFeatureImage),
     },
   }
 })

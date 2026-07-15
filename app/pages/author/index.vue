@@ -27,7 +27,7 @@
             v-if="author.image"
             class="w-16 h-16 shrink-0"
           >
-            <!-- provider="cloudflare" -->
+            <!-- provider="cloudflare" disabled: absolute media URLs -->
             <NuxtImg
               :src="author.image"
               :alt="author.name"

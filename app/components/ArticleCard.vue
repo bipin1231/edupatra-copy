@@ -9,7 +9,7 @@
         v-if="obj.featureImage"
         class="aspect-video w-full shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-900"
       >
-        <!-- provider="cloudflare" -->
+        <!-- provider="cloudflare" disabled: absolute media URLs -->
         <NuxtImg
           :src="obj.featureImage"
           :alt="obj.title"

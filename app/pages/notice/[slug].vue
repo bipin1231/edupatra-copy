@@ -19,6 +19,7 @@
       v-if="obj.thumbnail"
       class="mb-8"
     >
+      <!-- provider="cloudflare" disabled: absolute media URLs -->
       <NuxtImg
         :src="obj.thumbnail"
         :alt="obj.title"

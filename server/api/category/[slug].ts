@@ -1,4 +1,5 @@
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
+import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { and, desc, eq, inArray } from 'drizzle-orm'
 
@@ -29,13 +30,16 @@ export default defineEventHandler(async (event) => {
     ))
     .orderBy(desc(articles.publishedAt))
 
-  const articlesResult = await paginateResults(query, event)
+  const articlesResult = resolvePaginatedImageFields(
+    await paginateResults(query, event),
+    ['featureImage'],
+  )
 
   return {
     name: categoryData.category.name,
     slug: categoryData.category.slug,
     description: categoryData.category.description,
-    image: categoryData.category.image,
+    image: buildImageUrl(categoryData.category.image),
     articles: articlesResult,
   }
 })

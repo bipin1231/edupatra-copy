@@ -68,7 +68,7 @@ defineProps<{ obj: Article | null }>()
             class="block"
             style="min-width: 14rem;"
           >
-            <!-- provider="cloudflare" -->
+            <!-- provider="cloudflare" disabled: absolute media URLs -->
             <NuxtImg
               :src="obj.featureImage"
               :alt="obj.title"

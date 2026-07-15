@@ -1,5 +1,6 @@
 import { eq, sql } from 'drizzle-orm'
 import { articles } from '~~/server/db/schema'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 export type RelatedArticle = {
   slug: string
@@ -143,7 +144,11 @@ export async function fetchRelatedArticlesByCategoryFromSlug(
   const pages = resultCount === 0 ? 0 : Math.ceil(resultCount / size)
 
   return {
-    results: results as unknown as RelatedArticle[],
+    results: (results as unknown as RelatedArticle[]).map(article => ({
+      ...article,
+      headerImage: buildImageUrl(article.headerImage),
+      featureImage: buildImageUrl(article.featureImage),
+    })),
     pagination: {
       page: currentPage,
       size,

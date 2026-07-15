@@ -1,6 +1,6 @@
-import { getCartoonBySlug, getOtherCartoons } from '~/data/cartoons'
+import { getCartoonBySlug } from '~/data/cartoons'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler((event) => {
   const slug = getRouterParam(event, 'slug')
   if (!slug) {
     throw createError({ statusCode: 400, statusMessage: 'Slug is required' })
@@ -11,8 +11,5 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Cartoon not found' })
   }
 
-  return {
-    ...cartoon,
-    others: getOtherCartoons(slug),
-  }
+  return cartoon
 })

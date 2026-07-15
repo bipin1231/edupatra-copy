@@ -1,6 +1,6 @@
 import type { notices } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
-import { adToBsStr, formatNaturalTime } from '#layers/base/server/utils/nepdate'
+import { adToBsStr } from '#layers/base/server/utils/nepdate'
 import { resolveNoticeUrl } from '#layers/base/server/utils/excerpt'
 
 type NoticeListInput = {
@@ -32,50 +32,6 @@ export function toNoticeListItem(notice: NoticeListInput) {
   const date = getNoticeDate(notice)
   return {
     title: notice.title,
-    natural_time: formatNaturalTime(date),
-    bs_date: notice.bsDate || adToBsStr(date),
-    thumbnail: buildImageUrl(notice.thumbnail, 'snippet'),
-    slug: notice.slug,
-    organization_obj: toOrganizationObj(notice),
-  }
-}
-
-export function toNoticeHome(notice: NoticeListInput) {
-  const date = getNoticeDate(notice)
-  return {
-    title: notice.title,
-    slug: notice.slug,
-    natural_time: formatNaturalTime(date),
-    organization_obj: toOrganizationObj(notice),
-  }
-}
-
-export function toNoticeDetail(
-  notice: typeof notices.$inferSelect,
-  related: {
-    organization: { name: string, slug: string } | null
-    tags: { name: string, slug: string }[]
-  },
-) {
-  const date = getNoticeDate(notice)
-  return {
-    title: notice.title,
-    bs_date: notice.bsDate || adToBsStr(date),
-    thumbnail: buildImageUrl(notice.thumbnail, 'og'),
-    slug: notice.slug,
-    organization_obj: related.organization
-      ? { slug: related.organization.slug, name: related.organization.name }
-      : undefined,
-    content: notice.content,
-    tags: related.tags,
-    url: resolveNoticeUrl(notice.slug),
-  }
-}
-
-export function toModernNoticeListItem(notice: NoticeListInput) {
-  const date = getNoticeDate(notice)
-  return {
-    title: notice.title,
     slug: notice.slug,
     excerpt: notice.content ? notice.content.slice(0, 200) : '',
     thumbnail: buildImageUrl(notice.thumbnail, 'snippet'),
@@ -85,7 +41,7 @@ export function toModernNoticeListItem(notice: NoticeListInput) {
   }
 }
 
-export function toModernNoticeDetail(
+export function toNoticeDetail(
   notice: typeof notices.$inferSelect,
   related: {
     organization: { name: string, slug: string } | null

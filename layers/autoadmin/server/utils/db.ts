@@ -1,56 +1,13 @@
-import type { drizzle as DrizzleLibsqlFn } from 'drizzle-orm/libsql'
-import type { drizzle as DrizzlePgFn } from 'drizzle-orm/node-postgres'
 import process from 'node:process'
 import { drizzle as drizzleD1 } from 'drizzle-orm/d1'
+import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres'
 import { getConfiguredAdminDialect } from './dialect'
 
 export type AdminDbDialect = 'sqlite' | 'postgresql' | 'd1'
 
 export interface HyperdriveBinding { connectionString?: string }
 
-type DrizzlePg = typeof DrizzlePgFn
-type DrizzleLibsql = typeof DrizzleLibsqlFn
-
-type DBType = ReturnType<typeof drizzleD1> | ReturnType<DrizzleLibsql> | ReturnType<DrizzlePg>
-
-// The db drivers are loaded lazily so that projects using SQLite/libsql/D1 don't need the optional `pg` package installed.
-let pgDriverLoadError: unknown
-// eslint-disable-next-line antfu/no-top-level-await
-const drizzlePg: DrizzlePg | undefined = await import('drizzle-orm/node-postgres')
-  .then(mod => mod.drizzle)
-  .catch((error) => {
-    pgDriverLoadError = error
-    return undefined
-  })
-
-let libsqlDriverLoadError: unknown
-// eslint-disable-next-line antfu/no-top-level-await
-const drizzleLibsql: DrizzleLibsql | undefined = await import('drizzle-orm/libsql')
-  .then(mod => mod.drizzle)
-  .catch((error) => {
-    libsqlDriverLoadError = error
-    return undefined
-  })
-
-function requirePgDriver(): DrizzlePg {
-  if (!drizzlePg) {
-    throw new Error(
-      'AutoAdmin: a PostgreSQL connection was configured, but the "pg" package could not be loaded. Install it in your project, e.g. `npx nypm add pg`.',
-      { cause: pgDriverLoadError },
-    )
-  }
-  return drizzlePg
-}
-
-function requireLibsqlDriver(): DrizzleLibsql {
-  if (!drizzleLibsql) {
-    throw new Error(
-      'AutoAdmin: a SQLite/libsql connection was configured, but the "@libsql/client" package could not be loaded. Install it in your project, e.g. `npx nypm add @libsql/client`.',
-      { cause: libsqlDriverLoadError },
-    )
-  }
-  return drizzleLibsql
-}
+type DBType = ReturnType<typeof drizzleD1> | ReturnType<typeof drizzlePg>
 
 export interface AutoAdminDbTypes {}
 
@@ -61,10 +18,8 @@ type ResolvedAdminDbDialect = AutoAdminDbTypes extends { dialect: infer D }
   : 'sqlite'
 
 export type AdminDbTypeForDialect<D extends AdminDbDialect> = D extends 'postgresql'
-  ? ReturnType<DrizzlePg>
-  : D extends 'd1'
-    ? ReturnType<typeof drizzleD1>
-    : ReturnType<DrizzleLibsql>
+  ? ReturnType<typeof drizzlePg>
+  : ReturnType<typeof drizzleD1>
 
 export type AdminDbType = AdminDbTypeForDialect<ResolvedAdminDbDialect>
 
@@ -86,7 +41,7 @@ export function useAdminDb(): AdminDbType {
         casing: 'snake_case',
         logger: logDb,
       })
-      // eslint-disable-next-line no-console
+
       console.info('Using D1 database')
     }
     else {
@@ -100,9 +55,8 @@ export function useAdminDb(): AdminDbType {
         hyperdriveBinding = (process.env.HYPERDRIVE || globalEnv.__env__?.HYPERDRIVE || globalEnv.HYPERDRIVE) as HyperdriveBinding | undefined
       }
       if (hyperdriveBinding && hyperdriveBinding.connectionString) {
-        // eslint-disable-next-line no-console
         console.info('Using PostgreSQL database via Hyperdrive')
-        return requirePgDriver()({
+        return drizzlePg({
           connection: {
             connectionString: hyperdriveBinding.connectionString,
           },
@@ -112,25 +66,20 @@ export function useAdminDb(): AdminDbType {
       }
       else if (config.databaseUrl) {
         const dialect = getConfiguredAdminDialect(config)
-        if (dialect === 'postgresql') {
-          // eslint-disable-next-line no-console
-          console.info('Using PostgreSQL database')
-          return requirePgDriver()({
-            connection: {
-              connectionString: config.databaseUrl as string,
-            },
-            casing: 'snake_case',
-            logger: logDb,
-          }) as unknown as AdminDbType
+        if (dialect !== 'postgresql') {
+          throw new Error(
+            `AutoAdmin: unsupported database dialect "${dialect}". Configure PostgreSQL (NUXT_DATABASE_URL) or a D1 binding.`,
+          )
         }
-        else {
-          _db = requireLibsqlDriver()(config.databaseUrl as string, {
-            casing: 'snake_case',
-            logger: logDb,
-          })
-          // eslint-disable-next-line no-console
-          console.info('Using SQLite database')
-        }
+
+        console.info('Using PostgreSQL database')
+        return drizzlePg({
+          connection: {
+            connectionString: config.databaseUrl as string,
+          },
+          casing: 'snake_case',
+          logger: logDb,
+        }) as unknown as AdminDbType
       }
       else {
         throw new Error('No database binding or configuration found for autoadmin.')

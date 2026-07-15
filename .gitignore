@@ -25,3 +25,5 @@ logs
 
 # SQLite database file
 server/db/db.sqlite
+.wrangler
+.pnpm-store

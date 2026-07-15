@@ -91,7 +91,6 @@ export default defineAppConfig({
       },
     } as Record<string, FooterSection>,
     bottomLinks: [
-      { label: 'Advertise with us', to: '/advertise-with-us' },
       { label: 'Privacy Policy', to: '/privacy' },
     ] as BottomLink[],
   },

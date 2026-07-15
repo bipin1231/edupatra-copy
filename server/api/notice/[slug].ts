@@ -1,5 +1,7 @@
 import { getNoticeBySlug, getNoticeRelations } from '~~/server/services/notice/noticeQueries'
-import { toNoticeDetail } from '~~/server/services/notice/noticeSerializers'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { adToBsStr } from '#layers/base/server/utils/nepdate'
+import { resolveNoticeUrl } from '#layers/base/server/utils/excerpt'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -14,5 +16,19 @@ export default defineEventHandler(async (event) => {
   }
 
   const related = await getNoticeRelations(db, notice.id)
-  return toNoticeDetail(notice, related)
+  const publishedAt = notice.createdAt
+
+  return {
+    title: notice.title,
+    slug: notice.slug,
+    content: notice.content,
+    bsDate: notice.bsDate || adToBsStr(publishedAt),
+    thumbnail: buildImageUrl(notice.thumbnail, 'og'),
+    publishedAt,
+    organization: related.organization
+      ? { slug: related.organization.slug, name: related.organization.name }
+      : undefined,
+    tags: related.tags,
+    url: resolveNoticeUrl(notice.slug),
+  }
 })

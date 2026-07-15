@@ -8,10 +8,10 @@
         {{ obj.title }}
       </h1>
       <p
-        v-if="obj.organization_obj"
-        class="text-sm text-neutral-500"
+        v-if="obj.organization"
+        class="text-sm text-neutral-500 dark:text-neutral-400"
       >
-        {{ obj.organization_obj.name }}
+        {{ obj.organization.name }}
       </p>
     </header>
 

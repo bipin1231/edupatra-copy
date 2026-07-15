@@ -9,7 +9,7 @@
       </h1>
       <p
         v-if="obj.organization"
-        class="text-sm text-neutral-500"
+        class="text-sm text-neutral-500 dark:text-neutral-400"
       >
         {{ obj.organization.name }}
       </p>

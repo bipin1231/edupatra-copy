@@ -1,7 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-
   modules: ['@nuxt/eslint', '@nuxt/image'],
   devtools: { enabled: false },
   css: ['./app/assets/css/main.css'],
@@ -22,6 +21,23 @@ export default defineNuxtConfig({
       },
     },
   },
+  compatibilityDate: '2025-07-15',
+
+  routeRules: {
+    '/api/mobile/**': {
+      cors: true,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      },
+    },
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
   hooks: {
     'pages:extend'(pages) {
       for (const page of pages) {
@@ -42,11 +58,6 @@ export default defineNuxtConfig({
         page.meta.middleware = middlewareList
       }
     },
-  },
-  compatibilityDate: '2025-07-15',
-
-  vite: {
-    plugins: [tailwindcss()],
   },
 
   eslint: {

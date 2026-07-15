@@ -84,3 +84,26 @@ export function toModernNoticeListItem(notice: NoticeListInput) {
     organization: toOrganizationObj(notice),
   }
 }
+
+export function toModernNoticeDetail(
+  notice: typeof notices.$inferSelect,
+  related: {
+    organization: { name: string, slug: string } | null
+    tags: { name: string, slug: string }[]
+  },
+) {
+  const date = getNoticeDate(notice)
+  return {
+    title: notice.title,
+    slug: notice.slug,
+    content: notice.content,
+    bsDate: notice.bsDate || adToBsStr(date),
+    thumbnail: buildImageUrl(notice.thumbnail, 'og'),
+    publishedAt: date,
+    organization: related.organization
+      ? { slug: related.organization.slug, name: related.organization.name }
+      : undefined,
+    tags: related.tags,
+    url: resolveNoticeUrl(notice.slug),
+  }
+}

@@ -1,19 +1,6 @@
 import { relations } from 'drizzle-orm'
-import { boolean, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+import { integer, pgTable, serial, timestamp } from 'drizzle-orm/pg-core'
 import { tags } from '../../layers/article/server/schema'
-
-export const ads = pgTable('ads', {
-  id: serial().primaryKey(),
-  start: timestamp({ withTimezone: true, mode: 'date' }).notNull(),
-  end: timestamp({ withTimezone: true, mode: 'date' }).notNull(),
-  file: text().notNull(),
-  enabled: boolean().notNull().default(false),
-  title: text(),
-  url: text(),
-  slot: text().notNull(),
-  createdAt: timestamp({ withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-  updatedAt: timestamp({ withTimezone: true, mode: 'date' }).notNull().defaultNow().$onUpdate(() => new Date()),
-})
 
 export const siteSettings = pgTable('site_settings', {
   id: serial().primaryKey(),

@@ -1,3 +1,5 @@
+import ads from '../../../config/ads.json'
+
 interface MenuItemChild {
   label: string
   to: string
@@ -30,9 +32,20 @@ interface BottomLink {
   order?: number
 }
 
+interface AdSlotConfig {
+  _id?: string
+  slot: string
+  desktopImage?: string
+  mobileImage?: string
+  description?: string
+  /** Internal path (e.g. `/page`) or external URL (`https://…`). When set, the creative is clickable. */
+  href?: string
+}
+
 export default defineAppConfig({
   siteName: 'Edupatra',
   logoPath: '/edupatra-logo.svg',
+  adSlots: ads as AdSlotConfig[],
   navigation: {
     menuItems: [
       { label: 'गृहपृष्ठ', to: '/', order: 0 },

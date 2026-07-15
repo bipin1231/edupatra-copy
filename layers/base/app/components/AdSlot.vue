@@ -1,0 +1,98 @@
+<template>
+  <component
+    :is="rootTag"
+    v-if="ad"
+    v-bind="rootBind"
+    :class="[wrapperClass, ad.href?.trim() ? 'block' : '']"
+    aria-label="Advertisement"
+  >
+    <NuxtImg
+      v-if="ad.desktopImage"
+      :src="ad.desktopImage"
+      :alt="ad.description"
+      :class="['hidden md:block', desktopClass]"
+      loading="lazy"
+    />
+
+    <NuxtImg
+      v-if="ad.mobileImage"
+      :src="ad.mobileImage"
+      :alt="ad.description"
+      :class="['md:hidden', mobileClass]"
+      loading="lazy"
+    />
+  </component>
+</template>
+
+<script setup lang="ts">
+import { NuxtLink } from '#components'
+import { computed } from 'vue'
+
+function isInternalAdHref(href: string) {
+  return href.startsWith('/') && !href.startsWith('//')
+}
+
+function adHrefOpensInNewTab(href: string) {
+  return (
+    href.startsWith('http://')
+    || href.startsWith('https://')
+    || href.startsWith('//')
+  )
+}
+
+type AdSlotConfig = {
+  _id?: string
+  slot: string
+  desktopImage?: string
+  mobileImage?: string
+  description?: string
+  href?: string
+}
+
+const props = withDefaults(
+  defineProps<{
+    slot: string
+    wrapperClass?: string
+    desktopClass?: string
+    mobileClass?: string
+  }>(),
+  {
+    wrapperClass: 'w-full overflow-hidden',
+    desktopClass: 'w-full h-auto object-cover mb-2',
+    mobileClass: 'w-full max-h-25 object-contain mb-2',
+  },
+)
+
+const appConfig = useAppConfig()
+
+const ad = computed<AdSlotConfig | null>(() => {
+  const cfg = appConfig as { adSlots?: AdSlotConfig[] }
+  const adSlots = cfg.adSlots
+  if (!Array.isArray(adSlots))
+    return null
+  return adSlots.find(adSlot => adSlot.slot === props.slot) ?? null
+})
+
+const rootTag = computed(() => {
+  const href = ad.value?.href?.trim()
+  if (!href)
+    return 'div'
+  return isInternalAdHref(href) ? NuxtLink : 'a'
+})
+
+const rootBind = computed(() => {
+  const href = ad.value?.href?.trim()
+  if (!href)
+    return {}
+  if (isInternalAdHref(href))
+    return { to: href, rel: 'sponsored' }
+  if (adHrefOpensInNewTab(href)) {
+    return {
+      href,
+      target: '_blank',
+      rel: 'sponsored noopener noreferrer',
+    }
+  }
+  return { href, rel: 'sponsored' }
+})
+</script>

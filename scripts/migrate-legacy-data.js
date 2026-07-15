@@ -29,7 +29,7 @@
  *   the new schema). Re-running will re-check by slug, but if you edited a
  *   migrated notice's slug in the new DB it could create a duplicate.
  *   Run this once, or add a legacy_id column to notices before re-running.
- * - ads / cartoons: plain insert, since the new tables were empty. Re-running
+ * - cartoons: plain insert, since the new tables were empty. Re-running
  *   will duplicate them — only run this part once.
  *
  * DECISIONS BAKED IN (change these if they don't match what you want):
@@ -74,7 +74,6 @@ const report = {
   notices: { migrated: 0, skipped: 0, slugFixed: 0 },
   noticeTags: { inserted: 0, missing: 0 },
   cartoons: 0,
-  ads: 0,
 }
 
 function chunk(arr, size) {
@@ -422,7 +421,7 @@ async function migrateNotices(categoryIdMap, tagIdMap) {
 }
 
 // ---------------------------------------------------------------------------
-// STEP 6: cartoons, ads (new tables were empty — plain insert, run ONCE)
+// STEP 6: cartoons (new table was empty — plain insert, run ONCE)
 // ---------------------------------------------------------------------------
 async function migrateCartoons() {
   const { rows } = await oldDb.query(`SELECT * FROM news_cartoon ORDER BY id`)
@@ -433,18 +432,6 @@ async function migrateCartoons() {
       [c.title, c.slug, c.image, c.date],
     )
     report.cartoons++
-  }
-}
-
-async function migrateAds() {
-  const { rows } = await oldDb.query(`SELECT * FROM ad_ad ORDER BY id`)
-  for (const a of rows) {
-    await newDb.query(
-      `INSERT INTO ads (start, "end", file, enabled, title, url, slot, created_at, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7, now(), now())`,
-      [a.start, a.end, a.file, a.enabled, a.title, a.url, a.slot],
-    )
-    report.ads++
   }
 }
 
@@ -464,9 +451,6 @@ async function main() {
 
   console.log('Migrating notices...')
   await migrateNotices(categoryIdMap, tagIdMap)
-
-  console.log('Migrating ads...')
-  await migrateAds()
 
   console.log('\n=== MIGRATION REPORT ===')
   console.log(JSON.stringify(report, null, 2))

@@ -1,5 +1,10 @@
 <template>
   <div class="main">
+    <LazyAdSlot
+      v-bind="{ slot: 'Home Top' }"
+      class="pb-3 md:pb-6"
+    />
+
     <!-- Top news -->
     <Featured
       v-for="article in topNews"
@@ -20,6 +25,11 @@
         />
       </div>
     </section>
+
+    <LazyAdSlot
+      v-bind="{ slot: 'Home Mid 1' }"
+      class="py-4"
+    />
 
     <!-- विचार -->
     <section
@@ -52,41 +62,53 @@
     </section>
 
     <!-- Category sections -->
-    <section
-      v-for="group in categorySections"
+    <template
+      v-for="(group, idx) in categorySections"
       :key="group.categorySlug"
-      class="mb-14"
     >
-      <div
-        v-if="group.articles.length > 0"
-        class="flex items-baseline justify-between gap-4 mb-4"
-      >
-        <NuxtLink
-          :to="`/category/${group.categorySlug}`"
-          class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
-        >
-          {{ group.categoryName }}
-        </NuxtLink>
+      <LazyAdSlot
+        v-if="idx < 3"
+        v-bind="{ slot: `Home Mid ${idx + 2}` }"
+        class="py-4"
+      />
 
-        <NuxtLink
-          :to="`/category/${group.categorySlug}`"
-          class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors min-w-16"
+      <section class="mb-14">
+        <div
+          v-if="group.articles.length > 0"
+          class="flex items-baseline justify-between gap-4 mb-4"
         >
-          View all
-        </NuxtLink>
-      </div>
+          <NuxtLink
+            :to="`/category/${group.categorySlug}`"
+            class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
+          >
+            {{ group.categoryName }}
+          </NuxtLink>
 
-      <div
-        v-if="group.articles.length > 0"
-        class="grid gap-5 lg:grid-cols-3 sm:grid-cols-1 md:grid-cols-2"
-      >
-        <ArticleCard
-          v-for="article in group.articles"
-          :key="article.slug"
-          :obj="article"
-        />
-      </div>
-    </section>
+          <NuxtLink
+            :to="`/category/${group.categorySlug}`"
+            class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors min-w-16"
+          >
+            View all
+          </NuxtLink>
+        </div>
+
+        <div
+          v-if="group.articles.length > 0"
+          class="grid gap-5 lg:grid-cols-3 sm:grid-cols-1 md:grid-cols-2"
+        >
+          <ArticleCard
+            v-for="article in group.articles"
+            :key="article.slug"
+            :obj="article"
+          />
+        </div>
+      </section>
+    </template>
+
+    <LazyAdSlot
+      v-bind="{ slot: 'Home Bottom' }"
+      class="py-4"
+    />
 
     <div
       v-if="topNews.length === 0 && nextSix.length === 0 && vichar.articles.length === 0 && categorySections.every(section => section.articles.length === 0)"

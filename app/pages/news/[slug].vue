@@ -5,6 +5,10 @@
   >
     <!-- Header -->
     <header class="mb-8">
+      <LazyAdSlot
+        v-bind="{ slot: 'Article Pre' }"
+        class="mb-0"
+      />
       <h1 class="heading">
         {{ obj.title }}
       </h1>
@@ -75,6 +79,12 @@
         loading="lazy"
       />
     </div>
+
+    <LazyAdSlot
+      v-if="obj.featureImage"
+      v-bind="{ slot: 'Article Top' }"
+      class="mb-8"
+    />
 
     <!-- eslint-disable vue/no-v-html -->
     <div

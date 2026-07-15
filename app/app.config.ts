@@ -19,6 +19,12 @@ export default defineAppConfig({
         to: '/admin/article/top-news',
         type: 'link',
       },
+      {
+        label: 'Ads',
+        icon: 'i-lucide-megaphone',
+        to: { name: 'jsonadmin-array-list', params: { modelKey: 'ads' } },
+        type: 'link',
+      },
     ],
   },
 })

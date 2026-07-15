@@ -1,11 +1,6 @@
 import { getTrendingTags } from '~~/server/services/site/trendingTags'
-import { getActiveAdsBySlot } from '~~/server/services/site/adQueries'
 
 export default defineEventHandler(async () => {
-  const db = useDb()
-  const [trending, bfs] = await Promise.all([
-    getTrendingTags(db),
-    getActiveAdsBySlot(db),
-  ])
-  return { trending, bfs }
+  const trending = await getTrendingTags(useDb())
+  return { trending }
 })

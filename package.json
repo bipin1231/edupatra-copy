@@ -10,14 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "db:drizzle": "tsx --tsconfig ./.nuxt/tsconfig.server.json node_modules/drizzle-kit/bin.cjs --config ./drizzle.config.ts",
     "db:generate": "pnpm db:drizzle generate",
-    "db:migrate": "pnpm db:drizzle migrate",
-    "db:migrate:d1": "wrangler d1 migrations apply DB --remote",
-    "db:migrate:django": "tsx --tsconfig ./.nuxt/tsconfig.server.json scripts/migrate-django-data.ts",
-    "db:create-admin": "tsx --tsconfig ./.nuxt/tsconfig.server.json scripts/create-admin-user.ts",
-    "test": "vitest run",
-    "deploy": "pnpm db:migrate:d1 && wrangler deploy"
+    "db:migrate": "pnpm db:drizzle migrate"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",

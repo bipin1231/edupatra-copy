@@ -1,268 +1,40 @@
 [
-  {
-    "description": "studi india info",
-    "desktopImage": "https://media.edusanjal.com/bfs/web_Banner_800x90.jpg",
-    "mobileImage": "",
-    "href": "http://www.studyinindiaexpo.com/",
-    "_id": "e7728b27-482e-49e1-925f-1d01b46fc8df"
-  },
-  {
-    "description": "Edusanjal +2 scholarship",
-    "desktopImage": "https://media.edusanjal.com/bfs/es-2-scholarship-edupatra_jwjqc35.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/plus-two/scholarship-application/",
-    "_id": "5c84ffb6-b090-4e1c-a7cb-2ee072502a17"
-  },
-  {
-    "description": "SEE 2078 Result",
-    "desktopImage": "https://media.edusanjal.com/bfs/see-result-2078.jpg",
-    "mobileImage": "",
-    "href": "https://see.edusanjal.com/",
-    "_id": "a0bd9730-f3f7-48eb-8a4d-9edeea8b66e5"
-  },
-  {
-    "description": "Admission edusanjal",
-    "desktopImage": "https://media.edusanjal.com/bfs/admission.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/admission/",
-    "_id": "b5cf5abd-04a1-4ce7-818f-cd6c86413139"
-  },
-  {
-    "description": "SEE Result 2079",
-    "desktopImage": "https://media.edusanjal.com/bfs/edupatra-see.webp",
-    "mobileImage": "",
-    "href": "https://see.edusanjal.com/",
-    "_id": "50d4aee6-052d-40e8-be87-2422e2f655fb"
-  },
-  {
-    "description": "Courses edusanjal",
-    "desktopImage": "https://media.edusanjal.com/bfs/es-courses.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/course/",
-    "_id": "095069fa-803a-44d9-b27f-9ab65862fc94"
-  },
-  {
-    "description": "Global School of Science",
-    "desktopImage": "https://media.edusanjal.com/bfs/gss_RmacTro.gif",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/school/global-school-science/",
-    "_id": "fc2e19ac-c8e9-40e3-8524-b0b187153664"
-  },
-  {
-    "description": "Ranakalin Shiksha",
-    "desktopImage": "https://media.edusanjal.com/bfs/Ranakalin-Shiksha-Edupatra.jpg",
-    "mobileImage": "",
-    "href": "https://thuprai.com/book/ranakalin-shiksha/",
-    "_id": "c05af367-a257-4fb6-8876-e12de49f3333"
-  },
-  {
-    "description": "Join Edusanjal's Viber Channel",
-    "desktopImage": "https://media.edusanjal.com/bfs/es-viber.jpg",
-    "mobileImage": "",
-    "href": "https://invite.viber.com/?g2=AQBpJWmOQjhcwE5eg%2B1Y3SwrkCgUUU80qUH5QxIA5El93FJfNEYxE%2FBSc2Mjmhd3",
-    "_id": "d9ecf392-5508-4692-a286-30268cce026d"
-  },
-  {
-    "description": "Bridge Course",
-    "desktopImage": "https://media.edusanjal.com/bfs/Edupatra-and-Site.jpg",
-    "mobileImage": "",
-    "href": "https://learn.edusanjal.com/bridge-course",
-    "_id": "878417ca-7f17-45d1-9257-ea846a1cb5f5"
-  },
-  {
-    "description": "After SEE Portal 2023",
-    "desktopImage": "https://media.edusanjal.com/bfs/after-SEE-EP.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/plus-two/",
-    "_id": "0b07e0a8-4057-4161-88ee-ad030a03f79a"
-  },
-  {
-    "description": "A Levels MA",
-    "desktopImage": "https://media.edusanjal.com/bfs/a-levels-ep_931EeJ0.jpg",
-    "mobileImage": "",
-    "href": "https://forms.gle/XntgbnzwqcViS5Pp7",
-    "_id": "2fd6f866-ed96-46ed-b6a5-152301415213"
-  },
-  {
-    "description": "I Tech store",
-    "desktopImage": "https://media.edusanjal.com/bfs/i-tech-edupatra_r9eRWZ3.jpg",
-    "mobileImage": "",
-    "href": "https://itechstore.com.np/",
-    "_id": "7e01276e-c0d8-469c-a468-6f9ebe50da95"
-  },
-  {
-    "description": "After SEE Portal",
-    "desktopImage": "https://media.edusanjal.com/bfs/Mid---After-SEE.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/plus-two/",
-    "_id": "24e82c28-55b8-4a27-9274-d108957f9544"
-  },
-  {
-    "description": "Texas College",
-    "desktopImage": "https://media.edusanjal.com/bfs/texas-college.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/college/texas-international-higher-secondary-school-and-college/",
-    "_id": "1c928deb-9576-4eec-a893-2c87c93006c6"
-  },
-  {
-    "description": "Himalaya College",
-    "desktopImage": "https://media.edusanjal.com/bfs/himalaya-college-1_UpiaJ01.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/college/himalaya-college-engineering/",
-    "_id": "4f32e209-0090-4607-96b1-b1bbd1c4b3f6"
-  },
-  {
-    "description": "KMC Bagbazar",
-    "desktopImage": "https://media.edusanjal.com/bfs/kmc-bagbazar-bachelor-Pre-register.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/college/kathmandu-model-college/",
-    "_id": "4e179ceb-82fa-439a-b5c0-48a624c67364"
-  },
-  {
-    "description": "Shiksha Ka Kura",
-    "desktopImage": "https://media.edusanjal.com/bfs/janata-TV-edusanjal_0juvlnt.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/watch/list/shiksha-ka-kura/",
-    "_id": "0aa1db4d-f3a4-4268-b283-8a12880294c7"
-  },
-  {
-    "description": "SAIM College",
-    "desktopImage": "https://media.edusanjal.com/bfs/SAIM-College-edupatra.jpg",
-    "mobileImage": "",
-    "href": "https://www.saim.edu.np/college-form",
-    "_id": "fe581028-abfb-4434-9326-2cff1c881b1c"
-  },
-  {
-    "description": "TU CMAT",
-    "desktopImage": "https://media.edusanjal.com/bfs/TU-BBA-CMAT-Reentrance-exam-form_2023_1280X110px_1mDNg3u.jpg",
-    "mobileImage": "",
-    "href": "https://tudoms.org/cmat/create",
-    "_id": "d845b17c-7eda-4579-9144-3927bb347f8d"
-  },
-  {
-    "description": "Thuprai - Books and E-books",
-    "desktopImage": "https://media.edusanjal.com/bfs/thuprai.com_1DRqL9e.png",
-    "mobileImage": "",
-    "href": "https://thuprai.com",
-    "_id": "5ee5e3ce-ea76-40c1-9fd9-5b2882485995"
-  },
-  {
-    "description": "Scholarship edusanjal",
-    "desktopImage": "https://media.edusanjal.com/bfs/scholarship.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/scholarship/",
-    "_id": "88875100-be42-4231-8175-49cf11612e81"
-  },
-  {
-    "description": "Schools edusanjal",
-    "desktopImage": "https://media.edusanjal.com/bfs/schools-edusanjal.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/school/",
-    "_id": "5cc1e109-c906-4a5e-b209-9e4fdde07688"
-  },
-  {
-    "description": "CMAT",
-    "desktopImage": "https://media.edusanjal.com/bfs/CMAT-re-1.jpg",
-    "mobileImage": "",
-    "href": "https://learn.edusanjal.com/program/cmat/",
-    "_id": "7400ce54-ea65-45f0-b06f-449b6b98e1ca"
-  },
-  {
-    "description": "MBA Managed Admission",
-    "desktopImage": "https://media.edusanjal.com/bfs/edupatra-MBA.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/course/master-of-business-administration-mba-pokhara-university/apply/",
-    "_id": "23615a11-b79c-419a-b5cb-9d3e6fa7173a"
-  },
-  {
-    "description": "+2 Scholarship 2023",
-    "desktopImage": "https://media.edusanjal.com/bfs/ep-800x90.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/plus-two/scholarship-application/",
-    "_id": "cae2c510-d082-4e56-a873-a56da50669f6"
-  },
-  {
-    "description": "Select college / campus",
-    "desktopImage": "https://media.edusanjal.com/bfs/es-college-campus.jpg",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/college/",
-    "_id": "83b5d393-6524-468c-b949-a0706e2a4564"
-  },
-  {
-    "description": "Managed Admission 2022",
-    "desktopImage": "https://media.edusanjal.com/bfs/edupatra-banner_Ma9Yt2E.webp",
-    "mobileImage": "",
-    "href": "https://bit.ly/3UcTAxX",
-    "_id": "06fcd839-8dab-4c4e-a859-7ecbe553223c"
-  },
-  {
-    "description": "Masters Portal",
-    "desktopImage": "https://media.edusanjal.com/bfs/masters-portal-edupatra_BXRycXq.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/masters/",
-    "_id": "856fc22a-ca24-4fb1-9072-ddd2d8f85511"
-  },
-  {
-    "description": "NTC",
-    "desktopImage": "https://media.edusanjal.com/bfs/970_x120_Pxl_GMErW72.gif",
-    "mobileImage": "",
-    "href": "https://www.ntc.net.np/",
-    "_id": "9f422ede-22f3-416f-84e2-1df63d032f07"
-  },
-  {
-    "description": "PCPS",
-    "desktopImage": "https://media.edusanjal.com/bfs/Desktop_Lsfmuaf_Lj1f0rk.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/college/patan-college-professional-studies-pcps/",
-    "_id": "65b7be82-c54c-4bd0-ab7f-d7962347fa65"
-  },
-  {
-    "description": "Edusanjal",
-    "desktopImage": "https://media.edusanjal.com/bfs/Edusanjal_Counseling.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/",
-    "_id": "0e37a99b-fa73-4c08-a4a2-2db6617398cb"
-  },
-  {
-    "description": "SEE Result 2082",
-    "desktopImage": "https://media.edusanjal.com/bfs/SEE_Result_2082.png",
-    "mobileImage": "",
-    "href": "http://see.edusanjal.com",
-    "_id": "29e79545-e281-4727-86cf-3dbee405655c"
-  },
-  {
-    "description": "pre school",
-    "desktopImage": "https://media.edusanjal.com/bfs/PreSchool_2.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/school/grade/pre-school/",
-    "_id": "cbda0992-a0b4-419b-a89a-23d6e4346d72"
-  },
-  {
-    "description": "+2 School",
-    "desktopImage": "https://media.edusanjal.com/bfs/Banner_4_6twHscg.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/school/grade/plus-2/",
-    "_id": "fb7d4c95-4e40-401b-9650-ee0b1be1d731"
-  },
-  {
-    "description": "Degrees offered in nepal",
-    "desktopImage": "https://media.edusanjal.com/bfs/Degrees_offered__in_nepal.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/degree/level/bachelors/",
-    "_id": "916fa2b0-0ee6-4019-9971-9f452249bbd4"
-  },
-  {
-    "description": "Counseling",
-    "desktopImage": "https://media.edusanjal.com/bfs/Counseling.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/admission/counseling/",
-    "_id": "894317a7-ff2c-4389-a51c-d5d6d15af143"
-  },
-  {
-    "description": "Bachelors Portal",
-    "desktopImage": "https://media.edusanjal.com/bfs/Edupatra.png",
-    "mobileImage": "",
-    "href": "https://edusanjal.com/bachelors/",
-    "_id": "af71ecc1-753f-443b-8433-638530713c83"
-  }
-]
+    { "slot": "T1", "description": "studi india info", "desktopImage": "https://media.edusanjal.com/bfs/web_Banner_800x90.jpg", "mobileImage": "", "href": "http://www.studyinindiaexpo.com/", "_id": "" },
+    { "slot": "T1", "description": "Edusanjal +2 scholarship", "desktopImage": "https://media.edusanjal.com/bfs/es-2-scholarship-edupatra_jwjqc35.png", "mobileImage": "", "href": "https://edusanjal.com/plus-two/scholarship-application/", "_id": "" },
+    { "slot": "T1", "description": "SEE 2078 Result", "desktopImage": "https://media.edusanjal.com/bfs/see-result-2078.jpg", "mobileImage": "", "href": "https://see.edusanjal.com/", "_id": "" },
+    { "slot": "M2", "description": "Admission edusanjal", "desktopImage": "https://media.edusanjal.com/bfs/admission.jpg", "mobileImage": "", "href": "https://edusanjal.com/admission/", "_id": "" },
+    { "slot": "T1", "description": "SEE Result 2079", "desktopImage": "https://media.edusanjal.com/bfs/edupatra-see.webp", "mobileImage": "", "href": "https://see.edusanjal.com/", "_id": "" },
+    { "slot": "M3", "description": "Courses edusanjal", "desktopImage": "https://media.edusanjal.com/bfs/es-courses.jpg", "mobileImage": "", "href": "https://edusanjal.com/course/", "_id": "" },
+    { "slot": "B4", "description": "Global School of Science", "desktopImage": "https://media.edusanjal.com/bfs/gss_RmacTro.gif", "mobileImage": "", "href": "https://edusanjal.com/school/global-school-science/", "_id": "" },
+    { "slot": "T1", "description": "Ranakalin Shiksha", "desktopImage": "https://media.edusanjal.com/bfs/Ranakalin-Shiksha-Edupatra.jpg", "mobileImage": "", "href": "https://thuprai.com/book/ranakalin-shiksha/", "_id": "" },
+    { "slot": "T1", "description": "Join Edusanjal's Viber Channel", "desktopImage": "https://media.edusanjal.com/bfs/es-viber.jpg", "mobileImage": "", "href": "https://invite.viber.com/?g2=AQBpJWmOQjhcwE5eg%2B1Y3SwrkCgUUU80qUH5QxIA5El93FJfNEYxE%2FBSc2Mjmhd3", "_id": "" },
+    { "slot": "M2", "description": "Bridge Course", "desktopImage": "https://media.edusanjal.com/bfs/Edupatra-and-Site.jpg", "mobileImage": "", "href": "https://learn.edusanjal.com/bridge-course", "_id": "" },
+    { "slot": "M2", "description": "After SEE Portal 2023", "desktopImage": "https://media.edusanjal.com/bfs/after-SEE-EP.jpg", "mobileImage": "", "href": "https://edusanjal.com/plus-two/", "_id": "" },
+    { "slot": "M3", "description": "A Levels MA", "desktopImage": "https://media.edusanjal.com/bfs/a-levels-ep_931EeJ0.jpg", "mobileImage": "", "href": "https://forms.gle/XntgbnzwqcViS5Pp7", "_id": "" },
+    { "slot": "B4", "description": "I Tech store", "desktopImage": "https://media.edusanjal.com/bfs/i-tech-edupatra_r9eRWZ3.jpg", "mobileImage": "", "href": "https://itechstore.com.np/", "_id": "" },
+    { "slot": "T1", "description": "After SEE Portal", "desktopImage": "https://media.edusanjal.com/bfs/Mid---After-SEE.jpg", "mobileImage": "", "href": "https://edusanjal.com/plus-two/", "_id": "" },
+    { "slot": "B4", "description": "Texas College", "desktopImage": "https://media.edusanjal.com/bfs/texas-college.jpg", "mobileImage": "", "href": "https://edusanjal.com/college/texas-international-higher-secondary-school-and-college/", "_id": "" },
+    { "slot": "B5", "description": "Himalaya College", "desktopImage": "https://media.edusanjal.com/bfs/himalaya-college-1_UpiaJ01.jpg", "mobileImage": "", "href": "https://edusanjal.com/college/himalaya-college-engineering/", "_id": "" },
+    { "slot": "B5", "description": "KMC Bagbazar", "desktopImage": "https://media.edusanjal.com/bfs/kmc-bagbazar-bachelor-Pre-register.jpg", "mobileImage": "", "href": "https://edusanjal.com/college/kathmandu-model-college/", "_id": "" },
+    { "slot": "M3", "description": "Shiksha Ka Kura", "desktopImage": "https://media.edusanjal.com/bfs/janata-TV-edusanjal_0juvlnt.jpg", "mobileImage": "", "href": "https://edusanjal.com/watch/list/shiksha-ka-kura/", "_id": "" },
+    { "slot": "T1", "description": "SAIM College", "desktopImage": "https://media.edusanjal.com/bfs/SAIM-College-edupatra.jpg", "mobileImage": "", "href": "https://www.saim.edu.np/college-form", "_id": "" },
+    { "slot": "T1", "description": "TU CMAT", "desktopImage": "https://media.edusanjal.com/bfs/TU-BBA-CMAT-Reentrance-exam-form_2023_1280X110px_1mDNg3u.jpg", "mobileImage": "", "href": "https://tudoms.org/cmat/create", "_id": "" },
+    { "slot": "M3", "description": "Thuprai - Books and E-books", "desktopImage": "https://media.edusanjal.com/bfs/thuprai.com_1DRqL9e.png", "mobileImage": "", "href": "https://thuprai.com", "_id": "" },
+    { "slot": "T1", "description": "Scholarship edusanjal", "desktopImage": "https://media.edusanjal.com/bfs/scholarship.jpg", "mobileImage": "", "href": "https://edusanjal.com/scholarship/", "_id": "" },
+    { "slot": "B5", "description": "Schools edusanjal", "desktopImage": "https://media.edusanjal.com/bfs/schools-edusanjal.jpg", "mobileImage": "", "href": "https://edusanjal.com/school/", "_id": "" },
+    { "slot": "T1", "description": "CMAT", "desktopImage": "https://media.edusanjal.com/bfs/CMAT-re-1.jpg", "mobileImage": "", "href": "https://learn.edusanjal.com/program/cmat/", "_id": "" },
+    { "slot": "T1", "description": "MBA Managed Admission", "desktopImage": "https://media.edusanjal.com/bfs/edupatra-MBA.jpg", "mobileImage": "", "href": "https://edusanjal.com/course/master-of-business-administration-mba-pokhara-university/apply/", "_id": "" },
+    { "slot": "T1", "description": "+2 Scholarship 2023", "desktopImage": "https://media.edusanjal.com/bfs/ep-800x90.jpg", "mobileImage": "", "href": "https://edusanjal.com/plus-two/scholarship-application/", "_id": "" },
+    { "slot": "B4", "description": "Select college / campus", "desktopImage": "https://media.edusanjal.com/bfs/es-college-campus.jpg", "mobileImage": "", "href": "https://edusanjal.com/college/", "_id": "" },
+    { "slot": "M2", "description": "Managed Admission 2022", "desktopImage": "https://media.edusanjal.com/bfs/edupatra-banner_Ma9Yt2E.webp", "mobileImage": "", "href": "https://bit.ly/3UcTAxX", "_id": "" },
+    { "slot": "M2", "description": "Masters Portal", "desktopImage": "https://media.edusanjal.com/bfs/masters-portal-edupatra_BXRycXq.png", "mobileImage": "", "href": "https://edusanjal.com/masters/", "_id": "" },
+    { "slot": "M3", "description": "NTC", "desktopImage": "https://media.edusanjal.com/bfs/970_x120_Pxl_GMErW72.gif", "mobileImage": "", "href": "https://www.ntc.net.np/", "_id": "" },
+    { "slot": "T1", "description": "PCPS", "desktopImage": "https://media.edusanjal.com/bfs/Desktop_Lsfmuaf_Lj1f0rk.png", "mobileImage": "", "href": "https://edusanjal.com/college/patan-college-professional-studies-pcps/", "_id": "" },
+    { "slot": "T1", "description": "Edusanjal", "desktopImage": "https://media.edusanjal.com/bfs/Edusanjal_Counseling.png", "mobileImage": "", "href": "https://edusanjal.com/", "_id": "" },
+    { "slot": "T1", "description": "SEE Result 2082", "desktopImage": "https://media.edusanjal.com/bfs/SEE_Result_2082.png", "mobileImage": "", "href": "http://see.edusanjal.com", "_id": "" },
+    { "slot": "M3", "description": "pre school", "desktopImage": "https://media.edusanjal.com/bfs/PreSchool_2.png", "mobileImage": "", "href": "https://edusanjal.com/school/grade/pre-school/", "_id": "" },
+    { "slot": "M3", "description": "+2 School", "desktopImage": "https://media.edusanjal.com/bfs/Banner_4_6twHscg.png", "mobileImage": "", "href": "https://edusanjal.com/school/grade/plus-2/", "_id": "" },
+    { "slot": "M3", "description": "Degrees offered in nepal", "desktopImage": "https://media.edusanjal.com/bfs/Degrees_offered__in_nepal.png", "mobileImage": "", "href": "https://edusanjal.com/degree/level/bachelors/", "_id": "" },
+    { "slot": "B4", "description": "Counseling", "desktopImage": "https://media.edusanjal.com/bfs/Counseling.png", "mobileImage": "", "href": "https://edusanjal.com/admission/counseling/", "_id": "" },
+    { "slot": "B5", "description": "Bachelors Portal", "desktopImage": "https://media.edusanjal.com/bfs/Edupatra.png", "mobileImage": "", "href": "https://edusanjal.com/bachelors/", "_id": "" }
+  ]

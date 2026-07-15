@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "db:generate": "pnpm db:drizzle generate",
-    "db:migrate": "pnpm db:drizzle migrate"
+    "db:migrate": "pnpm db:drizzle migrate",
+    "db:create-admin": "tsx scripts/create-admin-user.ts",
+    "db:migrate-legacy": "tsx server/scripts/migrate-legacy-data.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
@@ -52,10 +54,5 @@
     "vite": "^8.1.4",
     "vitest": "^4.1.10",
     "wrangler": "^4.110.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "unimport": "~5.6.0"
-    }
   }
 }

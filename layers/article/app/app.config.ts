@@ -3,22 +3,13 @@ export default defineAppConfig({
     menuItems: [
     ],
     footerLinks: {
-      sitemap: {
-        label: 'Sitemap',
+      content: {
+        label: 'सामग्री',
         links: [
-          { label: 'Categories', to: '/category' },
-          { label: 'Tags', to: '/tag' },
-          { label: 'Authors', to: '/author' },
-          { label: 'Notices', to: '/notice' },
-          { label: 'Cartoons', to: '/cartoon' },
-        ],
-      },
-      archive: {
-        label: 'Archive',
-        links: [
-          { label: 'All Articles', to: '/article' },
-          { label: 'Archive', to: '/archive' },
-          { label: 'Search', to: '/search' },
+          { label: 'सबै लेख', to: '/article' },
+          { label: 'क्याटेगरी', to: '/category' },
+          { label: 'ट्याग', to: '/tag' },
+          { label: 'लेखक', to: '/author' },
         ],
       },
     },

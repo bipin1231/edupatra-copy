@@ -17,6 +17,9 @@ export default defineNuxtConfig({
     databaseUrl: '',
     public: {
       googleCseId: process.env.NUXT_PUBLIC_GOOGLE_CSE_ID ?? '',
+      autoadmin: {
+        title: 'Edupatra',
+      },
     },
   },
   hooks: {

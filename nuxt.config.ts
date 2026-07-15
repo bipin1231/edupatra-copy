@@ -23,16 +23,7 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-07-15',
 
-  routeRules: {
-    '/api/mobile/**': {
-      cors: true,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      },
-    },
-  },
+
 
   vite: {
     plugins: [tailwindcss()],

@@ -82,7 +82,7 @@ export const articleAdminCrudOptions = {
       name: 'headerImage',
       type: 'image',
       fileConfig: {
-        prefix: 'cover/',
+        prefix: 'news/cover/',
         accept: ['.jpeg', '.png', '.jpg', '.webp', '.gif', '.svg'],
         maxSize: 5 * 1024 * 1024, // 5MB
       },
@@ -112,7 +112,7 @@ export const articleAdminCrudOptions = {
       name: 'featureImage',
       type: 'image',
       fileConfig: {
-        prefix: 'feature/',
+        prefix: 'news/feature/',
         accept: ['.jpeg', '.png', '.jpg', '.webp', '.gif', '.svg'],
         maxSize: 5 * 1024 * 1024, // 5MB
       },
@@ -157,7 +157,7 @@ export const articleAdminCrudOptions = {
       name: 'thumbnail',
       type: 'image',
       fileConfig: {
-        prefix: 'thumbnail/',
+        prefix: 'news/thumbnail/',
         accept: ['.jpeg', '.png', '.jpg', '.webp', '.gif'],
         maxSize: 2 * 1024 * 1024,
       },

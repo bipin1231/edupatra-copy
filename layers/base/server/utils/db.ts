@@ -1,51 +1,45 @@
-import { drizzle as drizzleD1 } from 'drizzle-orm/d1'
-import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres'
+import process from 'node:process'
+import { drizzle } from 'drizzle-orm/node-postgres'
 import * as schema from '~~/server/db/schema'
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
+import 'dotenv/config'
 
-function isPostgresUrl(databaseUrl: string) {
-  return databaseUrl.startsWith('postgres://') || databaseUrl.startsWith('postgresql://')
+let _db: ReturnType<typeof drizzle<typeof schema>> | undefined
+
+function getConnectionString(): string {
+  // @ts-expect-error globalThis.__env__ is not defined
+  const hyperdriveBinding = process.env.HYPERDRIVE || globalThis.__env__?.HYPERDRIVE || globalThis.HYPERDRIVE
+  const connectionString = hyperdriveBinding?.connectionString
+    ?? process.env.NUXT_DATABASE_URL
+    ?? process.env.DATABASE_URL
+
+  if (!connectionString) {
+    throw new Error('No database connection configured. Set NUXT_DATABASE_URL in .env or HYPERDRIVE for production.')
+  }
+
+  return connectionString
 }
 
-let _db: NodePgDatabase<typeof schema>
-
 export function useDb() {
-  if (!_db) {
-    // const dbBinding = useEvent().context.cloudflare?.env?.DB
-    // @ts-expect-error globalThis.__env__ is not defined
-    const dbBinding = process.env.DB || globalThis.__env__?.DB || globalThis.DB
-    if (dbBinding) {
-      _db = drizzleD1(dbBinding, {
-        casing: 'snake_case',
+  if (import.meta.dev) {
+    if (!_db) {
+      _db = drizzle({
+        connection: {
+          connectionString: getConnectionString(),
+        },
         schema,
-        // logger: true,
-      }) as unknown as NodePgDatabase<typeof schema>
+        casing: 'snake_case',
+      })
     }
-    else {
-      const databaseUrl = process.env.NUXT_DATABASE_URL
-      if (databaseUrl) {
-        if (isPostgresUrl(databaseUrl)) {
-          _db = drizzlePg({
-            connection: {
-              connectionString: databaseUrl,
-            },
-            casing: 'snake_case',
-            schema,
-            // logger: true,
-          })
-        }
-        else {
-          throw new Error(
-            `Unsupported database URL for useDb(). Expected PostgreSQL, got: ${databaseUrl.split(':')[0]}:`,
-          )
-        }
-      }
-      else {
-        console.error('No db binding or configuration found.')
-      }
-    }
+    return _db
   }
-  return _db
+
+  return drizzle({
+    connection: {
+      connectionString: getConnectionString(),
+    },
+    schema,
+    casing: 'snake_case',
+  })
 }
 
 export type DbType = ReturnType<typeof useDb>

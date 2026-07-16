@@ -1,21 +1,10 @@
 import type { RouteLocationRaw } from 'vue-router'
 
 import { useEditorPendingUploads } from '#layers/autoadmin/components/editor/FileUpload'
+import { createDebouncedSlugger } from '#layers/autoadmin/utils/slugFromText'
 
 function toTitleCase(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1)
-}
-
-function slugify(str: string): string {
-  return str
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-') // Replace spaces with hyphens
-    .replace(/[^\w-]+/g, '') // Remove all non-word chars except hyphens
-    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
-    .replace(/^-+/, '') // Trim hyphens from start
-    .replace(/-+$/, '') // Trim hyphens from end
 }
 
 export async function useAdminForm(
@@ -113,6 +102,7 @@ export async function useAdminForm(
   // Auto-generate slugs based on slugFields configuration
   if (mode === 'create' && spec.slugFields) {
     for (const [slugField, sourceFields] of Object.entries(spec.slugFields)) {
+      const slugger = createDebouncedSlugger()
       // Watch the source fields and update the slug field when they change
       watch(
         () => sourceFields?.map(field => state[field]).filter(Boolean),
@@ -125,16 +115,20 @@ export async function useAdminForm(
               }
               return String(v)
             }).join(' ')
-            const nextSlug = slugify(slugSource)
-            if (state[slugField] !== nextSlug) {
-              state[slugField] = nextSlug
+            slugger.schedule(slugSource, async (nextSlug) => {
+              if (state[slugField] !== nextSlug) {
+                state[slugField] = nextSlug
+              }
+              await form.value?.validate({ name: slugField, silent: true })
+            })
+          }
+          else {
+            slugger.cancel()
+            if (state[slugField]) {
+              state[slugField] = ''
             }
+            await form.value?.validate({ name: slugField, silent: true })
           }
-          else if (state[slugField]) {
-            state[slugField] = ''
-          }
-          // Re-validate the slug field if there is an error
-          await form.value?.validate({ name: slugField, silent: true })
         },
         { immediate: true },
       )

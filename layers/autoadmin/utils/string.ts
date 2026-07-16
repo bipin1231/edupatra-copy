@@ -30,6 +30,14 @@ export function slugify(text: string): string {
     .replace(/-+$/, '') // Trim - from end of text
 }
 
+/** True when text has characters outside ASCII after stripping diacritics (e.g. Nepali). */
+export function needsEnglishTranslation(text: string): boolean {
+  const normalized = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
+  return /[^\x00-\x7F]/.test(normalized)
+}
+
 const defaultIconMap: Record<string, string> = {
   user: 'user-circle',
   profile: 'user-circle',

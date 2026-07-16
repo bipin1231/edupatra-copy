@@ -67,6 +67,39 @@ export function buildLargeThumbnailUrl(path: string | null | undefined) {
   return buildImageUrl(path, '800x500')
 }
 
+export type CdnImageSize = 'snippet' | 'og' | 'header' | 'square' | '800x500' | 'full' | 'thumb'
+
+// Target dimensions per size, mirroring the legacy renditions. `cover` crops to the
+// exact box; `contain` preserves the full image (used where cropping would hurt, e.g. cartoons).
+const CDN_IMAGE_SIZES: Record<CdnImageSize, { width: number, height: number, fit: 'cover' | 'contain' }> = {
+  snippet: { width: 300, height: 180, fit: 'cover' },
+  og: { width: 1200, height: 630, fit: 'cover' },
+  header: { width: 1000, height: 525, fit: 'cover' },
+  square: { width: 250, height: 250, fit: 'cover' },
+  '800x500': { width: 800, height: 500, fit: 'cover' },
+  full: { width: 1200, height: 882, fit: 'contain' },
+  thumb: { width: 600, height: 441, fit: 'contain' },
+}
+
+function getImageResizeBaseUrl() {
+  return (process.env.NUXT_PUBLIC_IMAGE_RESIZE_URL || 'https://edupatra.com').replace(/\/+$/, '')
+}
+
+/**
+ * Wraps an image in a full Cloudflare Image Transformation URL at the given size, e.g.
+ * `https://edupatra.com/cdn-cgi/image/width=300,height=180,fit=cover,format=auto/<source>`.
+ * Accepts either a raw media path or an already-absolute URL.
+ */
+export function buildCdnImageUrl(path: string | null | undefined, size: CdnImageSize) {
+  const sourceUrl = buildImageUrl(path)
+  if (!sourceUrl) {
+    return null
+  }
+  const { width, height, fit } = CDN_IMAGE_SIZES[size]
+  const options = `width=${width},height=${height},fit=${fit},format=auto`
+  return `${getImageResizeBaseUrl()}/cdn-cgi/image/${options}/${sourceUrl}`
+}
+
 /** Resolve relative media paths on a public API payload (leaves admin raw paths alone). */
 export function resolveImageFields<T extends Record<string, unknown>>(
   item: T,
@@ -94,4 +127,3 @@ export function resolvePaginatedImageFields<T extends Record<string, unknown>>(
     results: payload.results.map(item => resolveImageFields(item, fields)),
   }
 }
-

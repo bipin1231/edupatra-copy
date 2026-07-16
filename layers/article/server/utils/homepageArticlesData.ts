@@ -38,7 +38,12 @@ const RESERVED_HOME_CATEGORY_SLUGS = [
   ...HOME_CATEGORIES.map(category => category.slug),
 ] as const
 
-const HOMEPAGE_CATEGORY_SLUGS = [...RESERVED_HOME_CATEGORY_SLUGS]
+const RESERVED_SECTION_ORDER = [
+  { slug: VICHAR_SLUG, count: VICHAR_COUNT },
+  ...HOME_CATEGORIES.map(category => ({ slug: category.slug, count: CATEGORY_ARTICLE_COUNT })),
+] as const
+
+const RESERVED_FETCH_CAP = VICHAR_COUNT + CATEGORY_ARTICLE_COUNT * HOME_CATEGORIES.length
 
 type ArticleRow = {
   id: number
@@ -55,6 +60,19 @@ type ArticleRow = {
 
 type FetchLatestArticlesOptions = {
   excludeReservedHomeCategories?: boolean
+}
+
+const articleRowColumns = {
+  id: articles.id,
+  slug: articles.slug,
+  title: articles.title,
+  excerpt: articles.excerpt,
+  featureImage: articles.featureImage,
+  thumbnail: articles.thumbnail,
+  publishedAt: articles.publishedAt,
+  createdAt: articles.createdAt,
+  categorySlug: categories.slug,
+  categoryName: categories.name,
 }
 
 function publishedArticlesFilter() {
@@ -121,7 +139,6 @@ async function fetchLatestArticles(
   db: ReturnType<typeof useDb>,
   limit: number,
   excludedIds: number[],
-  categorySlug?: string,
   options?: FetchLatestArticlesOptions,
 ): Promise<ArticleRow[]> {
   const conditions = [publishedArticlesFilter()]
@@ -133,39 +150,15 @@ async function fetchLatestArticles(
     conditions.push(notInArray(articles.id, reservedHomeCategoryArticleIds(db)))
   }
 
-  const baseSelect = {
-    id: articles.id,
-    slug: articles.slug,
-    title: articles.title,
-    excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
-    thumbnail: articles.thumbnail,
-    publishedAt: articles.publishedAt,
-    createdAt: articles.createdAt,
-    categorySlug: categories.slug,
-    categoryName: categories.name,
-  }
+  const fetchLimit = limit * 2
 
-  const fetchLimit = categorySlug ? limit : limit * 2
-
-  const rows = categorySlug
-    ? await db.select(baseSelect)
-        .from(articles)
-        .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
-        .innerJoin(categories, and(
-          eq(articlesToCategories.categoryId, categories.id),
-          eq(categories.slug, categorySlug),
-        ))
-        .where(and(...conditions))
-        .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
-        .limit(fetchLimit)
-    : await db.select(baseSelect)
-        .from(articles)
-        .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
-        .leftJoin(categories, eq(articlesToCategories.categoryId, categories.id))
-        .where(and(...conditions))
-        .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
-        .limit(fetchLimit)
+  const rows = await db.select(articleRowColumns)
+    .from(articles)
+    .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
+    .leftJoin(categories, eq(articlesToCategories.categoryId, categories.id))
+    .where(and(...conditions))
+    .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
+    .limit(fetchLimit)
 
   return dedupeByArticleId(rows).slice(0, limit)
 }
@@ -174,24 +167,13 @@ async function fetchNextGridArticles(
   db: ReturnType<typeof useDb>,
   excludedIds: number[],
 ): Promise<ArticleRow[]> {
-  return fetchLatestArticles(db, NEXT_GRID_COUNT, excludedIds, undefined, {
+  return fetchLatestArticles(db, NEXT_GRID_COUNT, excludedIds, {
     excludeReservedHomeCategories: true,
   })
 }
 
 async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<ArticleRow[]> {
-  const rows = await db.select({
-    id: articles.id,
-    slug: articles.slug,
-    title: articles.title,
-    excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
-    thumbnail: articles.thumbnail,
-    publishedAt: articles.publishedAt,
-    createdAt: articles.createdAt,
-    categorySlug: categories.slug,
-    categoryName: categories.name,
-  })
+  const rows = await db.select(articleRowColumns)
     .from(homepageTopNews)
     .innerJoin(articles, eq(homepageTopNews.articleId, articles.id))
     .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
@@ -203,54 +185,99 @@ async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<Artic
   return dedupeByArticleId(rows).slice(0, TOP_NEWS_LIMIT)
 }
 
-function addExcludedIds(excludedIds: number[], rows: ArticleRow[]) {
-  for (const row of rows)
-    excludedIds.push(row.id)
+async function fetchLatestArticlesInCategory(
+  db: ReturnType<typeof useDb>,
+  categorySlug: string,
+  limit: number,
+  excludedIds: number[],
+): Promise<ArticleRow[]> {
+  const conditions = [publishedArticlesFilter()]
+  const exclude = excludeFilter(excludedIds)
+  if (exclude)
+    conditions.push(exclude)
+
+  const rows = await db.select(articleRowColumns)
+    .from(articles)
+    .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
+    .innerJoin(categories, and(
+      eq(articlesToCategories.categoryId, categories.id),
+      eq(categories.slug, categorySlug),
+    ))
+    .where(and(...conditions))
+    .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
+    .limit(limit)
+
+  return dedupeByArticleId(rows)
+}
+
+async function fetchReservedCategoryCandidates(
+  db: ReturnType<typeof useDb>,
+  excludedTopNewsIds: number[],
+): Promise<Map<string, ArticleRow[]>> {
+  const entries = await Promise.all(
+    RESERVED_SECTION_ORDER.map(async (section) => {
+      const rows = await fetchLatestArticlesInCategory(
+        db,
+        section.slug,
+        RESERVED_FETCH_CAP,
+        excludedTopNewsIds,
+      )
+      return [section.slug, rows] as const
+    }),
+  )
+  return new Map(entries)
+}
+
+function assignReservedSections(
+  candidatesBySlug: Map<string, ArticleRow[]>,
+): Map<string, ArticleRow[]> {
+  const usedArticleIds = new Set<number>()
+  const sectionsBySlug = new Map<string, ArticleRow[]>()
+
+  for (const section of RESERVED_SECTION_ORDER) {
+    const candidates = candidatesBySlug.get(section.slug) ?? []
+    const picked: ArticleRow[] = []
+    for (const row of candidates) {
+      if (picked.length >= section.count)
+        break
+      if (usedArticleIds.has(row.id))
+        continue
+      usedArticleIds.add(row.id)
+      picked.push(row)
+    }
+    sectionsBySlug.set(section.slug, picked)
+  }
+
+  return sectionsBySlug
 }
 
 export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse> {
   const db = useDb()
-  const excludedIds: number[] = []
 
-  const [topNewsRows, categoryNameBySlug] = await Promise.all([
+  const [pinnedTopNewsRows, categoryNameBySlug] = await Promise.all([
     fetchTopNewsArticles(db),
-    fetchCategoryNamesBySlug(db, HOMEPAGE_CATEGORY_SLUGS),
+    fetchCategoryNamesBySlug(db, RESERVED_HOME_CATEGORY_SLUGS),
   ])
 
-  let topNewsArticleRows: ArticleRow[]
+  const topNewsArticleRows = pinnedTopNewsRows.length > 0
+    ? pinnedTopNewsRows
+    : await fetchLatestArticles(db, TOP_NEWS_FALLBACK_COUNT, [])
 
-  if (topNewsRows.length > 0) {
-    topNewsArticleRows = topNewsRows
-  }
-  else {
-    topNewsArticleRows = await fetchLatestArticles(db, TOP_NEWS_FALLBACK_COUNT, [])
-  }
+  const topNewsIds = topNewsArticleRows.map(row => row.id)
 
-  addExcludedIds(excludedIds, topNewsArticleRows)
+  const [nextSixRows, reservedCandidatesBySlug] = await Promise.all([
+    fetchNextGridArticles(db, topNewsIds),
+    fetchReservedCategoryCandidates(db, topNewsIds),
+  ])
 
-  const nextSixRows = await fetchNextGridArticles(db, excludedIds)
-  addExcludedIds(excludedIds, nextSixRows)
+  const reservedSectionsBySlug = assignReservedSections(reservedCandidatesBySlug)
+  const vicharRows = reservedSectionsBySlug.get(VICHAR_SLUG) ?? []
 
-  const vicharRows = await fetchLatestArticles(db, VICHAR_COUNT, excludedIds, VICHAR_SLUG)
-  addExcludedIds(excludedIds, vicharRows)
-
-  const categorySections: HomepageArticlesResponse['categories'] = []
-
-  for (const homeCategory of HOME_CATEGORIES) {
-    const categoryRows = await fetchLatestArticles(
-      db,
-      CATEGORY_ARTICLE_COUNT,
-      excludedIds,
-      homeCategory.slug,
-    )
-    addExcludedIds(excludedIds, categoryRows)
-
-    categorySections.push({
-      categorySlug: homeCategory.slug,
-      categoryName: categoryNameBySlug.get(homeCategory.slug) ?? homeCategory.name,
-      articles: categoryRows.map(serializeArticle),
-    })
-  }
+  const categorySections = HOME_CATEGORIES.map(homeCategory => ({
+    categorySlug: homeCategory.slug,
+    categoryName: categoryNameBySlug.get(homeCategory.slug) ?? homeCategory.name,
+    articles: (reservedSectionsBySlug.get(homeCategory.slug) ?? []).map(serializeArticle),
+  }))
 
   return {
     topNews: topNewsArticleRows.map(serializeArticle),

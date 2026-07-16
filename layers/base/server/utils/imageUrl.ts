@@ -21,7 +21,6 @@ function getPublicMediaBaseUrl() {
   return (
     process.env.NUXT_R2_PUBLIC_URL
     || process.env.NUXT_S3_PUBLIC_URL
-    || process.env.NUXT_S3_MEDIA_URL
     || 'https://media.edupatra.com/'
   ).replace(/\/+$/, '')
 }

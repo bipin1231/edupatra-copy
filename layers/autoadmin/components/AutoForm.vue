@@ -6,7 +6,7 @@ import type { ZodObject, ZodType } from 'zod'
 import { useEditorPendingUploads } from '#layers/autoadmin/components/editor/FileUpload'
 import { useWarnOnUnsavedChanges } from '#layers/autoadmin/composables/unsavedWarning'
 import { getErrorMessageFromError, processSchemaForForm } from '#layers/autoadmin/utils/form'
-import { slugify } from '#layers/autoadmin/utils/string'
+import { createDebouncedSlugger } from '#layers/autoadmin/utils/slugFromText'
 
 const props = defineProps<{
   spec: FormSpec
@@ -72,6 +72,7 @@ const { updateOriginalState } = useWarnOnUnsavedChanges(toRef(() => state), prop
 // Auto-generate slugs based on slugFields configuration
 if (props.mode === 'create' && props.spec.slugFields) {
   for (const [slugField, sourceFields] of Object.entries(props.spec.slugFields)) {
+    const slugger = createDebouncedSlugger()
     // Watch the source fields and update the slug field when they change
     watch(
       () => sourceFields?.map(field => state[field]).filter(Boolean),
@@ -79,16 +80,20 @@ if (props.mode === 'create' && props.spec.slugFields) {
         if (values && values.length > 0) {
           // If any value is a Date, use toIsoDateString, else .toString()
           const slugSource = values.map(v => v instanceof Date && typeof v.toISOString === 'function' ? v.toISOString().split('T')[0] : v.toString()).join(' ')
-          const nextSlug = slugify(slugSource)
-          if (state[slugField] !== nextSlug) {
-            state[slugField] = nextSlug
+          slugger.schedule(slugSource, async (nextSlug) => {
+            if (state[slugField] !== nextSlug) {
+              state[slugField] = nextSlug
+            }
+            await form.value?.validate({ name: slugField, silent: true })
+          })
+        }
+        else {
+          slugger.cancel()
+          if (state[slugField]) {
+            state[slugField] = ''
           }
+          await form.value?.validate({ name: slugField, silent: true })
         }
-        else if (state[slugField]) {
-          state[slugField] = ''
-        }
-        // Re-validate the slug field if there is an error
-        await form.value?.validate({ name: slugField, silent: true })
       },
       { immediate: true },
     )

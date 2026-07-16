@@ -1,17 +1,7 @@
+import { createDebouncedSlugger } from '#layers/autoadmin/utils/slugFromText'
+
 function toTitleCase(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1)
-}
-
-function slugify(str: string): string {
-  return str
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-') // Replace spaces with hyphens
-    .replace(/[^\w-]+/g, '') // Remove all non-word chars except hyphens
-    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
-    .replace(/^-+/, '') // Trim hyphens from start
-    .replace(/-+$/, '') // Trim hyphens from end
 }
 
 export async function useAdminForm(modelKey: string, mode: 'create' | 'update', setTitle: boolean = true) {
@@ -94,6 +84,7 @@ export async function useAdminForm(modelKey: string, mode: 'create' | 'update', 
   // Auto-generate slugs based on slugFields configuration
   if (mode === 'create' && spec.slugFields) {
     for (const [slugField, sourceFields] of Object.entries(spec.slugFields)) {
+      const slugger = createDebouncedSlugger()
       // Watch the source fields and update the slug field when they change
       watch(
         () => sourceFields.map(field => state[field]).filter(Boolean),
@@ -106,7 +97,12 @@ export async function useAdminForm(modelKey: string, mode: 'create' | 'update', 
               }
               return String(v)
             }).join(' ')
-            state[slugField] = slugify(slugSource)
+            slugger.schedule(slugSource, (nextSlug) => {
+              state[slugField] = nextSlug
+            })
+          }
+          else {
+            slugger.cancel()
           }
         },
         { immediate: true },

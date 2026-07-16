@@ -9,13 +9,14 @@
         v-if="obj.featureImage"
         class="aspect-video w-full shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-900"
       >
-        <!-- provider="cloudflare" disabled: absolute media URLs -->
         <NuxtImg
           :src="obj.featureImage"
           :alt="obj.title"
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           width="700"
           height="400"
+          fit="cover"
+          format="auto"
           loading="lazy"
         />
       </div>

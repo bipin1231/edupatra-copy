@@ -23,8 +23,6 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-07-15',
 
-
-
   vite: {
     plugins: [tailwindcss()],
   },
@@ -60,15 +58,14 @@ export default defineNuxtConfig({
     },
   },
 
-  // Absolute media URLs from the API must not go through Cloudflare Image Resizing
-  // (that wraps as {baseURL}/cdn-cgi/image/.../https://media.../path).
-  // Nuxt Image v2 pass-through provider.
+  // Route images through Cloudflare Image Transformations on the edupatra.com zone, e.g.
+  //   https://edupatra.com/cdn-cgi/image/w=300,h=400,fit=cover/<source>
+  // Enable Images > Transformations (and "Resize Image from Any Origin" for the
+  // media.* origin) in the Cloudflare dashboard for this to work.
   image: {
-    provider: 'none',
-    // cloudflare: {
-    //   baseURL: process.env.NUXT_R2_PUBLIC_URL
-    //     || process.env.NUXT_S3_PUBLIC_URL
-    //     || process.env.NUXT_PUBLIC_BASE_URL,
-    // },
+    provider: 'cloudflare',
+    cloudflare: {
+      baseURL: process.env.NUXT_PUBLIC_IMAGE_RESIZE_URL || 'https://edupatra.com',
+    },
   },
 })

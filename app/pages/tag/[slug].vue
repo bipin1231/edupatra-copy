@@ -9,12 +9,12 @@
           name="lucide:chevron-left"
           class="w-4 h-4"
         />
-        Back to Tags
+        ट्यागहरूमा फर्कनुहोस्
       </NuxtLink>
 
       <div class="flex items-center gap-2">
         <h1 class="heading mb-0">
-          Tag: #{{ obj?.name }}
+          ट्याग: {{ obj?.name }}
         </h1>
       </div>
       <p
@@ -27,7 +27,7 @@
 
     <!-- Articles List -->
     <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-      Articles tagged with #{{ obj?.name }}
+      {{ obj?.name }} ट्यागका समाचार
     </h2>
 
     <div
@@ -53,7 +53,7 @@
       class="text-center py-12 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No articles found with this tag.
+        यस ट्यागमा कुनै समाचार भेटिएन।
       </p>
     </div>
   </div>
@@ -80,7 +80,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: `#${obj.value?.name}`,
-  description: obj.value?.description || `Articles tagged with ${obj.value?.name}`,
+  title: `${obj.value?.name}`,
+  description: obj.value?.description || `${obj.value?.name} ट्यागका समाचार`,
 })
 </script>

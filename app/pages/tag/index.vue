@@ -2,13 +2,13 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        Tags
+        ट्यागहरू
       </h1>
       <p
         v-if="tags && tags.length > 0"
         class="subheading"
       >
-        Explore topics by tag
+        ट्यागमार्फत विषय अन्वेषण गर्नुहोस्
       </p>
     </header>
 
@@ -23,7 +23,7 @@
         class="inline-flex items-center px-4 py-2 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-full hover:border-accent dark:hover:border-accent transition-colors"
       >
         <span class="text-neutral-900 dark:text-neutral-100 font-medium">
-          #{{ tag.name }}
+          {{ tag.name }}
         </span>
         <span class="ml-2 px-1.5 py-0.5 text-xs bg-neutral-100 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400 rounded-full">
           {{ tag.articleCount }}
@@ -36,7 +36,7 @@
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No tags found.
+        कुनै ट्याग भेटिएन।
       </p>
     </div>
   </div>
@@ -53,7 +53,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Tags',
-  description: 'Explore articles by tag and topic',
+  title: 'ट्यागहरू',
+  description: 'ट्याग र विषयअनुसार समाचार अन्वेषण गर्नुहोस्',
 })
 </script>

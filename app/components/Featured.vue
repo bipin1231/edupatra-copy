@@ -32,10 +32,9 @@ defineProps<{ obj: Article | null }>()
               v-if="obj.categorySlug && obj.publishedAt"
               class="text-neutral-300 dark:text-neutral-600"
             >•</span>
-            <NuxtTime
+            <BsTime
               v-if="obj.publishedAt"
               :datetime="obj.publishedAt"
-              date-style="medium"
             />
           </div>
 

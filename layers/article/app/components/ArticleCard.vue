@@ -80,10 +80,7 @@
           v-if="obj.publishedAt"
           class="flex items-center text-sm text-neutral-500 dark:text-neutral-400"
         >
-          <NuxtTime
-            :datetime="obj.publishedAt"
-            date-style="medium"
-          />
+          <BsTime :datetime="obj.publishedAt" />
         </div>
       </div>
     </div>

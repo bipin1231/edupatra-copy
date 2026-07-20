@@ -47,10 +47,9 @@
             <p class="text-lg font-semibold leading-snug text-neutral-900 transition-opacity group-hover:opacity-70 dark:text-neutral-100">
               {{ item.title }}
             </p>
-            <NuxtTime
+            <BsTime
               v-if="item.publishedAt"
               :datetime="item.publishedAt"
-              date-style="medium"
               class="mt-1 block font-sans text-xs text-neutral-600 dark:text-neutral-400"
             />
           </NuxtLink>

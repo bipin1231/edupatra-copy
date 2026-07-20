@@ -2,7 +2,7 @@
   <div class="main">
     <header class="mb-6">
       <h1 class="heading">
-        सबै समाचार
+        सबै लेख
       </h1>
     </header>
 
@@ -92,7 +92,7 @@
       class="text-center py-20 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        कुनै समाचार भेटिएन।
+        कुनै लेख भेटिएन।
       </p>
     </div>
   </div>
@@ -161,7 +161,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'सबै समाचार',
-  description: 'Edupatra का सबै समाचारको सूची',
+  title: 'सबै लेख',
+  description: 'Edupatra का सबै लेखको सूची',
 })
 </script>

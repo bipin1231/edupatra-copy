@@ -47,7 +47,7 @@
       class="text-center py-12 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        यस ट्यागमा कुनै समाचार भेटिएन।
+        यस ट्यागमा कुनै लेख भेटिएन।
       </p>
     </div>
   </div>
@@ -75,6 +75,6 @@ if (error.value) {
 
 useSeoMeta({
   title: `${obj.value?.name}`,
-  description: obj.value?.description || `${obj.value?.name} ट्यागका समाचार`,
+  description: obj.value?.description || `${obj.value?.name} ट्यागका लेख`,
 })
 </script>

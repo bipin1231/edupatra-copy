@@ -54,6 +54,6 @@ if (error.value) {
 
 useSeoMeta({
   title: 'ट्यागहरू',
-  description: 'ट्याग र विषयअनुसार समाचार अन्वेषण गर्नुहोस्',
+  description: 'ट्याग र विषयअनुसार लेख अन्वेषण गर्नुहोस्',
 })
 </script>

@@ -5,7 +5,7 @@
         अभिलेख
       </h1>
       <p class="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-        मिति, वर्ष र खोजमार्फत पुराना समाचार र सामग्री खोज्नुहोस्।
+        मिति, वर्ष र खोजमार्फत पुराना लेख र सामग्री खोज्नुहोस्।
       </p>
     </header>
 
@@ -81,7 +81,7 @@
       >
         <div class="mb-4 flex items-baseline justify-between gap-3">
           <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-            हालैका समाचार
+            हालैका लेख
           </h2>
           <NuxtLink
             to="/article"
@@ -105,7 +105,7 @@
           to="/article"
           class="inline-flex items-center justify-center border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
         >
-          सबै समाचार हेर्नुहोस्
+          सबै लेख हेर्नुहोस्
         </NuxtLink>
         <NuxtLink
           to="/notice"
@@ -177,7 +177,7 @@
           to="/article"
           class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          <span>सबै समाचार</span>
+          <span>सबै लेख</span>
           <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
       </nav>
@@ -245,7 +245,7 @@ function searchArchive() {
 
 useSeoMeta({
   title: 'अभिलेख',
-  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना समाचार र सामग्री अन्वेषण गर्नुहोस्।',
+  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री अन्वेषण गर्नुहोस्।',
 })
 </script>
 

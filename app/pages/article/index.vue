@@ -23,7 +23,7 @@
               id="article-search"
               v-model="searchInput"
               type="search"
-              placeholder="उदा. परीक्षा, शिक्षक..."
+              placeholder="परीक्षा, शिक्षक..."
               class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
             >
             <button

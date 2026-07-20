@@ -24,12 +24,6 @@
         {{ obj.description }}
       </p>
     </header>
-
-    <!-- Articles List -->
-    <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-      {{ obj?.name }} ट्यागका समाचार
-    </h2>
-
     <div
       v-if="obj?.articles?.results && obj.articles.results.length > 0"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"

@@ -17,6 +17,14 @@ export default defineEventHandler(async (event) => {
     : NaN
   const validYear = Number.isInteger(year) && year >= 1900 && year <= 2100
 
+  const ymd = /^\d{4}-\d{2}-\d{2}$/
+  const fromRaw = queryParams.from
+  const toRaw = queryParams.to
+  const fromStr = typeof fromRaw === 'string' ? fromRaw : Array.isArray(fromRaw) ? fromRaw[0] : ''
+  const toStr = typeof toRaw === 'string' ? toRaw : Array.isArray(toRaw) ? toRaw[0] : ''
+  const validFrom = typeof fromStr === 'string' && ymd.test(fromStr)
+  const validTo = typeof toStr === 'string' && ymd.test(toStr)
+
   const qRaw = queryParams.q
   const qStr = Array.isArray(qRaw) ? qRaw[0] : qRaw
   const qTrimmed = typeof qStr === 'string' ? qStr.trim() : ''
@@ -24,7 +32,14 @@ export default defineEventHandler(async (event) => {
 
   const conditions = [eq(articles.published, true)]
 
-  if (validYear) {
+  if (validFrom || validTo) {
+    conditions.push(isNotNull(articles.publishedAt))
+    if (validFrom)
+      conditions.push(gte(articles.publishedAt, new Date(`${fromStr}T00:00:00.000Z`)))
+    if (validTo)
+      conditions.push(lte(articles.publishedAt, new Date(`${toStr}T23:59:59.999Z`)))
+  }
+  else if (validYear) {
     conditions.push(isNotNull(articles.publishedAt))
     conditions.push(gte(articles.publishedAt, new Date(`${year}-01-01T00:00:00.000Z`)))
     conditions.push(lte(articles.publishedAt, new Date(`${year}-12-31T23:59:59.999Z`)))

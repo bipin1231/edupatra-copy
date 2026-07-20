@@ -104,6 +104,8 @@ import { useRouteQuery } from '@vueuse/router'
 const page = useRouteQuery('page', 1, { transform: Number })
 const year = useRouteQuery('year', '')
 const q = useRouteQuery('q', '')
+const from = useRouteQuery('from', '')
+const to = useRouteQuery('to', '')
 
 const searchInput = ref(q.value || '')
 const yearInput = ref(year.value || '')
@@ -127,6 +129,10 @@ function applyFilters() {
     query.q = search
   if (yearInput.value)
     query.year = yearInput.value
+  if (from.value)
+    query.from = from.value
+  if (to.value)
+    query.to = to.value
   navigateTo({ path: '/article', query })
 }
 
@@ -139,6 +145,10 @@ const { data, pending, error } = await useFetch('/api/article', {
       query.year = year.value
     if (q.value)
       query.q = q.value
+    if (from.value)
+      query.from = from.value
+    if (to.value)
+      query.to = to.value
     return query
   }),
 })

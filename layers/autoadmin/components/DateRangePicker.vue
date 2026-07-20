@@ -11,6 +11,8 @@ const props = defineProps<{
   mode?: 'date' | 'string'
   placeholder?: string
   buttonVariant?: 'soft' | 'solid' | 'outline' | 'ghost' | 'link' | 'subtle'
+  /** Stretch the trigger button to the container width. */
+  block?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -140,10 +142,11 @@ watch(() => props.modelValue, (newValue) => {
 </script>
 
 <template>
-  <UPopover>
+  <UPopover :class="block ? 'w-full' : undefined">
     <UButton
       color="neutral"
       trailing-icon="i-lucide-calendar-days"
+      :class="block ? 'w-full justify-between' : undefined"
       :ui="{
         trailingIcon: 'text-dimmed ml-1',
       }"

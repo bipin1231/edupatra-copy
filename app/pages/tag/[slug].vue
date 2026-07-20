@@ -9,7 +9,7 @@
           name="lucide:chevron-left"
           class="w-4 h-4"
         />
-        ट्यागहरूमा फर्कनुहोस्
+        ट्यागमा फर्कनुहोस्
       </NuxtLink>
 
       <div class="flex items-center gap-2">

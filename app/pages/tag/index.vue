@@ -2,7 +2,7 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        ट्यागहरू
+        ट्याग
       </h1>
       <p
         v-if="tags && tags.length > 0"
@@ -53,7 +53,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'ट्यागहरू',
+  title: 'ट्याग',
   description: 'ट्याग र विषयअनुसार लेख अन्वेषण गर्नुहोस्',
 })
 </script>

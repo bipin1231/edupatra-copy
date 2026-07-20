@@ -54,7 +54,7 @@
           to="/category/archived"
           class="inline-flex items-center border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-700 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-accent dark:hover:text-accent"
         >
-          अभिलेख क्याटेगरीहरू हेर्नुहोस्
+          अभिलेख क्याटेगरी हेर्नुहोस्
         </NuxtLink>
       </div>
     </div>

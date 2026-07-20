@@ -9,7 +9,7 @@
           name="lucide:chevron-left"
           class="w-4 h-4"
         />
-        क्याटेगरीहरूमा फर्कनुहोस्
+        क्याटेगरीमा फर्कनुहोस्
       </NuxtLink>
 
       <h1 class="heading">

@@ -163,7 +163,7 @@
           to="/category"
           class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          <span>क्याटेगरीहरू</span>
+          <span>क्याटेगरी</span>
           <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
         <NuxtLink

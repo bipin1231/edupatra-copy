@@ -2,7 +2,7 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        अभिलेख क्याटेगरीहरू
+        अभिलेख क्याटेगरी
       </h1>
     </header>
 
@@ -78,7 +78,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'अभिलेख क्याटेगरीहरू',
-  description: 'अभिलेखमा गएका क्याटेगरीहरू हेर्नुहोस्',
+  title: 'अभिलेख क्याटेगरी',
+  description: 'अभिलेखमा गएका क्याटेगरी हेर्नुहोस्',
 })
 </script>

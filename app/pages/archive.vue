@@ -245,7 +245,7 @@ function searchArchive() {
 
 useSeoMeta({
   title: 'अभिलेख',
-  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री अन्वेषण गर्नुहोस्।',
+  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री खोज्नुहोस्',
 })
 </script>
 

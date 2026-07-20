@@ -8,7 +8,7 @@
         v-if="tags && tags.length > 0"
         class="subheading"
       >
-        ट्यागमार्फत विषय अन्वेषण गर्नुहोस्
+        ट्यागमार्फत विषय खोज्नुहोस्
       </p>
     </header>
 
@@ -54,6 +54,6 @@ if (error.value) {
 
 useSeoMeta({
   title: 'ट्याग',
-  description: 'ट्याग र विषयअनुसार लेख अन्वेषण गर्नुहोस्',
+  description: 'ट्याग र विषयअनुसार लेख खोज्नुहोस्',
 })
 </script>

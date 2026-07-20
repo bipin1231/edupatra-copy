@@ -5,120 +5,107 @@
         अभिलेख
       </h1>
       <p class="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-        मिति, वर्ष र खोजमार्फत पुराना समाचार र सामग्री खोज्नुहोस्।
+        मिति, वर्ष र खोजमार्फत पुराना लेख र सामग्री खोज्नुहोस्।
       </p>
     </header>
 
-    <section class="mb-10">
-      <div class="rounded-lg border border-neutral-200 bg-neutral-50/80 p-3 dark:border-neutral-700 dark:bg-neutral-900/50 sm:p-4">
-        <div class="grid gap-3 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-3 lg:grid-cols-3 lg:items-start lg:gap-x-4">
-          <form
-            class="flex min-w-0 flex-col gap-1"
-            @submit.prevent="goByDate"
-          >
+    <section class="mb-12">
+      <form
+        class="archive-search border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900 sm:p-5"
+        @submit.prevent="searchArchive"
+      >
+        <div class="grid gap-3 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_auto] sm:items-end sm:gap-4">
+          <div class="flex min-w-0 flex-col gap-1.5">
             <label
-              for="archive-date-lookup"
-              class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
-            >मितिबाट</label>
-            <div class="flex gap-2">
-              <input
-                id="archive-date-lookup"
-                v-model="dateLookupInput"
-                type="date"
-                class="min-w-0 flex-1 border border-neutral-300 bg-white px-2 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-              >
-              <button
-                type="submit"
-                class="shrink-0 bg-neutral-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
-              >
-                खोल्नुहोस्
-              </button>
-            </div>
-            <p
-              v-if="dateLookupError"
-              class="text-xs text-red-600 dark:text-red-400"
+              id="archive-date-range-label"
+              class="text-xs font-medium tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
+            >मिति दायरा</label>
+            <div
+              class="archive-date-range min-w-0"
+              aria-labelledby="archive-date-range-label"
             >
-              {{ dateLookupError }}
-            </p>
-          </form>
+              <DateRangePicker
+                v-model="dateLookupRange"
+                mode="string"
+                placeholder="सुरु - अन्त्य मिति"
+                button-variant="outline"
+                block
+              />
+            </div>
+          </div>
 
-          <form
-            class="flex min-w-0 flex-col gap-1"
-            @submit.prevent="goToArticleBrowse"
-          >
+          <div class="flex min-w-0 flex-col gap-1.5">
             <label
               for="archive-search"
-              class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
+              class="text-xs font-medium tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
             >शीर्षक खोज</label>
-            <div class="flex gap-2">
+            <div class="relative min-w-0">
+              <UIcon
+                name="lucide:search"
+                class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400"
+              />
               <input
                 id="archive-search"
                 v-model="articleSearchInput"
                 type="search"
-                placeholder="उदा. परीक्षा"
-                class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+                placeholder="उदा. परीक्षा, शिक्षक..."
+                class="h-10 w-full border border-neutral-300 bg-white pr-3 pl-9 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-500 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-400"
               >
-              <button
-                type="submit"
-                class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-              >
-                खोज्नुहोस्
-              </button>
-            </div>
-          </form>
-
-          <div class="flex min-w-0 flex-col gap-1">
-            <label
-              for="archive-year"
-              class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
-            >वर्ष</label>
-            <div class="flex gap-2">
-              <select
-                id="archive-year"
-                v-model="articleYear"
-                class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-              >
-                <option value="">
-                  सबै वर्ष
-                </option>
-                <option
-                  v-for="y in availableYears"
-                  :key="y"
-                  :value="String(y)"
-                >
-                  {{ y }}
-                </option>
-              </select>
-              <button
-                type="button"
-                class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-                @click="goToArticleBrowse"
-              >
-                लागू
-              </button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <ul
-        v-if="overview?.recentArticles?.length"
-        class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        <li
-          v-for="item in overview.recentArticles"
-          :key="item.slug"
+          <button
+            type="submit"
+            class="inline-flex h-10 items-center justify-center gap-2 bg-neutral-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+          >
+            <UIcon
+              name="lucide:search"
+              class="size-4"
+            />
+            खोज्नुहोस्
+          </button>
+        </div>
+
+        <p
+          v-if="searchError"
+          class="mt-3 text-xs text-red-600 dark:text-red-400"
+          role="alert"
         >
-          <ArticleCard :obj="item" />
-        </li>
-      </ul>
+          {{ searchError }}
+        </p>
+      </form>
+
+      <div
+        v-if="overview?.recentArticles?.length"
+        class="mt-8"
+      >
+        <div class="mb-4 flex items-baseline justify-between gap-3">
+          <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+            हालैका लेख
+          </h2>
+          <NuxtLink
+            to="/article"
+            class="text-sm font-medium text-accent hover:underline"
+          >
+            सबै हेर्नुहोस् →
+          </NuxtLink>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li
+            v-for="item in overview.recentArticles"
+            :key="item.slug"
+          >
+            <ArticleCard :obj="item" />
+          </li>
+        </ul>
+      </div>
 
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <NuxtLink
           to="/article"
           class="inline-flex items-center justify-center border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
         >
-          सबै समाचार हेर्नुहोस्
+          सबै लेख हेर्नुहोस्
         </NuxtLink>
         <NuxtLink
           to="/notice"
@@ -127,68 +114,6 @@
           सूचना पाटी
         </NuxtLink>
       </div>
-    </section>
-
-    <section class="mb-10 rounded-lg border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900/50">
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        अभिलेख खोज
-      </h2>
-      <form
-        class="mt-4 flex max-w-xl gap-2"
-        @submit.prevent="goToArchiveSearch"
-      >
-        <input
-          v-model="archiveSearchInput"
-          type="search"
-          enterkeyhint="search"
-          placeholder="खोज शब्द लेख्नुहोस्..."
-          class="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-        >
-        <button
-          type="submit"
-          class="bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
-        >
-          खोज्नुहोस्
-        </button>
-      </form>
-    </section>
-
-    <section class="mb-10">
-      <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        ५ वर्ष अघि
-      </h2>
-      <p
-        v-if="overview?.articlesFiveYearsAgo?.matchedDate"
-        class="mt-1 text-sm text-neutral-500 dark:text-neutral-400"
-      >
-        {{ overview.articlesFiveYearsAgo.matchedDate }}
-        <span v-if="overview.articlesFiveYearsAgo.targetDate !== overview.articlesFiveYearsAgo.matchedDate">
-          (लक्ष्य: {{ overview.articlesFiveYearsAgo.targetDate }})
-        </span>
-      </p>
-      <p
-        v-else-if="overview?.articlesFiveYearsAgo?.targetDate"
-        class="mt-1 text-sm text-neutral-500 dark:text-neutral-400"
-      >
-        {{ overview.articlesFiveYearsAgo.targetDate }} आसपास
-      </p>
-
-      <div
-        v-if="overview?.articlesFiveYearsAgo?.items?.length"
-        class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2"
-      >
-        <ArticleCard
-          v-for="article in overview.articlesFiveYearsAgo.items"
-          :key="article.slug"
-          :obj="article"
-        />
-      </div>
-      <p
-        v-else
-        class="mt-4 text-sm text-neutral-500 dark:text-neutral-400"
-      >
-        पाँच वर्ष अघिको समाचार भेटिएन।
-      </p>
     </section>
 
     <section class="mb-10">
@@ -222,37 +147,38 @@
       </div>
     </section>
 
-    <footer class="border-t border-neutral-200 pt-4 dark:border-neutral-700">
-      <nav class="flex flex-wrap gap-x-6 gap-y-2">
+    <footer class="border border-neutral-200 bg-neutral-50/70 px-3 py-3 dark:border-neutral-700 dark:bg-neutral-900/50">
+      <p class="mb-2 text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+        थप खोजी
+      </p>
+      <nav class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         <NuxtLink
           to="/notice"
-          class="inline-flex text-xs font-medium text-accent hover:underline"
+          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          सूचना →
-        </NuxtLink>
-        <NuxtLink
-          to="/cartoon"
-          class="inline-flex text-xs font-medium text-accent hover:underline"
-        >
-          कार्टून →
+          <span>सूचना</span>
+          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
         <NuxtLink
           to="/category"
-          class="inline-flex text-xs font-medium text-accent hover:underline"
+          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          श्रेणीहरू →
+          <span>क्याटेगरी</span>
+          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
         <NuxtLink
           to="/category/archived"
-          class="inline-flex text-xs font-medium text-accent hover:underline"
+          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          अभिलेख श्रेणीहरू →
+          <span>अभिलेख क्याटेगरी</span>
+          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
         <NuxtLink
           to="/article"
-          class="inline-flex text-xs font-medium text-accent hover:underline"
+          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
-          सबै समाचार →
+          <span>सबै लेख</span>
+          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
       </nav>
     </footer>
@@ -288,60 +214,44 @@ if (error.value) {
   })
 }
 
-const router = useRouter()
-const dateLookupInput = ref('')
-const dateLookupError = ref('')
+const dateLookupRange = ref<string | undefined>()
+const searchError = ref('')
 const articleSearchInput = ref('')
-const articleYear = ref('')
-const archiveSearchInput = ref('')
-
-const availableYears: number[] = []
-for (let y = new Date().getFullYear(); y >= 2010; y--) {
-  availableYears.push(y)
-}
 
 const cartoonStrip = listCartoons().slice(0, 4)
 
-function goToArticleBrowse() {
+function searchArchive() {
+  searchError.value = ''
   const query: Record<string, string> = { page: '1' }
   const search = articleSearchInput.value.trim()
+  const range = typeof dateLookupRange.value === 'string' ? dateLookupRange.value : ''
+  const [from, to] = range.split(',')
+  const hasDateRange = !!from && !!to && /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to)
+
+  if (hasDateRange) {
+    query.from = from
+    query.to = to
+  }
   if (search)
     query.q = search
-  if (articleYear.value)
-    query.year = articleYear.value
+
+  if (!hasDateRange && !search) {
+    searchError.value = 'मिति दायरा वा शीर्षक खोज छान्नुहोस्।'
+    return
+  }
+
   navigateTo({ path: '/article', query })
-}
-
-function goToArchiveSearch() {
-  const q = archiveSearchInput.value.trim()
-  if (!q) {
-    navigateTo('/search')
-    return
-  }
-  navigateTo({ path: '/search', query: { q } })
-}
-
-async function goByDate() {
-  dateLookupError.value = ''
-  const d = dateLookupInput.value.trim()
-  if (!d) {
-    dateLookupError.value = 'मिति छान्नुहोस्।'
-    return
-  }
-  try {
-    const res = await $fetch<{ slug: string }>('/api/article/closest', {
-      query: { date: d },
-    })
-    await router.push(`/news/${res.slug}`)
-  }
-  catch (e: unknown) {
-    const err = e as { data?: { statusMessage?: string }, statusMessage?: string }
-    dateLookupError.value = err.data?.statusMessage || err.statusMessage || 'त्यस मितिको समाचार भेटिएन।'
-  }
 }
 
 useSeoMeta({
   title: 'अभिलेख',
-  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना समाचार र सामग्री अन्वेषण गर्नुहोस्।',
+  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री खोज्नुहोस्',
 })
 </script>
+
+<style scoped>
+.archive-date-range :deep(button) {
+  height: 2.5rem;
+  border-radius: 0;
+}
+</style>

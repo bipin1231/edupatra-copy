@@ -43,10 +43,9 @@
             <span class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 uppercase">
               {{ author.name }}
             </span>
-            <NuxtTime
+            <BsTime
               v-if="obj.publishedAt"
               :datetime="obj.publishedAt"
-              date-style="medium"
               class="text-xs text-neutral-500 dark:text-neutral-400"
             />
           </div>
@@ -56,9 +55,8 @@
         v-else-if="obj.publishedAt"
         class="mb-4"
       >
-        <NuxtTime
+        <BsTime
           :datetime="obj.publishedAt"
-          date-style="long"
           class="text-sm text-neutral-500 dark:text-neutral-400"
         />
       </div>
@@ -101,9 +99,8 @@
         class="mb-4 text-sm text-neutral-500 dark:text-neutral-400"
       >
         Last updated on
-        <NuxtTime
+        <BsTime
           :datetime="obj.updatedAt"
-          date-style="long"
           class="text-sm text-neutral-500 dark:text-neutral-400"
         />
       </div>

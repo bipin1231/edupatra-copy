@@ -13,10 +13,7 @@
           v-if="article.publishedAt"
           class="mt-2 text-sm font-medium text-neutral-500 transition-colors dark:text-neutral-400"
         >
-          <NuxtTime
-            :datetime="article.publishedAt"
-            date-style="medium"
-          />
+          <BsTime :datetime="article.publishedAt" />
         </div>
       </header>
 

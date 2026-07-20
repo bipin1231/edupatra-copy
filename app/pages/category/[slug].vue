@@ -9,39 +9,14 @@
           name="lucide:chevron-left"
           class="w-4 h-4"
         />
-        Back to Categories
+        क्याटेगरीमा फर्कनुहोस्
       </NuxtLink>
 
       <h1 class="heading">
         {{ obj?.name }}
       </h1>
-      <!-- Category Image -->
-      <div
-        v-if="obj?.image"
-        class="mb-4"
-      >
-        <!-- provider="cloudflare" disabled: absolute media URLs -->
-        <NuxtImg
-          :src="obj.image"
-          :alt="obj.name"
-          class="max-h-96 object-cover rounded-lg"
-          width="720"
-          height="720"
-          loading="lazy"
-        />
-      </div>
-      <p
-        v-if="obj?.description"
-        class="subheading whitespace-pre-line"
-      >
-        {{ obj.description }}
-      </p>
     </header>
 
-    <!-- Articles List -->
-    <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">
-      Articles
-    </h2>
     <div
       v-if="obj?.articles && obj.articles.results.length > 0"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -92,6 +67,8 @@ if (error.value) {
 
 useSeoMeta({
   title: obj.value?.name,
-  description: obj.value?.description || `Articles in ${obj.value?.name}`,
+  ogTitle: obj.value?.name,
+  ogDescription: obj.value?.description || `Articles in ${obj.value?.name}`,
+  ogImage: obj.value?.image,
 })
 </script>

@@ -25,9 +25,8 @@
             v-if="obj.publishedAt"
             class="mb-4"
           >
-            <NuxtTime
+            <BsTime
               :datetime="obj.publishedAt"
-              date-style="long"
               class="text-sm text-neutral-500 dark:text-neutral-400"
             />
           </div> -->
@@ -76,9 +75,8 @@
             class="mb-4 text-sm text-neutral-500 dark:text-neutral-400"
           >
             Last updated on
-            <NuxtTime
+            <BsTime
               :datetime="obj.updatedAt"
-              date-style="long"
               class="text-sm text-neutral-500 dark:text-neutral-400"
             />
           </div>

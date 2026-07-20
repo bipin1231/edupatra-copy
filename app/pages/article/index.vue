@@ -2,7 +2,7 @@
   <div class="main">
     <header class="mb-6">
       <h1 class="heading">
-        All Articles
+        सबै समाचार
       </h1>
     </header>
 
@@ -17,20 +17,20 @@
           <label
             for="article-search"
             class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
-          >Search titles</label>
+          >शीर्षक खोज</label>
           <div class="flex gap-2">
             <input
               id="article-search"
               v-model="searchInput"
               type="search"
-              placeholder="e.g. शिक्षा"
+              placeholder="उदा. परीक्षा, शिक्षक..."
               class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
             >
             <button
               type="submit"
               class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
             >
-              Find
+              खोज्नुहोस्
             </button>
           </div>
         </form>
@@ -39,7 +39,7 @@
           <label
             for="article-year"
             class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
-          >Year</label>
+          >वर्ष</label>
           <div class="flex gap-2">
             <select
               id="article-year"
@@ -47,7 +47,7 @@
               class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
             >
               <option value="">
-                All years
+                सबै वर्ष
               </option>
               <option
                 v-for="y in availableYears"
@@ -62,7 +62,7 @@
               class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
               @click="applyFilters"
             >
-              Apply
+              लागू गर्नुहोस्
             </button>
           </div>
         </div>
@@ -92,7 +92,7 @@
       class="text-center py-20 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No articles found.
+        कुनै समाचार भेटिएन।
       </p>
     </div>
   </div>
@@ -161,7 +161,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Articles',
-  description: 'Listing of all articles',
+  title: 'सबै समाचार',
+  description: 'Edupatra का सबै समाचारको सूची',
 })
 </script>

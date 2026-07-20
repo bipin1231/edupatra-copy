@@ -60,19 +60,19 @@ const setPage = (p: number | string) => {
     class="mt-auto flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-neutral-200 dark:border-neutral-800"
   >
     <div class="text-sm text-neutral-500 dark:text-neutral-400 italic">
-      Showing
       <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ pagination?.size! * (pagination.page! - 1) + 1 }}</span>
-      to
+      देखि
       <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ Math.min(pagination.size! * pagination.page!, pagination.count!) }}</span>
-      of
+      सम्म,
+      जम्मा
       <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ pagination.count }}</span>
-      items
+      वस्तुहरू
     </div>
 
     <nav
       v-if="pagination.pages! > 1"
       class="inline-flex -space-x-px rounded-md shadow-sm"
-      aria-label="Pagination"
+      aria-label="पृष्ठांकन"
     >
       <!-- First Page -->
       <button
@@ -80,7 +80,7 @@ const setPage = (p: number | string) => {
         class="relative inline-flex items-center rounded-l-md px-2 py-2 text-neutral-400 ring-1 ring-inset ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-800 focus:z-20 focus:outline-offset-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:z-20 hover:shadow-md active:scale-95"
         @click="page = 1"
       >
-        <span class="sr-only">First</span>
+        <span class="sr-only">पहिलो</span>
         <svg
           class="h-4 w-4"
           viewBox="0 0 24 24"
@@ -101,7 +101,7 @@ const setPage = (p: number | string) => {
         class="relative inline-flex items-center px-2 py-2 text-neutral-400 ring-1 ring-inset ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-800 focus:z-20 focus:outline-offset-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:z-20 hover:shadow-md active:scale-95"
         @click="page > 1 && (page--)"
       >
-        <span class="sr-only">Previous</span>
+        <span class="sr-only">अघिल्लो</span>
         <svg
           class="h-4 w-4"
           viewBox="0 0 24 24"
@@ -147,7 +147,7 @@ const setPage = (p: number | string) => {
         class="relative inline-flex items-center px-2 py-2 text-neutral-400 ring-1 ring-inset ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-800 focus:z-20 focus:outline-offset-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:z-20 hover:shadow-md active:scale-95"
         @click="page < pagination.pages && (page++)"
       >
-        <span class="sr-only">Next</span>
+        <span class="sr-only">अर्को</span>
         <svg
           class="h-4 w-4"
           viewBox="0 0 24 24"
@@ -167,7 +167,7 @@ const setPage = (p: number | string) => {
         class="relative inline-flex items-center rounded-r-md px-2 py-2 text-neutral-400 ring-1 ring-inset ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-800 focus:z-20 focus:outline-offset-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:z-20 hover:shadow-md active:scale-95"
         @click="page = pagination.pages"
       >
-        <span class="sr-only">Last</span>
+        <span class="sr-only">अन्तिम</span>
         <svg
           class="h-4 w-4"
           viewBox="0 0 24 24"

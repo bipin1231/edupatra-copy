@@ -180,6 +180,7 @@ function clearDate() {
           v-model="rangeSelection"
           :placeholder="calendarPlaceholder"
           range
+          color="neutral"
           :min-value="calendarMinValue"
           :max-value="calendarMaxValue"
           class="p-1"
@@ -207,7 +208,7 @@ function clearDate() {
           </template>
         </UCalendar>
         <UButton
-          color="error"
+          color="neutral"
           variant="soft"
           block
           size="sm"

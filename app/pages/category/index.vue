@@ -2,13 +2,13 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        Categories
+        क्याटेगरी
       </h1>
       <p
         v-if="categories?.results?.length"
         class="subheading"
       >
-        Browse articles by category
+        क्याटेगरीअनुसार लेखहरू हेर्नुहोस्
       </p>
     </header>
 
@@ -46,7 +46,7 @@
           {{ category.description }}
         </p>
         <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-4">
-          {{ category.articleCount }} {{ category.articleCount === 1 ? 'article' : 'articles' }}
+          {{ category.articleCount }} लेख
         </p>
       </NuxtLink>
       <div class="mt-8 flex justify-center md:col-span-2 lg:col-span-3">
@@ -71,7 +71,7 @@
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No categories found.
+        कुनै क्याटेगरी भेटिएन।
       </p>
     </div>
   </div>
@@ -96,7 +96,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Categories',
-  description: 'Browse articles by category',
+  title: 'क्याटेगरी',
+  description: 'क्याटेगरीअनुसार लेखहरू हेर्नुहोस्',
 })
 </script>

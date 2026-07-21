@@ -7,11 +7,11 @@
     </header>
 
     <div
-      v-if="categoryList && categoryList.length > 0"
+      v-if="categoryList?.results?.length"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
     >
       <NuxtLink
-        v-for="category in categoryList"
+        v-for="category in categoryList.results"
         :key="category.slug"
         :to="`/category/${category.slug}`"
         class="block p-6 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg hover:shadow-lg transition-shadow"
@@ -45,7 +45,14 @@
     </div>
 
     <div
-      v-else
+      v-if="categoryList?.pagination && categoryList.pagination.pages > 1"
+      class="mt-8"
+    >
+      <SitePagination :pagination="categoryList.pagination" />
+    </div>
+
+    <div
+      v-else-if="!categoryList?.results?.length"
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
@@ -56,18 +63,16 @@
 </template>
 
 <script setup lang="ts">
-type CategoryListItem = {
-  name: string
-  slug: string
-  order: number
-  description: string | null
-  image: string | null
-  isArchived: boolean
-  articleCount: number
-}
+import { useRouteQuery } from '@vueuse/router'
 
-const { data: categoryList, error } = await useFetch<CategoryListItem[]>('/api/category', {
-  query: { archived: true },
+const page = useRouteQuery('page', 1, { transform: Number })
+
+const { data: categoryList, error } = await useFetch('/api/category', {
+  query: computed(() => ({
+    archived: true,
+    page: page.value,
+    size: 15,
+  })),
 })
 
 if (error.value) {

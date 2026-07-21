@@ -1,6 +1,6 @@
 import { desc, eq, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
-import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 
 export default defineEventHandler(async (event) => {
   const db = useDb()
@@ -39,10 +39,5 @@ export default defineEventHandler(async (event) => {
     .where(eq(subAlias.isArchived, archivedOnly))
     .orderBy(subAlias.order, desc(subAlias.latestArticleAt))
 
-  const categoriesResult = await query
-
-  return categoriesResult.map(category => ({
-    ...category,
-    image: buildImageUrl(category.image),
-  }))
+  return resolvePaginatedImageFields(await paginateResults(query, event), ['image'])
 })

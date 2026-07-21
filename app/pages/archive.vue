@@ -9,6 +9,60 @@
       </p>
     </header>
 
+    <section
+      v-if="archivedCategories?.results?.length"
+      class="mb-12"
+    >
+      <div class="mb-4 flex items-baseline justify-between gap-3">
+        <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+          अभिलेख क्याटेगरी
+        </h2>
+        <NuxtLink
+          to="/category/archived"
+          class="text-sm font-medium text-accent hover:underline"
+        >
+          सबै हेर्नुहोस् →
+        </NuxtLink>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li
+          v-for="category in archivedCategories.results"
+          :key="category.slug"
+        >
+          <NuxtLink
+            :to="`/category/${category.slug}`"
+            class="block border border-neutral-200 bg-white p-5 transition-colors hover:border-accent dark:border-neutral-700 dark:bg-neutral-900"
+          >
+            <div
+              v-if="category.image"
+              class="mb-3"
+            >
+              <NuxtImg
+                :src="category.image"
+                :alt="category.name"
+                class="aspect-video w-full object-cover"
+                width="360"
+                height="200"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              {{ category.name }}
+            </h3>
+            <p
+              v-if="category.description"
+              class="mt-1 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400"
+            >
+              {{ category.description }}
+            </p>
+            <p class="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+              {{ category.articleCount }} लेख
+            </p>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
     <section class="mb-12">
       <form
         class="archive-search border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900 sm:p-5"
@@ -48,7 +102,7 @@
                 id="archive-search"
                 v-model="articleSearchInput"
                 type="search"
-                placeholder="उदा. परीक्षा, शिक्षक..."
+                placeholder="परीक्षा, शिक्षक..."
                 class="h-10 w-full border border-neutral-300 bg-white pr-3 pl-9 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-500 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-400"
               >
             </div>
@@ -166,13 +220,7 @@
           <span>क्याटेगरी</span>
           <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
         </NuxtLink>
-        <NuxtLink
-          to="/category/archived"
-          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
-        >
-          <span>अभिलेख क्याटेगरी</span>
-          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
-        </NuxtLink>
+
         <NuxtLink
           to="/article"
           class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
@@ -205,12 +253,24 @@ type OverviewResponse = {
   }
 }
 
-const { data: overview, error } = await useFetch<OverviewResponse>('/api/archive/overview')
+const [{ data: overview, error }, { data: archivedCategories, error: archivedCategoriesError }] = await Promise.all([
+  useFetch<OverviewResponse>('/api/archive/overview'),
+  useFetch('/api/category', {
+    query: { archived: true, page: 1, size: 15 },
+  }),
+])
 
 if (error.value) {
   showError({
     statusCode: error.value.statusCode,
     statusMessage: error.value.statusMessage,
+  })
+}
+
+if (archivedCategoriesError.value) {
+  showError({
+    statusCode: archivedCategoriesError.value.statusCode,
+    statusMessage: archivedCategoriesError.value.statusMessage,
   })
 }
 

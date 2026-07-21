@@ -113,3 +113,19 @@ export function formatBsHeading(date: CalendarDate, view: string): string {
     return String(date.year)
   return `${getBsMonthName(date.month)} ${date.year}`
 }
+
+export function getCurrentBsYear(): number {
+  return toBsCalendarDate(today(getLocalTimeZone())).year
+}
+
+/** AD `YYYY-MM-DD` range covering a full BS calendar year (Baishakh 1 – Chaitra end). */
+export function bsYearToAdDateRange(bsYear: number): { from: string, to: string } {
+  const year = getValidatedBsYear(bsYear)
+  const startBs = new CalendarDateClass(bsCalendar, year, 1, 1)
+  const daysInChaitra = bsCalendar.getDaysInMonth(new CalendarDateClass(bsCalendar, year, 12, 1))
+  const endBs = new CalendarDateClass(bsCalendar, year, 12, daysInChaitra)
+  return {
+    from: calendarDateToAdString(startBs)!,
+    to: calendarDateToAdString(endBs)!,
+  }
+}

@@ -39,7 +39,7 @@
 
     <!-- Articles List -->
     <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 my-6">
-      Articles by {{ obj?.name }}
+      {{ obj?.name }}का लेखहरू
     </h2>
 
     <div

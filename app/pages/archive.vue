@@ -33,29 +33,10 @@
             :to="`/category/${category.slug}`"
             class="block border border-neutral-200 bg-white p-5 transition-colors hover:border-accent dark:border-neutral-700 dark:bg-neutral-900"
           >
-            <div
-              v-if="category.image"
-              class="mb-3"
-            >
-              <NuxtImg
-                :src="category.image"
-                :alt="category.name"
-                class="aspect-video w-full object-cover"
-                width="360"
-                height="200"
-                loading="lazy"
-              />
-            </div>
             <h3 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
               {{ category.name }}
             </h3>
-            <p
-              v-if="category.description"
-              class="mt-1 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400"
-            >
-              {{ category.description }}
-            </p>
-            <p class="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+            <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
               {{ category.articleCount }} लेख
             </p>
           </NuxtLink>
@@ -248,8 +229,6 @@ type ArchivedCategory = {
   name: string
   slug: string
   order: number
-  description: string | null
-  image: string | null
   isArchived: boolean
   articleCount: number
 }

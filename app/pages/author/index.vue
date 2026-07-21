@@ -2,13 +2,13 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        Authors
+        लेखक
       </h1>
       <p
         v-if="authors && authors.length > 0"
         class="subheading"
       >
-        Meet our writers
+      हाम्रा लेखकहरूसँग परिचित हुनुहोस्
       </p>
     </header>
 

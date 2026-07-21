@@ -10,7 +10,7 @@
     </header>
 
     <section
-      v-if="archivedCategories?.results?.length"
+      v-if="overview?.archivedCategories?.length"
       class="mb-12"
     >
       <div class="mb-4 flex items-baseline justify-between gap-3">
@@ -26,7 +26,7 @@
       </div>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li
-          v-for="category in archivedCategories.results"
+          v-for="category in overview.archivedCategories"
           :key="category.slug"
         >
           <NuxtLink
@@ -244,6 +244,16 @@ type OverviewArticle = {
   publishedAt: string | Date | null
 }
 
+type ArchivedCategory = {
+  name: string
+  slug: string
+  order: number
+  description: string | null
+  image: string | null
+  isArchived: boolean
+  articleCount: number
+}
+
 type OverviewResponse = {
   recentArticles: OverviewArticle[]
   articlesFiveYearsAgo: {
@@ -251,26 +261,15 @@ type OverviewResponse = {
     matchedDate: string | null
     items: OverviewArticle[]
   }
+  archivedCategories: ArchivedCategory[]
 }
 
-const [{ data: overview, error }, { data: archivedCategories, error: archivedCategoriesError }] = await Promise.all([
-  useFetch<OverviewResponse>('/api/archive/overview'),
-  useFetch('/api/category', {
-    query: { archived: true, page: 1, size: 15 },
-  }),
-])
+const { data: overview, error } = await useFetch<OverviewResponse>('/api/archive/overview')
 
 if (error.value) {
   showError({
     statusCode: error.value.statusCode,
     statusMessage: error.value.statusMessage,
-  })
-}
-
-if (archivedCategoriesError.value) {
-  showError({
-    statusCode: archivedCategoriesError.value.statusCode,
-    statusMessage: archivedCategoriesError.value.statusMessage,
   })
 }
 

@@ -1,6 +1,8 @@
-import { and, asc, desc, eq, gte, isNotNull, lte } from 'drizzle-orm'
-import { articles } from '~~/server/db/schema'
-import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
+import { articles, articlesToCategories, categories } from '~~/server/db/schema'
+import { buildImageUrl, resolveImageFields } from '#layers/base/server/utils/imageUrl'
+
+const ARCHIVED_CATEGORIES_LIMIT = 15
 
 const articleSelect = {
   title: articles.title,
@@ -36,12 +38,6 @@ function withResolvedFeatureImage<T extends { featureImage: string | null }>(ite
   }
 }
 
-/**
- * Same idea as Nepali Times archive overview:
- * 1) pick the nearest published item on or before (today - N years)
- * 2) load other published content from that same calendar day
- * (NT does this via issues; Edupatra uses articles.publishedAt)
- */
 export default defineEventHandler(async () => {
   const db = useDb()
 
@@ -95,6 +91,38 @@ export default defineEventHandler(async () => {
       .limit(8)
   }
 
+  const categoriesSubquery = db
+    .select({
+      name: categories.name,
+      slug: categories.slug,
+      order: categories.order,
+      description: categories.description,
+      image: categories.image,
+      isArchived: categories.isArchived,
+      articleCount: sql<number>`COUNT(DISTINCT CASE WHEN ${articles.published} = true THEN ${articlesToCategories.articleId} ELSE NULL END)`.as('articleCount'),
+      latestArticleAt: sql<string>`MAX(CASE WHEN ${articles.published} = true THEN ${articles.publishedAt} ELSE NULL END)`.as('latestArticleAt'),
+    })
+    .from(categories)
+    .leftJoin(articlesToCategories, eq(categories.id, articlesToCategories.categoryId))
+    .leftJoin(articles, eq(articlesToCategories.articleId, articles.id))
+    .groupBy(categories.id, categories.name, categories.slug, categories.order, categories.description, categories.image, categories.isArchived)
+
+  const categoriesAlias = categoriesSubquery.as('c')
+  const archivedCategories = await db
+    .select({
+      name: categoriesAlias.name,
+      slug: categoriesAlias.slug,
+      order: categoriesAlias.order,
+      description: categoriesAlias.description,
+      image: categoriesAlias.image,
+      isArchived: categoriesAlias.isArchived,
+      articleCount: categoriesAlias.articleCount,
+    })
+    .from(categoriesAlias)
+    .where(eq(categoriesAlias.isArchived, true))
+    .orderBy(categoriesAlias.order, desc(categoriesAlias.latestArticleAt))
+    .limit(ARCHIVED_CATEGORIES_LIMIT)
+
   return {
     recentArticles: recentArticles.map(withResolvedFeatureImage),
     articlesFiveYearsAgo: {
@@ -104,5 +132,6 @@ export default defineEventHandler(async () => {
         : null,
       items: articlesFiveYearsAgo.map(withResolvedFeatureImage),
     },
+    archivedCategories: archivedCategories.map(category => resolveImageFields(category, ['image'])),
   }
 })

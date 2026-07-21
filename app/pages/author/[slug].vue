@@ -32,8 +32,8 @@
 
     <div class="mt-8">
       <SocialShare
-        :title="`Articles by ${obj?.name}`"
-        :description="`Articles by ${obj?.name} on ${siteName}`"
+        :title="`${obj?.name} का लेखहरू`"
+        :description="`${siteName} मा ${obj?.name} का लेखहरू`"
       />
     </div>
 
@@ -65,7 +65,7 @@
       class="text-center py-12 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No articles found for this author.
+        यस लेखकका कुनै लेख भेटिएन।
       </p>
     </div>
   </div>
@@ -95,6 +95,6 @@ if (error.value) {
 
 useSeoMeta({
   title: obj.value?.name,
-  description: obj.value?.description || `Articles by ${obj.value?.name}`,
+  description: obj.value?.description || `${obj.value?.name} का लेखहरू`,
 })
 </script>

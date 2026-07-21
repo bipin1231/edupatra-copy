@@ -51,7 +51,7 @@
               {{ author.name }}
             </h2>
             <p class="text-sm text-neutral-500 dark:text-neutral-400">
-              {{ author.articleCount }} {{ author.articleCount === 1 ? 'article' : 'articles' }}
+              {{ author.articleCount }} लेख
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No authors found.
+        कुनै लेखक भेटिएन।
       </p>
     </div>
   </div>
@@ -86,7 +86,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Authors',
-  description: 'Meet our writers and browse their articles',
+  title: 'लेखक',
+  description: 'हाम्रा लेखकहरूसँग परिचित हुनुहोस् र उनीहरूका लेखहरू हेर्नुहोस्',
 })
 </script>

@@ -16,29 +16,10 @@
         :to="`/category/${category.slug}`"
         class="block p-6 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg hover:shadow-lg transition-shadow"
       >
-        <div
-          v-if="category.image"
-          class="mb-4"
-        >
-          <NuxtImg
-            :src="category.image"
-            :alt="category.name"
-            class="w-full h-48 object-cover rounded"
-            width="360"
-            height="360"
-            loading="lazy"
-          />
-        </div>
         <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-2">
           {{ category.name }}
         </h2>
-        <p
-          v-if="category.description"
-          class="text-neutral-600 dark:text-neutral-400"
-        >
-          {{ category.description }}
-        </p>
-        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-4">
+        <p class="text-sm text-neutral-500 dark:text-neutral-400">
           {{ category.articleCount }} {{ category.articleCount.toString() === '1' ? 'article' : 'articles' }}
         </p>
       </NuxtLink>

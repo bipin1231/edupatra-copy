@@ -119,7 +119,7 @@
             हालैका लेख
           </h2>
           <NuxtLink
-            to="/article"
+            to="/news"
             class="text-sm font-medium text-accent hover:underline"
           >
             सबै हेर्नुहोस् →
@@ -137,7 +137,7 @@
 
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <NuxtLink
-          to="/article"
+          to="/news"
           class="inline-flex items-center justify-center border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
         >
           सबै लेख हेर्नुहोस्
@@ -203,7 +203,7 @@
         </NuxtLink>
 
         <NuxtLink
-          to="/article"
+          to="/news"
           class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         >
           <span>सबै लेख</span>
@@ -278,7 +278,7 @@ function searchArchive() {
     return
   }
 
-  navigateTo({ path: '/article', query })
+  navigateTo({ path: '/news', query })
 }
 
 useSeoMeta({

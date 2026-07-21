@@ -1,16 +1,6 @@
 <template>
   <div class="main">
     <header class="mb-8">
-      <NuxtLink
-        to="/author"
-        class="inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent mb-4 transition-colors"
-      >
-        <UIcon
-          name="lucide:chevron-left"
-          class="w-4 h-4"
-        />
-        Back to Authors
-      </NuxtLink>
       <h1 class="heading mb-1">
         {{ obj?.name }}
       </h1>
@@ -42,14 +32,14 @@
 
     <div class="mt-8">
       <SocialShare
-        :title="`Articles by ${obj?.name}`"
-        :description="`Articles by ${obj?.name} on ${siteName}`"
+        :title="`${obj?.name} का लेखहरू`"
+        :description="`${siteName} मा ${obj?.name} का लेखहरू`"
       />
     </div>
 
     <!-- Articles List -->
     <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 my-6">
-      Articles by {{ obj?.name }}
+      {{ obj?.name }}का लेखहरू
     </h2>
 
     <div
@@ -75,7 +65,7 @@
       class="text-center py-12 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No articles found for this author.
+        यस लेखकका कुनै लेख भेटिएन।
       </p>
     </div>
   </div>
@@ -105,6 +95,6 @@ if (error.value) {
 
 useSeoMeta({
   title: obj.value?.name,
-  description: obj.value?.description || `Articles by ${obj.value?.name}`,
+  description: obj.value?.description || `${obj.value?.name} का लेखहरू`,
 })
 </script>

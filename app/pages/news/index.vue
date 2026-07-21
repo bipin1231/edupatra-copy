@@ -127,7 +127,7 @@ function applyFilters() {
     query.from = from.value
   if (to.value)
     query.to = to.value
-  navigateTo({ path: '/article', query })
+  navigateTo({ path: '/news', query })
 }
 
 const { data, pending, error } = await useFetch('/api/article', {

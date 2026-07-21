@@ -1,16 +1,6 @@
 <template>
   <div class="main">
     <header class="mb-8">
-      <NuxtLink
-        to="/tag"
-        class="inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent mb-4 transition-colors"
-      >
-        <UIcon
-          name="lucide:chevron-left"
-          class="w-4 h-4"
-        />
-        ट्यागमा फर्कनुहोस्
-      </NuxtLink>
 
       <div class="flex items-center gap-2">
         <h1 class="heading mb-0">

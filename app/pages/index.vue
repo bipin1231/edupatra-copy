@@ -48,7 +48,7 @@
           :to="`/category/${vichar.categorySlug}`"
           class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors min-w-16"
         >
-          View all
+          सबै हेर्नुहोस्
         </NuxtLink>
       </div>
 
@@ -88,7 +88,7 @@
             :to="`/category/${group.categorySlug}`"
             class="text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors min-w-16"
           >
-            View all
+            सबै हेर्नुहोस्
           </NuxtLink>
         </div>
 
@@ -115,7 +115,7 @@
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No articles found.
+        कुनै लेख भेटिएन।
       </p>
     </div>
   </div>
@@ -154,7 +154,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Home',
-  description: 'Home page',
+  title: 'गृहपृष्ठ',
+  description: 'Edupatra का ताजा शिक्षा समाचार र लेखहरू',
 })
 </script>

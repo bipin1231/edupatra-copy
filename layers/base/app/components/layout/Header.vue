@@ -78,7 +78,7 @@
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Search ..."
+                placeholder="खोज्नुहोस्..."
                 class="pl-10 pr-4 py-2 w-48 text-sm bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
               >
               <UIcon
@@ -166,7 +166,7 @@
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="Search articles..."
+              placeholder="लेख खोज्नुहोस्..."
               class="w-full pl-10 pr-4 py-2 text-sm bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-neutral-100 placeholder-neutral-500 dark:placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
             >
             <UIcon

@@ -17,7 +17,7 @@ export default defineEventHandler(async () => {
     .leftJoin(articlesToAuthors, eq(authors.id, articlesToAuthors.authorId))
     .leftJoin(articles, eq(articlesToAuthors.articleId, articles.id))
     .groupBy(authors.id, authors.name, authors.slug, authors.description, authors.image)
-    .orderBy(desc(sql`"latestArticleAt"`))
+    .orderBy(desc(sql`"articleCount"`))
 
   return authorsResult.map(author => ({
     ...author,

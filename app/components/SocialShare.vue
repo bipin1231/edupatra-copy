@@ -59,7 +59,7 @@ const handleShare = (platform: 'x' | 'linkedin' | 'whatsapp' | 'telegram' | 'ema
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-      Share:
+      सेयर:
     </span>
     <div class="flex flex-wrap items-center gap-2">
       <!-- X (Twitter) -->

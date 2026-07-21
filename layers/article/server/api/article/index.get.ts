@@ -1,6 +1,7 @@
 import { articles } from '~~/server/db/schema'
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
+import { BS_MAX_YEAR, BS_MIN_YEAR, bsYearToAdDateRange } from '#layers/base/utils/calendarDate'
 
 /** Escape `%`, `_`, and `\` for use in `ILIKE ... ESCAPE '\\'`. */
 function escapeLikePattern(value: string): string {
@@ -15,7 +16,8 @@ export default defineEventHandler(async (event) => {
   const year = yearRaw != null && yearRaw !== ''
     ? parseInt(String(yearRaw), 10)
     : NaN
-  const validYear = Number.isInteger(year) && year >= 1900 && year <= 2100
+  /** `year` is Bikram Sambat (e.g. 2083). */
+  const validBsYear = Number.isInteger(year) && year >= BS_MIN_YEAR && year <= BS_MAX_YEAR
 
   const ymd = /^\d{4}-\d{2}-\d{2}$/
   const fromRaw = queryParams.from
@@ -39,10 +41,11 @@ export default defineEventHandler(async (event) => {
     if (validTo)
       conditions.push(lte(articles.publishedAt, new Date(`${toStr}T23:59:59.999Z`)))
   }
-  else if (validYear) {
+  else if (validBsYear) {
+    const { from: bsFrom, to: bsTo } = bsYearToAdDateRange(year)
     conditions.push(isNotNull(articles.publishedAt))
-    conditions.push(gte(articles.publishedAt, new Date(`${year}-01-01T00:00:00.000Z`)))
-    conditions.push(lte(articles.publishedAt, new Date(`${year}-12-31T23:59:59.999Z`)))
+    conditions.push(gte(articles.publishedAt, new Date(`${bsFrom}T00:00:00.000Z`)))
+    conditions.push(lte(articles.publishedAt, new Date(`${bsTo}T23:59:59.999Z`)))
   }
 
   if (hasSearch) {

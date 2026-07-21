@@ -9,64 +9,54 @@
     <div
       class="mb-8 rounded-lg border border-neutral-200 bg-neutral-50/80 p-3 dark:border-neutral-700 dark:bg-neutral-900/50 sm:p-4"
     >
-      <div class="grid gap-3 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-[1fr_auto] lg:items-end">
-        <form
-          class="flex min-w-0 flex-col gap-1"
-          @submit.prevent="applyFilters"
-        >
+      <form
+        class="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end sm:gap-x-4"
+        @submit.prevent="applyFilters"
+      >
+        <div class="flex min-w-0 flex-col gap-1">
           <label
             for="article-search"
             class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
           >शीर्षक खोज</label>
-          <div class="flex gap-2">
-            <input
-              id="article-search"
-              v-model="searchInput"
-              type="search"
-              placeholder="परीक्षा, शिक्षक..."
-              class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-            >
-            <button
-              type="submit"
-              class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-            >
-              खोज्नुहोस्
-            </button>
-          </div>
-        </form>
+          <input
+            id="article-search"
+            v-model="searchInput"
+            type="search"
+            placeholder="परीक्षा, शिक्षक..."
+            class="min-w-0 w-full border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+          >
+        </div>
 
         <div class="flex min-w-0 flex-col gap-1">
           <label
             for="article-year"
             class="text-xs font-medium text-neutral-600 dark:text-neutral-400"
           >वर्ष</label>
-          <div class="flex gap-2">
-            <select
-              id="article-year"
-              v-model="yearInput"
-              class="min-w-0 flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+          <select
+            id="article-year"
+            v-model="yearInput"
+            class="min-w-0 border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 sm:min-w-36"
+          >
+            <option value="">
+              सबै वर्ष
+            </option>
+            <option
+              v-for="y in availableYears"
+              :key="y"
+              :value="String(y)"
             >
-              <option value="">
-                सबै वर्ष
-              </option>
-              <option
-                v-for="y in availableYears"
-                :key="y"
-                :value="String(y)"
-              >
-                {{ y }}
-              </option>
-            </select>
-            <button
-              type="button"
-              class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-              @click="applyFilters"
-            >
-              लागू गर्नुहोस्
-            </button>
-          </div>
+              {{ y }}
+            </option>
+          </select>
         </div>
-      </div>
+
+        <button
+          type="submit"
+          class="shrink-0 border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+        >
+          खोज्नुहोस्
+        </button>
+      </form>
     </div>
 
     <div
@@ -100,6 +90,7 @@
 
 <script setup lang="ts">
 import { useRouteQuery } from '@vueuse/router'
+import { getCurrentBsYear } from '#layers/base/utils/calendarDate'
 
 const page = useRouteQuery('page', 1, { transform: Number })
 const year = useRouteQuery('year', '')
@@ -117,8 +108,11 @@ watch(year, (value) => {
   yearInput.value = value || ''
 })
 
+/** BS years from current (e.g. 2083) down to 2067 (~AD 2010). */
 const availableYears: number[] = []
-for (let y = new Date().getFullYear(); y >= 2010; y--) {
+const currentBsYear = getCurrentBsYear()
+const oldestBsYear = 2067
+for (let y = currentBsYear; y >= oldestBsYear; y--) {
   availableYears.push(y)
 }
 

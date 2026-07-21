@@ -2,22 +2,22 @@
   <div class="main">
     <header class="mb-8">
       <h1 class="heading">
-        Categories
+        क्याटेगरी
       </h1>
       <p
-        v-if="categories && categories.length > 0"
+        v-if="categories?.results?.length"
         class="subheading"
       >
-        Browse articles by category
+        क्याटेगरीअनुसार लेखहरू हेर्नुहोस्
       </p>
     </header>
 
     <div
-      v-if="categories && categories.length > 0"
+      v-if="categories?.results?.length"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
     >
       <NuxtLink
-        v-for="category in categories"
+        v-for="category in categories.results"
         :key="category.slug"
         :to="`/category/${category.slug}`"
         class="block p-6 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg hover:shadow-lg transition-shadow"
@@ -46,7 +46,7 @@
           {{ category.description }}
         </p>
         <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-4">
-          {{ category.articleCount }} {{ category.articleCount === 1 ? 'article' : 'articles' }}
+          {{ category.articleCount }} लेख
         </p>
       </NuxtLink>
       <div class="mt-8 flex justify-center md:col-span-2 lg:col-span-3">
@@ -60,18 +60,33 @@
     </div>
 
     <div
-      v-else
+      v-if="categories?.pagination && categories.pagination.pages > 1"
+      class="mt-8"
+    >
+      <SitePagination :pagination="categories.pagination" />
+    </div>
+
+    <div
+      v-else-if="!categories?.results?.length"
       class="text-center py-12"
     >
       <p class="text-neutral-500 dark:text-neutral-400">
-        No categories found.
+        कुनै क्याटेगरी भेटिएन।
       </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const { data: categories, error } = await useFetch('/api/category')
+import { useRouteQuery } from '@vueuse/router'
+
+const page = useRouteQuery('page', 1, { transform: Number })
+
+const { data: categories, error } = await useFetch('/api/category', {
+  query: computed(() => ({
+    page: page.value,
+  })),
+})
 
 if (error.value) {
   showError({
@@ -81,7 +96,7 @@ if (error.value) {
 }
 
 useSeoMeta({
-  title: 'Categories',
-  description: 'Browse articles by category',
+  title: 'क्याटेगरी',
+  description: 'क्याटेगरीअनुसार लेखहरू हेर्नुहोस्',
 })
 </script>

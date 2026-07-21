@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         },
       },
       pagination: {
-        defaultSize: 20,
+        defaultSize: 21,
         maxSize: 200,
       },
     },

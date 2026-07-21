@@ -98,7 +98,7 @@
         v-if="obj.updatedAt && obj.publishedAt && new Date(obj.updatedAt).getDate() !== new Date(obj.publishedAt).getDate()"
         class="mb-4 text-sm text-neutral-500 dark:text-neutral-400"
       >
-        Last updated on
+      पछिल्लो अपडेट:
         <BsTime
           :datetime="obj.updatedAt"
           class="text-sm text-neutral-500 dark:text-neutral-400"
@@ -109,7 +109,7 @@
         v-if="obj.categories && obj.categories.length > 0"
         class="mb-4"
       >
-        <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mr-2">Categories:</span>
+        <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mr-2">क्याटेगरी:</span>
         <div class="inline-flex flex-wrap gap-2">
           <NuxtLink
             v-for="category in obj.categories"
@@ -127,7 +127,7 @@
         v-if="obj.tags && obj.tags.length > 0"
         class="mb-4"
       >
-        <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mr-2">Tags:</span>
+        <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mr-2">ट्याग:</span>
         <div class="inline-flex flex-wrap gap-2">
           <NuxtLink
             v-for="tag in obj.tags"

@@ -12,8 +12,6 @@ export default defineEventHandler(async (event) => {
       name: categories.name,
       slug: categories.slug,
       order: categories.order,
-      description: categories.description,
-      image: categories.image,
       isArchived: categories.isArchived,
       articleCount: sql<number>`COUNT(DISTINCT CASE WHEN ${articles.published} = true THEN ${articlesToCategories.articleId} ELSE NULL END)`.as('articleCount'),
       latestArticleAt: sql<string>`MAX(CASE WHEN ${articles.published} = true THEN ${articles.publishedAt} ELSE NULL END)`.as('latestArticleAt'),
@@ -29,15 +27,13 @@ export default defineEventHandler(async (event) => {
       name: subAlias.name,
       slug: subAlias.slug,
       order: subAlias.order,
-      description: subAlias.description,
-      image: subAlias.image,
       isArchived: subAlias.isArchived,
       articleCount: subAlias.articleCount,
       latestArticleAt: subAlias.latestArticleAt,
     })
     .from(subAlias)
     .where(eq(subAlias.isArchived, archivedOnly))
-    .orderBy(subAlias.order, desc(subAlias.latestArticleAt))
+    .orderBy(desc(subAlias.articleCount))
 
   return resolvePaginatedImageFields(await paginateResults(query, event), ['image'])
 })

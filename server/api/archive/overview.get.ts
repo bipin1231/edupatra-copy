@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
-import { buildImageUrl, resolveImageFields } from '#layers/base/server/utils/imageUrl'
+import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
 const ARCHIVED_CATEGORIES_LIMIT = 15
 
@@ -91,36 +91,20 @@ export default defineEventHandler(async () => {
       .limit(8)
   }
 
-  const categoriesSubquery = db
+  const archivedCategories = await db
     .select({
       name: categories.name,
       slug: categories.slug,
       order: categories.order,
-      description: categories.description,
-      image: categories.image,
       isArchived: categories.isArchived,
       articleCount: sql<number>`COUNT(DISTINCT CASE WHEN ${articles.published} = true THEN ${articlesToCategories.articleId} ELSE NULL END)`.as('articleCount'),
-      latestArticleAt: sql<string>`MAX(CASE WHEN ${articles.published} = true THEN ${articles.publishedAt} ELSE NULL END)`.as('latestArticleAt'),
     })
     .from(categories)
     .leftJoin(articlesToCategories, eq(categories.id, articlesToCategories.categoryId))
     .leftJoin(articles, eq(articlesToCategories.articleId, articles.id))
-    .groupBy(categories.id, categories.name, categories.slug, categories.order, categories.description, categories.image, categories.isArchived)
-
-  const categoriesAlias = categoriesSubquery.as('c')
-  const archivedCategories = await db
-    .select({
-      name: categoriesAlias.name,
-      slug: categoriesAlias.slug,
-      order: categoriesAlias.order,
-      description: categoriesAlias.description,
-      image: categoriesAlias.image,
-      isArchived: categoriesAlias.isArchived,
-      articleCount: categoriesAlias.articleCount,
-    })
-    .from(categoriesAlias)
-    .where(eq(categoriesAlias.isArchived, true))
-    .orderBy(categoriesAlias.order, desc(categoriesAlias.latestArticleAt))
+    .where(eq(categories.isArchived, true))
+    .groupBy(categories.id, categories.name, categories.slug, categories.order, categories.isArchived)
+    .orderBy(desc(sql`"articleCount"`))
     .limit(ARCHIVED_CATEGORIES_LIMIT)
 
   return {
@@ -132,6 +116,6 @@ export default defineEventHandler(async () => {
         : null,
       items: articlesFiveYearsAgo.map(withResolvedFeatureImage),
     },
-    archivedCategories: archivedCategories.map(category => resolveImageFields(category, ['image'])),
+    archivedCategories,
   }
 })

@@ -16,6 +16,7 @@
     "db:migrate-legacy": "tsx server/scripts/migrate-legacy-data.ts"
   },
   "dependencies": {
+    "@internationalized/date": "3.8.1",
     "@nuxt/eslint": "^1.16.0",
     "@nuxt/image": "^2.0.0",
     "@nuxt/ui": "^4.9.0",

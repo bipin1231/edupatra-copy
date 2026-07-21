@@ -78,7 +78,7 @@
               class="archive-date-range min-w-0"
               aria-labelledby="archive-date-range-label"
             >
-              <DateRangePicker
+              <BsDateRangePicker
                 v-model="dateLookupRange"
                 mode="string"
                 placeholder="सुरु - अन्त्य मिति"

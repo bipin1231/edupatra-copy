@@ -1,17 +1,6 @@
 <template>
   <div class="main">
     <header class="mb-8">
-      <NuxtLink
-        to="/category"
-        class="inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent mb-4 transition-colors"
-      >
-        <UIcon
-          name="lucide:chevron-left"
-          class="w-4 h-4"
-        />
-        क्याटेगरीमा फर्कनुहोस्
-      </NuxtLink>
-
       <h1 class="heading">
         {{ obj?.name }}
       </h1>

@@ -70,8 +70,7 @@ const page = useRouteQuery('page', 1, { transform: Number })
 const { data: categoryList, error } = await useFetch('/api/category', {
   query: computed(() => ({
     archived: true,
-    page: page.value,
-    size: 15,
+    page: page.value
   })),
 })
 

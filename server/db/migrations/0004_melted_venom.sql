@@ -1,0 +1,1 @@
+DROP TABLE "homepage_top_news" CASCADE;

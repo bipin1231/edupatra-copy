@@ -1,9 +1,16 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/image'],
+  modules: ['@nuxt/eslint', '@nuxt/image', '@nuxtjs/seo'],
   devtools: { enabled: false },
   css: ['./app/assets/css/main.css'],
+
+  site: {
+    url: process.env.NUXT_PUBLIC_BASE_URL || 'https://edupatra.com',
+    name: 'Edupatra',
+    description: 'Edupatra का ताजा शिक्षा समाचार, लेख र सूचना',
+    defaultLocale: 'ne',
+  },
 
   colorMode: {
     classSuffix: '',
@@ -21,6 +28,18 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: '2025-07-15',
+
+  routeRules: {
+    // Keep admin out of sitemap.xml and block search indexing
+    '/admin/**': { robots: false },
+    '/_autoadmin/**': { robots: false },
+    '/_jsonadmin/**': { robots: false },
+    '/login': { robots: false },
+  },
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+  },
 
   vite: {
     plugins: [tailwindcss()],

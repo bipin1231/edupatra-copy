@@ -86,9 +86,10 @@ const pricingRows = [
   { position: 'Bottom (B5)', fullPrice: '25,000', halfPrice: '15,000' },
 ]
 
-useSeoMeta({
+applyPageSeo({
   title: 'Advertisement Pricing',
   description: 'Advertise with Edupatra. Banner advertisement pricing for education news and content in Nepal.',
+  jsonLdType: 'WebPage',
 })
 </script>
 

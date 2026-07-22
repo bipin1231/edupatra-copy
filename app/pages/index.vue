@@ -153,8 +153,10 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo(() => ({
   title: 'गृहपृष्ठ',
   description: 'Edupatra का ताजा शिक्षा समाचार र लेखहरू',
-})
+  image: topNews[0]?.featureImage,
+  jsonLdType: 'WebSite',
+}))
 </script>

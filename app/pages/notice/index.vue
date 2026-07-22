@@ -66,7 +66,9 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo({
   title: 'सूचना पाटी',
+  description: 'शिक्षासम्बन्धी सूचना, विज्ञापन र आधिकारिक जानकारी',
+  jsonLdType: 'CollectionPage',
 })
 </script>

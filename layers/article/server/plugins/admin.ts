@@ -13,6 +13,7 @@ export default defineNitroPlugin(() => {
       fields: [
         'title',
         'published',
+        'pinned',
         'publishedAt',
       ],
       bulkActions: [articlePublishBulkAction],

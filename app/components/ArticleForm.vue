@@ -156,7 +156,7 @@ watch([() => state.generateExcerpt, () => state.content], ([generateExcerpt, con
 
 // Manually handled fields
 const hideField = (field: { name: string, type: string }) => {
-  if (['excerpt', 'featureImage', 'generateExcerpt', 'featureImageSource'].includes(field.name)) {
+  if (['excerpt', 'featureImage', 'generateExcerpt', 'featureImageSource', 'slug'].includes(field.name)) {
     return true
   }
   return false
@@ -185,6 +185,7 @@ const handleSave = () => {
 const excerptField = getField('excerpt')
 const featureImageField = getField('featureImage')
 const generateExcerptField = getField('generateExcerpt')
+const slugField = getField('slug')
 </script>
 
 <template>
@@ -237,6 +238,14 @@ const generateExcerptField = getField('generateExcerpt')
           <h2 class="text-xl font-semibold mb-4 text-neutral-800 dark:text-neutral-200">
             Advanced Settings
           </h2>
+
+          <div class="mb-6">
+            <AutoFormField
+              v-model="state.slug"
+              :field="slugField"
+              :form="form"
+            />
+          </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Excerpt Section -->

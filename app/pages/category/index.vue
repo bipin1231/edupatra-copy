@@ -75,8 +75,9 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo({
   title: 'क्याटेगरी',
   description: 'क्याटेगरीअनुसार लेखहरू हेर्नुहोस्',
+  jsonLdType: 'CollectionPage',
 })
 </script>

@@ -154,8 +154,9 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo({
   title: 'सबै लेख',
   description: 'Edupatra का सबै लेखको सूची',
+  jsonLdType: 'CollectionPage',
 })
 </script>

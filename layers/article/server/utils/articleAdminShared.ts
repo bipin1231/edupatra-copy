@@ -22,7 +22,7 @@ export const articleAdminCrudOptions = {
   },
   formFields: ['title', 'slug', 'content',
     'headerImage', 'featureImageSource', 'featureImage', 'generateExcerpt', 'excerpt',
-    'published', 'publishedAt', 'pinned', 'hideAuthorName', 'authorId',
+    'published', 'publishedAt', 'pinned', 'hideAuthorName',
     {
       name: '___authors___authorId',
       type: 'relation-many',
@@ -137,12 +137,6 @@ export const articleAdminCrudOptions = {
     },
     {
       name: 'hideAuthorName',
-      fieldAttrs: {
-        class: 'w-1/2',
-      },
-    },
-    {
-      name: 'authorId',
       fieldAttrs: {
         class: 'w-1/2',
       },

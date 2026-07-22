@@ -1,7 +1,6 @@
-import { and, asc, desc, eq, inArray, lt, notInArray } from 'drizzle-orm'
-import { articles, articlesToCategories, categories, homepageTopNews } from '~~/server/db/schema'
+import { and, desc, eq, inArray, lt, notInArray } from 'drizzle-orm'
+import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
-import { TOP_NEWS_LIMIT } from './topNewsAdmin'
 
 export type HomeArticle = {
   slug: string
@@ -20,6 +19,7 @@ export type HomepageArticlesResponse = {
   categories: { categorySlug: string, categoryName: string, articles: HomeArticle[] }[]
 }
 
+const TOP_NEWS_LIMIT = 10
 const TOP_NEWS_FALLBACK_COUNT = 5
 const NEXT_GRID_COUNT = 6
 const VICHAR_COUNT = 4
@@ -174,12 +174,14 @@ async function fetchNextGridArticles(
 
 async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<ArticleRow[]> {
   const rows = await db.select(articleRowColumns)
-    .from(homepageTopNews)
-    .innerJoin(articles, eq(homepageTopNews.articleId, articles.id))
+    .from(articles)
     .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
     .leftJoin(categories, eq(articlesToCategories.categoryId, categories.id))
-    .where(publishedArticlesFilter())
-    .orderBy(asc(homepageTopNews.order))
+    .where(and(
+      publishedArticlesFilter(),
+      eq(articles.pinned, true),
+    ))
+    .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
     .limit(TOP_NEWS_LIMIT)
 
   return dedupeByArticleId(rows).slice(0, TOP_NEWS_LIMIT)
@@ -254,13 +256,13 @@ function assignReservedSections(
 export async function fetchHomepageArticles(): Promise<HomepageArticlesResponse> {
   const db = useDb()
 
-  const [pinnedTopNewsRows, categoryNameBySlug] = await Promise.all([
+  const [pinnedArticleRows, categoryNameBySlug] = await Promise.all([
     fetchTopNewsArticles(db),
     fetchCategoryNamesBySlug(db, RESERVED_HOME_CATEGORY_SLUGS),
   ])
 
-  const topNewsArticleRows = pinnedTopNewsRows.length > 0
-    ? pinnedTopNewsRows
+  const topNewsArticleRows = pinnedArticleRows.length > 0
+    ? pinnedArticleRows
     : await fetchLatestArticles(db, TOP_NEWS_FALLBACK_COUNT, [])
 
   const topNewsIds = topNewsArticleRows.map(row => row.id)

@@ -59,8 +59,12 @@ if (!obj.value) {
   })
 }
 
-useSeoMeta({
-  title: () => obj.value?.title || 'Notice',
-  description: () => obj.value?.title || '',
-})
+applyPageSeo(() => ({
+  title: obj.value?.title || 'सूचना',
+  description: obj.value?.organization?.name
+    ? `${obj.value.title} - ${obj.value.organization.name}`
+    : obj.value?.title,
+  image: obj.value?.thumbnail,
+  jsonLdType: 'WebPage',
+}))
 </script>

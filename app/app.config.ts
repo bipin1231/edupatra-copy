@@ -14,12 +14,6 @@ export default defineAppConfig({
         type: 'link',
       },
       {
-        label: 'Top News',
-        icon: 'i-lucide-newspaper',
-        to: '/admin/article/top-news',
-        type: 'link',
-      },
-      {
         label: 'Ads',
         icon: 'i-lucide-megaphone',
         to: { name: 'jsonadmin-array-list', params: { modelKey: 'ads' } },

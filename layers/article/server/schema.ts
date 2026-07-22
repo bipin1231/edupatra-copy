@@ -1,5 +1,5 @@
 import type { AnyPgColumn } from 'drizzle-orm/pg-core'
-import { pgTable, text, integer, serial, boolean, timestamp, uniqueIndex, index, jsonb } from 'drizzle-orm/pg-core'
+import { pgTable, text, integer, serial, boolean, timestamp, index, jsonb } from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
 
 export const tags = pgTable('tags', {
@@ -81,17 +81,6 @@ export const articles = pgTable('articles', {
   metadata: jsonb(),
 })
 
-export const homepageTopNews = pgTable('homepage_top_news', {
-  id: serial().primaryKey(),
-  articleId: integer().notNull().references(() => articles.id, { onDelete: 'cascade' }),
-  order: integer().notNull(),
-  createdAt: timestamp({ withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-  updatedAt: timestamp({ withTimezone: true, mode: 'date' }).notNull().defaultNow().$onUpdate(() => new Date()),
-}, table => [
-  uniqueIndex('homepage_top_news_article_id_unique').on(table.articleId),
-  uniqueIndex('homepage_top_news_order_unique').on(table.order),
-])
-
 export const articlesToTags = pgTable('articles_to_tags', {
   articleId: integer().notNull().references(() => articles.id, { onDelete: 'cascade' }),
   tagId: integer().notNull().references(() => tags.id),
@@ -134,14 +123,6 @@ export const articlesRelations = relations(articles, ({ many, one }) => ({
   author: one(authors, {
     fields: [articles.authorId],
     references: [authors.id],
-  }),
-  homepageTopNews: one(homepageTopNews),
-}))
-
-export const homepageTopNewsRelations = relations(homepageTopNews, ({ one }) => ({
-  article: one(articles, {
-    fields: [homepageTopNews.articleId],
-    references: [articles.id],
   }),
 }))
 

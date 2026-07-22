@@ -65,5 +65,6 @@ if (error.value) {
 applyPageSeo({
   title: 'अभिलेख क्याटेगरी',
   description: 'अभिलेखमा गएका क्याटेगरी हेर्नुहोस्',
+  jsonLdType: 'CollectionPage',
 })
 </script>

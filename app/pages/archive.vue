@@ -284,6 +284,7 @@ function searchArchive() {
 applyPageSeo({
   title: 'अभिलेख',
   description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री खोज्नुहोस्',
+  jsonLdType: 'WebPage',
 })
 </script>
 

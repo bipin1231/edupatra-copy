@@ -157,5 +157,6 @@ if (error.value) {
 applyPageSeo({
   title: 'सबै लेख',
   description: 'Edupatra का सबै लेखको सूची',
+  jsonLdType: 'CollectionPage',
 })
 </script>

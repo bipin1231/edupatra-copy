@@ -109,5 +109,6 @@ applyPageSeo(() => ({
   title: `कार्टून : ${toNepaliNumber(cartoon!.number)}`,
   description: cartoon?.title || `Edupatra कार्टून ${toNepaliNumber(cartoon!.number)}`,
   image: cartoon?.thumb,
+  jsonLdType: 'WebPage',
 }))
 </script>

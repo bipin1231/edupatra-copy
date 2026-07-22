@@ -65,5 +65,6 @@ applyPageSeo(() => ({
     ? `${obj.value.title} - ${obj.value.organization.name}`
     : obj.value?.title,
   image: obj.value?.thumbnail,
+  jsonLdType: 'WebPage',
 }))
 </script>

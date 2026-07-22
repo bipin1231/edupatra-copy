@@ -4,6 +4,7 @@ const siteName = appConfig.siteName
 applyPageSeo({
   title: 'Privacy Policy',
   description: `Privacy Policy for ${siteName}`,
+  jsonLdType: 'WebPage',
 })
 </script>
 

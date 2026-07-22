@@ -55,5 +55,6 @@ if (error.value) {
 applyPageSeo({
   title: 'ट्याग',
   description: 'ट्याग र विषयअनुसार लेख खोज्नुहोस्',
+  jsonLdType: 'CollectionPage',
 })
 </script>

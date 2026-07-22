@@ -35,5 +35,6 @@ const cartoons = listCartoons()
 applyPageSeo({
   title: 'कार्टून',
   description: 'Edupatra का कार्टूनहरू',
+  jsonLdType: 'CollectionPage',
 })
 </script>

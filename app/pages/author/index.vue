@@ -88,5 +88,6 @@ if (error.value) {
 applyPageSeo({
   title: 'लेखक',
   description: 'हाम्रा लेखकहरूसँग परिचित हुनुहोस् र उनीहरूका लेखहरू हेर्नुहोस्',
+  jsonLdType: 'CollectionPage',
 })
 </script>

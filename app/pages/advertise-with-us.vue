@@ -89,6 +89,7 @@ const pricingRows = [
 applyPageSeo({
   title: 'Advertisement Pricing',
   description: 'Advertise with Edupatra. Banner advertisement pricing for education news and content in Nepal.',
+  jsonLdType: 'WebPage',
 })
 </script>
 

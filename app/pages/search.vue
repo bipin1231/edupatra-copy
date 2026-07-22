@@ -95,6 +95,7 @@ applyPageSeo(() => {
       ? `खोज: ${searchQuery.trim()}`
       : 'खोज',
     description: 'Edupatra मा लेख, समाचार र सामग्री खोज्नुहोस्',
+    jsonLdType: 'SearchResultsPage',
   }
 })
 </script>

@@ -8,6 +8,8 @@ export default defineNuxtConfig({
   site: {
     url: process.env.NUXT_PUBLIC_BASE_URL || 'https://edupatra.com',
     name: 'Edupatra',
+    description: 'Edupatra का ताजा शिक्षा समाचार, लेख र सूचना',
+    defaultLocale: 'ne',
   },
 
   colorMode: {
@@ -29,8 +31,10 @@ export default defineNuxtConfig({
 
   routeRules: {
     // Keep admin out of sitemap.xml and block search indexing
+    '/admin/**': { robots: false },
     '/_autoadmin/**': { robots: false },
     '/_jsonadmin/**': { robots: false },
+    '/login': { robots: false },
   },
 
   sitemap: {

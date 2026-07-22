@@ -88,9 +88,14 @@ useHead({
   ],
 })
 
-useSeoMeta({
-  title: 'Search',
-  description: 'Search our articles',
+applyPageSeo(() => {
+  const searchQuery = route.query.q
+  return {
+    title: typeof searchQuery === 'string' && searchQuery.trim()
+      ? `खोज: ${searchQuery.trim()}`
+      : 'खोज',
+    description: 'Edupatra मा लेख, समाचार र सामग्री खोज्नुहोस्',
+  }
 })
 </script>
 

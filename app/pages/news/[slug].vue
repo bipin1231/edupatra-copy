@@ -158,11 +158,11 @@ if (error.value) {
   showError({ statusCode: error.value.statusCode, statusMessage: error.value.statusMessage })
 }
 
-useSeoMeta({
+applyPageSeo(() => ({
   title: obj.value?.title,
-  description: obj.value?.excerpt || '',
-  ogTitle: obj.value?.title,
-  ogDescription: obj.value?.excerpt || '',
-  ogImage: obj.value?.featureImage,
-})
+  description: obj.value?.excerpt || obj.value?.subtitle || obj.value?.title,
+  image: obj.value?.featureImage || obj.value?.headerImage,
+  ogType: 'article',
+}))
+useArticleJsonLd(() => obj.value, slug)
 </script>

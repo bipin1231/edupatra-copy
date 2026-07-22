@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const appConfig = useAppConfig()
 const siteName = appConfig.siteName
-useSeoMeta({
-  title: `Privacy Policy - ${siteName}`,
+applyPageSeo({
+  title: 'Privacy Policy',
   description: `Privacy Policy for ${siteName}`,
 })
 </script>

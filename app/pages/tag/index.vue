@@ -52,7 +52,7 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo({
   title: 'ट्याग',
   description: 'ट्याग र विषयअनुसार लेख खोज्नुहोस्',
 })

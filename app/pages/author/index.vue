@@ -85,7 +85,7 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo({
   title: 'लेखक',
   description: 'हाम्रा लेखकहरूसँग परिचित हुनुहोस् र उनीहरूका लेखहरू हेर्नुहोस्',
 })

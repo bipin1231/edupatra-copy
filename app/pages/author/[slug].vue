@@ -93,8 +93,9 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo(() => ({
   title: obj.value?.name,
   description: obj.value?.description || `${obj.value?.name} का लेखहरू`,
-})
+  image: obj.value?.image,
+}))
 </script>

@@ -54,10 +54,9 @@ if (error.value) {
   })
 }
 
-useSeoMeta({
+applyPageSeo(() => ({
   title: obj.value?.name,
-  ogTitle: obj.value?.name,
-  ogDescription: obj.value?.description || `Articles in ${obj.value?.name}`,
-  ogImage: obj.value?.image,
-})
+  description: obj.value?.description || `${obj.value?.name} का लेखहरू`,
+  image: obj.value?.image,
+}))
 </script>

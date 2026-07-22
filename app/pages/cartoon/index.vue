@@ -32,7 +32,8 @@ import { listCartoons } from '~/data/cartoons'
 
 const cartoons = listCartoons()
 
-useSeoMeta({
+applyPageSeo({
   title: 'कार्टून',
+  description: 'Edupatra का कार्टूनहरू',
 })
 </script>

@@ -23,6 +23,8 @@
     "@nuxtjs/seo": "^5.3.3",
     "@peculiar/webcrypto": "^1.7.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@takumi-rs/core": "^2.4.0",
+    "@takumi-rs/wasm": "^2.4.0",
     "@tiptap/extension-file-handler": "^3.27.3",
     "@tiptap/extension-table": "^3.27.3",
     "@tiptap/extension-text-align": "^3.27.3",

@@ -5,6 +5,11 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ['./app/assets/css/main.css'],
 
+  site: {
+    url: process.env.NUXT_PUBLIC_BASE_URL || 'https://edupatra.com',
+    name: 'Edupatra',
+  },
+
   colorMode: {
     classSuffix: '',
     preference: 'light',
@@ -21,6 +26,16 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: '2025-07-15',
+
+  routeRules: {
+    // Keep admin out of sitemap.xml and block search indexing
+    '/_autoadmin/**': { robots: false },
+    '/_jsonadmin/**': { robots: false },
+  },
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+  },
 
   vite: {
     plugins: [tailwindcss()],

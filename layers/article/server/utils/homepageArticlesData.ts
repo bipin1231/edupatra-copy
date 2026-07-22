@@ -173,8 +173,6 @@ async function fetchNextGridArticles(
 }
 
 async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<ArticleRow[]> {
-  const fetchLimit = TOP_NEWS_LIMIT * 2
-
   const rows = await db.select(articleRowColumns)
     .from(articles)
     .leftJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
@@ -184,7 +182,7 @@ async function fetchTopNewsArticles(db: ReturnType<typeof useDb>): Promise<Artic
       eq(articles.pinned, true),
     ))
     .orderBy(desc(articles.publishedAt), desc(articles.createdAt))
-    .limit(fetchLimit)
+    .limit(TOP_NEWS_LIMIT)
 
   return dedupeByArticleId(rows).slice(0, TOP_NEWS_LIMIT)
 }

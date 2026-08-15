@@ -29,6 +29,7 @@ export async function fetchArticleBySlug(slug: string) {
 
   const [tagsResult, categoriesResult, authorsResult] = await Promise.all([
     db.select({
+      id: tags.id,
       name: tags.name,
       slug: tags.slug,
     })
@@ -36,6 +37,7 @@ export async function fetchArticleBySlug(slug: string) {
       .innerJoin(articlesToTags, eq(tags.id, articlesToTags.tagId))
       .where(eq(articlesToTags.articleId, articleId)),
     db.select({
+      id: categories.id,
       name: categories.name,
       slug: categories.slug,
       parentId: categories.parentId,
@@ -44,6 +46,7 @@ export async function fetchArticleBySlug(slug: string) {
       .innerJoin(articlesToCategories, eq(categories.id, articlesToCategories.categoryId))
       .where(eq(articlesToCategories.articleId, articleId)),
     db.select({
+      id: authors.id,
       name: authors.name,
       slug: authors.slug,
       description: authors.description,

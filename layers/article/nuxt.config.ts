@@ -1,6 +1,11 @@
+import { fileURLToPath } from 'node:url'
+
 export default defineNuxtConfig({
   $meta: {
     name: 'article',
+  },
+  alias: {
+    '#layers/article': fileURLToPath(new URL('.', import.meta.url)),
   },
   $production: {
     nitro: {

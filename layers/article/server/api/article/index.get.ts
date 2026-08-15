@@ -2,6 +2,7 @@ import { articles } from '~~/server/db/schema'
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 import { BS_MAX_YEAR, BS_MIN_YEAR, bsYearToAdDateRange } from '#layers/base/utils/calendarDate'
+import { buildArticleListCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 /** Escape `%`, `_`, and `\` for use in `ILIKE ... ESCAPE '\\'`. */
 function escapeLikePattern(value: string): string {
@@ -63,6 +64,8 @@ export default defineEventHandler(async (event) => {
     .from(articles)
     .where(and(...conditions))
     .orderBy(desc(articles.publishedAt), asc(articles.slug))
+
+  setCachedResponseHeaders(event, buildArticleListCacheTags())
 
   return resolvePaginatedImageFields(await paginateResults(query, event), ['featureImage'])
 })

@@ -43,7 +43,10 @@
 </template>
 
 <script setup lang="ts">
-const { data: tags, error } = await useFetch('/api/tag')
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: tags, error } = await useFetch('/api/tag', {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 
 if (error.value) {
   showError({

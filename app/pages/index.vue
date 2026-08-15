@@ -124,7 +124,10 @@
 <script setup lang="ts">
 import type { HomeArticle, HomepageArticlesResponse } from '#layers/article/server/utils/homepageArticlesData'
 
-const { data: results, error } = await useFetch<HomepageArticlesResponse>('/api/homepage-articles')
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: results, error } = await useFetch<HomepageArticlesResponse>('/api/homepage-articles', {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 
 const topNews: HomeArticle[] = results.value?.topNews ?? []
 const nextSix: HomeArticle[] = results.value?.nextSix ?? []

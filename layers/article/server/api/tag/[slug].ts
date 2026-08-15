@@ -1,6 +1,7 @@
 import { articles, articlesToTags, tags } from '~~/server/db/schema'
 import { and, desc, eq } from 'drizzle-orm'
 import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
+import { buildEntityCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -43,6 +44,8 @@ export default defineEventHandler(async (event) => {
     await paginateResults(query, event),
     ['featureImage'],
   )
+
+  setCachedResponseHeaders(event, buildEntityCacheTags('tag', tag.id))
 
   return {
     ...tag,

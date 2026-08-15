@@ -1,5 +1,6 @@
 import { fetchArticleBySlug } from '#layers/article/server/utils/articleDetail'
 import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
+import { buildArticleCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -11,6 +12,13 @@ export default defineEventHandler(async (event) => {
   if (!article) {
     throw createError({ statusCode: 404, statusMessage: 'Page was not found' })
   }
+
+  setCachedResponseHeaders(event, buildArticleCacheTags(
+    article.id,
+    article.tags.map(tag => tag.id),
+    article.authors.map(author => author.id),
+    article.categories.map(category => category.id),
+  ))
 
   return {
     ...article,

@@ -43,12 +43,12 @@ export async function getNoticeBySlug(db: DbType, slug: string) {
 
 export async function getNoticeRelations(db: DbType, noticeId: number) {
   const [organization, noticeTags] = await Promise.all([
-    db.select({ name: categories.name, slug: categories.slug })
+    db.select({ id: categories.id, name: categories.name, slug: categories.slug })
       .from(categories)
       .innerJoin(notices, eq(categories.id, notices.organizationId))
       .where(eq(notices.id, noticeId))
       .limit(1),
-    db.select({ name: tags.name, slug: tags.slug })
+    db.select({ id: tags.id, name: tags.name, slug: tags.slug })
       .from(tags)
       .innerJoin(noticesToTags, eq(tags.id, noticesToTags.tagId))
       .where(eq(noticesToTags.noticeId, noticeId)),

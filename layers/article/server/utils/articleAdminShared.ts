@@ -1,7 +1,9 @@
 import type { AdminDbType } from '#layers/autoadmin/server/utils/db'
 import { articles, articlesToAuthors, articlesToCategories, articlesToTags, authors, categories } from '~~/server/db/schema'
 import { eq, inArray } from 'drizzle-orm'
+import { ARCHIVE_OVERVIEW_TAG, ARTICLE_LIST_TAG } from './cacheTags'
 import { normalizeArticleSaveInput } from './articleSave'
+import { purgeArticleCache, purgeCacheTags } from './purgeCache'
 
 export const articleAdminCrudOptions = {
   roles: ['admin'],
@@ -10,12 +12,23 @@ export const articleAdminCrudOptions = {
       name: 'admin-article-create',
     },
     before: async (_db, ctx) => normalizeArticleSaveInput(ctx.data),
+    after: async (db, ctx) => {
+      await purgeArticleCache(db, ctx.record.id as number)
+    },
   },
   update: {
     route: {
       name: 'admin-article-update-lookupValue',
     },
     before: async (_db, ctx) => normalizeArticleSaveInput(ctx.data),
+    after: async (db, ctx) => {
+      await purgeArticleCache(db, ctx.record.id as number)
+    },
+  },
+  delete: {
+    after: async (db, ctx) => {
+      await purgeArticleCache(db, ctx.record.id as number)
+    },
   },
   slugFields: {
     slug: ['title'],
@@ -241,6 +254,7 @@ export const articlePublishBulkAction = {
   icon: 'i-lucide-check-circle',
   action: async (db: AdminDbType, rowIds: string[] | number[]) => {
     await db.update(articles).set({ published: true }).where(inArray(articles.id, rowIds as number[]))
+    await purgeCacheTags([ARTICLE_LIST_TAG, ARCHIVE_OVERVIEW_TAG])
     return { message: `${rowIds.length} articles published.`, refresh: true }
   },
 }

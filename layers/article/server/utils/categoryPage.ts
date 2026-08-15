@@ -26,6 +26,7 @@ export async function fetchCategoryPage(event: H3Event, slug: string) {
     .orderBy(desc(articles.publishedAt))
 
   return {
+    id: categoryData.category.id,
     name: categoryData.category.name,
     slug: categoryData.category.slug,
     description: categoryData.category.description,

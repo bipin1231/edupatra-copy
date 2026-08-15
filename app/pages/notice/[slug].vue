@@ -43,7 +43,10 @@
 const route = useRoute()
 const slug = route.params.slug as string
 
-const { data: obj, error } = await useFetch(`/api/notice/${slug}`)
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: obj, error } = await useFetch(`/api/notice/${slug}`, {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 
 if (error.value) {
   showError({

@@ -151,7 +151,10 @@
 
 <script setup lang="ts">
 const slug = useRoute().params.slug as string
-const { data: obj, error } = await useFetch(`/api/article/${slug}`)
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: obj, error } = await useFetch(`/api/article/${slug}`, {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 const appConfig = useAppConfig()
 const siteName = appConfig.siteName
 if (error.value) {

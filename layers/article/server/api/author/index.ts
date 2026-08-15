@@ -1,8 +1,9 @@
 import { articles, articlesToAuthors, authors } from '~~/server/db/schema'
 import { desc, eq, sql } from 'drizzle-orm'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { buildEntityListCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
   const db = useDb()
 
   const authorsResult = await db.select({
@@ -18,6 +19,8 @@ export default defineEventHandler(async () => {
     .leftJoin(articles, eq(articlesToAuthors.articleId, articles.id))
     .groupBy(authors.id, authors.name, authors.slug, authors.description, authors.image)
     .orderBy(desc(sql`"articleCount"`))
+
+  setCachedResponseHeaders(event, buildEntityListCacheTags('author'))
 
   return authorsResult.map(author => ({
     ...author,

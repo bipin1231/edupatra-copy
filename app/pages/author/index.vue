@@ -76,7 +76,10 @@
 </template>
 
 <script setup lang="ts">
-const { data: authors, error } = await useFetch('/api/author')
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: authors, error } = await useFetch('/api/author', {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 
 if (error.value) {
   showError({

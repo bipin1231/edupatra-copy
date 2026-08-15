@@ -1,6 +1,7 @@
 import { desc, eq, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
+import { buildEntityListCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const db = useDb()
@@ -34,6 +35,8 @@ export default defineEventHandler(async (event) => {
     .from(subAlias)
     .where(eq(subAlias.isArchived, archivedOnly))
     .orderBy(desc(subAlias.articleCount))
+
+  setCachedResponseHeaders(event, buildEntityListCacheTags('category'))
 
   return resolvePaginatedImageFields(await paginateResults(query, event), ['image'])
 })

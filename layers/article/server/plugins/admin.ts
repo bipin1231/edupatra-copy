@@ -1,5 +1,6 @@
 import { tags, categories, authors, articles } from '~~/server/db/schema'
 import { useAdminRegistry } from '#layers/autoadmin/server/utils/registry'
+import { purgeEntityCache } from '#layers/article/server/utils/purgeCache'
 import { articleAdminCrudOptions, articleCategoryAuthorFilterFields, articlePublishBulkAction } from '../utils/articleAdminShared'
 import { eq } from 'drizzle-orm'
 
@@ -66,6 +67,21 @@ export default defineNitroPlugin(() => {
     slugFields: {
       slug: ['name'],
     },
+    create: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('author', ctx.record.id as number)
+      },
+    },
+    update: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('author', ctx.record.id as number)
+      },
+    },
+    delete: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('author', ctx.record.id as number)
+      },
+    },
     list: { fields: ['name'] },
     fields: [
       {
@@ -98,6 +114,21 @@ export default defineNitroPlugin(() => {
     sortField: 'order',
     slugFields: {
       slug: ['name'],
+    },
+    create: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('category', ctx.record.id as number)
+      },
+    },
+    update: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('category', ctx.record.id as number)
+      },
+    },
+    delete: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('category', ctx.record.id as number)
+      },
     },
     list: { fields: ['name', 'isArchived'] },
     fields: [
@@ -142,6 +173,21 @@ export default defineNitroPlugin(() => {
     roles: ['admin'],
     slugFields: {
       slug: ['name'],
+    },
+    create: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('tag', ctx.record.id as number)
+      },
+    },
+    update: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('tag', ctx.record.id as number)
+      },
+    },
+    delete: {
+      after: async (_db, ctx) => {
+        await purgeEntityCache('tag', ctx.record.id as number)
+      },
     },
     list: { fields: ['name'] },
     fields: [

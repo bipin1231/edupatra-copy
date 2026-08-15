@@ -62,10 +62,12 @@ import { useRouteQuery } from '@vueuse/router'
 
 const page = useRouteQuery('page', 1, { transform: Number })
 
+const mirrorDocumentCache = useMirroredDocumentCache()
 const { data: categories, error } = await useFetch('/api/category', {
   query: computed(() => ({
     page: page.value,
   })),
+  onResponse: ({ response }) => mirrorDocumentCache(response),
 })
 
 if (error.value) {

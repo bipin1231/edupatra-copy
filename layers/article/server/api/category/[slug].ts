@@ -1,6 +1,7 @@
 import { articles, articlesToAuthors, articlesToCategories, authors, categories } from '~~/server/db/schema'
 import { and, desc, eq, inArray, sql } from 'drizzle-orm'
 import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
+import { buildEntityCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -112,6 +113,8 @@ export default defineEventHandler(async (event) => {
     await paginateResults(articlesQuery, event),
     ['featureImage'],
   )
+
+  setCachedResponseHeaders(event, buildEntityCacheTags('category', category.id))
 
   return {
     name: category.name,

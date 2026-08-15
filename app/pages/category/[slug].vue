@@ -41,10 +41,12 @@ const route = useRoute()
 const slug = route.params.slug as string
 
 const page = useRouteQuery('page', '1', { transform: Number })
+const mirrorDocumentCache = useMirroredDocumentCache()
 const { data: obj, error } = await useFetch(`/api/category/${slug}`, {
   query: computed(() => ({
     page: page.value,
   })),
+  onResponse: ({ response }) => mirrorDocumentCache(response),
 })
 
 if (error.value) {

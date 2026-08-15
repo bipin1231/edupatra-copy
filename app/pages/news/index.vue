@@ -130,6 +130,7 @@ function applyFilters() {
   navigateTo({ path: '/news', query })
 }
 
+const mirrorDocumentCache = useMirroredDocumentCache()
 const { data, pending, error } = await useFetch('/api/article', {
   query: computed(() => {
     const query: Record<string, string | number> = {
@@ -145,6 +146,7 @@ const { data, pending, error } = await useFetch('/api/article', {
       query.to = to.value
     return query
   }),
+  onResponse: ({ response }) => mirrorDocumentCache(response),
 })
 
 if (error.value) {

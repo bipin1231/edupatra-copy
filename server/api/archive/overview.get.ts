@@ -1,6 +1,8 @@
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { buildArchiveOverviewCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
+import { EDGE_CACHE_CONTROL_12H } from '~~/layers/base/shared/cachePolicy'
 
 const ARCHIVED_CATEGORIES_LIMIT = 15
 
@@ -38,7 +40,7 @@ function withResolvedFeatureImage<T extends { featureImage: string | null }>(ite
   }
 }
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
   const db = useDb()
 
   const recentArticles = await db
@@ -106,6 +108,10 @@ export default defineEventHandler(async () => {
     .groupBy(categories.id, categories.name, categories.slug, categories.order, categories.isArchived)
     .orderBy(desc(sql`"articleCount"`))
     .limit(ARCHIVED_CATEGORIES_LIMIT)
+
+  setCachedResponseHeaders(event, buildArchiveOverviewCacheTags(), {
+    edgeCacheControl: EDGE_CACHE_CONTROL_12H,
+  })
 
   return {
     recentArticles: recentArticles.map(withResolvedFeatureImage),

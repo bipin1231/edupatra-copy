@@ -243,7 +243,10 @@ type OverviewResponse = {
   archivedCategories: ArchivedCategory[]
 }
 
-const { data: overview, error } = await useFetch<OverviewResponse>('/api/archive/overview')
+const mirrorDocumentCache = useMirroredDocumentCache()
+const { data: overview, error } = await useFetch<OverviewResponse>('/api/archive/overview', {
+  onResponse: ({ response }) => mirrorDocumentCache(response),
+})
 
 if (error.value) {
   showError({

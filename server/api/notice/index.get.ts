@@ -1,13 +1,10 @@
 import { getPublishedNoticesQuery } from '~~/server/services/notice/noticeQueries'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 import { adToBsStr } from '#layers/base/server/utils/nepdate'
-import { buildNoticeListCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const db = useDb()
   const paginated = await paginateResults(getPublishedNoticesQuery(db), event)
-
-  setCachedResponseHeaders(event, buildNoticeListCacheTags())
 
   return {
     ...paginated,

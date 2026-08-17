@@ -1,12 +1,10 @@
 import type { H3Event } from 'h3'
-import { BROWSER_CACHE_CONTROL, EDGE_CACHE_CONTROL } from '~~/layers/base/shared/cachePolicy'
+import { BROWSER_CACHE_CONTROL, EDGE_CACHE_CONTROL } from '#layers/base/shared/cachePolicy'
 
 export type EntityType = 'author' | 'category' | 'tag'
 
 export const ARTICLE_LIST_TAG = 'articles'
-export const NOTICE_LIST_TAG = 'notices'
 export const ARCHIVE_OVERVIEW_TAG = 'archive'
-export const CARTOON_LIST_TAG = 'cartoons'
 
 export const ENTITY_ROOT_TAGS: Record<EntityType, string> = {
   tag: 'tags',
@@ -24,14 +22,6 @@ export function buildHomepageCacheTags(): string[] {
 
 export function buildArchiveOverviewCacheTags(): string[] {
   return [ARCHIVE_OVERVIEW_TAG]
-}
-
-export function buildNoticeListCacheTags(): string[] {
-  return [NOTICE_LIST_TAG, ENTITY_ROOT_TAGS.category]
-}
-
-export function buildCartoonListCacheTags(): string[] {
-  return [CARTOON_LIST_TAG]
 }
 
 export function buildArticleCacheTags(
@@ -53,26 +43,6 @@ export function buildArticleCacheTags(
   }
   for (const id of categoryIds) {
     tags.add(`category-${id}`)
-  }
-
-  return [...tags]
-}
-
-export function buildNoticeCacheTags(
-  noticeId: number,
-  tagIds: number[],
-  organizationId?: number | null,
-): string[] {
-  const tags = new Set<string>([
-    'notice',
-    `notice-${noticeId}`,
-  ])
-
-  for (const id of tagIds) {
-    tags.add(`tag-${id}`)
-  }
-  if (organizationId) {
-    tags.add(`category-${organizationId}`)
   }
 
   return [...tags]

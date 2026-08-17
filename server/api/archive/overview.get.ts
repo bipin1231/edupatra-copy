@@ -2,7 +2,7 @@ import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 import { buildArchiveOverviewCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
-import { EDGE_CACHE_CONTROL_12H } from '~~/layers/base/shared/cachePolicy'
+import { EDGE_CACHE_CONTROL_12H } from '#layers/base/shared/cachePolicy'
 
 const ARCHIVED_CATEGORIES_LIMIT = 15
 

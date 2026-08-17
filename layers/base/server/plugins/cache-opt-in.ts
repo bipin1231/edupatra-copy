@@ -1,4 +1,4 @@
-import { BROWSER_CACHE_CONTROL } from '~~/layers/base/shared/cachePolicy'
+import { BROWSER_CACHE_CONTROL } from '#layers/base/shared/cachePolicy'
 
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('beforeResponse', (event) => {

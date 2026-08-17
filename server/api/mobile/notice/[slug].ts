@@ -2,7 +2,6 @@ import { getNoticeBySlug, getNoticeRelations } from '~~/server/services/notice/n
 import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
 import { adToBsStr } from '#layers/base/server/utils/nepdate'
 import { resolveNoticeUrl } from '#layers/base/server/utils/excerpt'
-import { buildNoticeCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -18,12 +17,6 @@ export default defineEventHandler(async (event) => {
 
   const related = await getNoticeRelations(db, notice.id)
   const publishedAt = notice.createdAt
-
-  setCachedResponseHeaders(event, buildNoticeCacheTags(
-    notice.id,
-    related.tags.map(tag => tag.id),
-    notice.organizationId,
-  ))
 
   return {
     title: notice.title,

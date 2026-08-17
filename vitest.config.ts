@@ -7,7 +7,6 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '~~': fileURLToPath(new URL('./', import.meta.url)),
       '#layers/base/server/utils/nepdate': fileURLToPath(new URL('./layers/base/server/utils/nepdate.ts', import.meta.url)),
       '#layers/base/server/utils/imageUrl': fileURLToPath(new URL('./layers/base/server/utils/imageUrl.ts', import.meta.url)),
       '#layers/base/server/utils/excerpt': fileURLToPath(new URL('./layers/base/server/utils/excerpt.ts', import.meta.url)),

@@ -1,4 +1,4 @@
-import { BROWSER_CACHE_CONTROL } from '~~/layers/base/shared/cachePolicy'
+import { BROWSER_CACHE_CONTROL } from '#layers/base/shared/cachePolicy'
 
 /**
  * Cache an SSR-rendered document like the API it renders from.

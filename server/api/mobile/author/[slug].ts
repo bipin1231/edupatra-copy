@@ -1,6 +1,5 @@
 import { fetchAuthorPage } from '#layers/article/server/utils/authorPage'
 import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
-import { buildEntityCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -12,8 +11,6 @@ export default defineEventHandler(async (event) => {
   if (!author) {
     throw createError({ statusCode: 404, statusMessage: 'Author not found' })
   }
-
-  setCachedResponseHeaders(event, buildEntityCacheTags('author', author.id))
 
   return {
     ...author,

@@ -3,11 +3,14 @@ import {
   CalendarDate as CalendarDateClass,
   createCalendar,
   getLocalTimeZone,
+  NepaliCalendar,
   toCalendar,
   today,
 } from '@internationalized/date'
 
-const bsCalendar = createCalendar('nepali')
+// Instantiate directly — createCalendar('nepali') is a no-op on unpatched
+// @internationalized/date (e.g. autoadmin's 3.12 nested copy) and returns Gregory.
+const bsCalendar = new NepaliCalendar()
 const adCalendar = createCalendar('gregory')
 
 export const BS_MIN_YEAR = 2000

@@ -1,7 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 
 import { useEditorPendingUploads } from '#layers/autoadmin/components/editor/FileUpload'
-import { createDebouncedSlugger } from '#layers/autoadmin/utils/slugFromText'
 
 function toTitleCase(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1)

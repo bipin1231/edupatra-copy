@@ -79,6 +79,7 @@ export default defineEventHandler(async (event) => {
     excerpt: articles.excerpt,
     featureImage: articles.featureImage,
     byline: sql<string>`COALESCE(NULLIF(TRIM(${articles.byline}), ''), ${authorLines.authorLine})`.as('byline'),
+    hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
     subcategorySlug: includeChildren
       ? sql<string | null>`(
         SELECT c.slug

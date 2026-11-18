@@ -5,6 +5,8 @@ import { CarouselTimeline } from '../components/editor/CarouselTimeline'
 import { ImageCollage } from '../components/editor/ImageCollage'
 
 const articleContentRichText = {
+  // embedTypes replaces Autoadmin's list. Repeat the defaults so X is added, not substituted.
+  embedTypes: ['youtube', 'facebook', 'linkedin', 'pdf', 'video', 'audio', 'iframe', 'twitter'],
   extensions: [Juxtapose, Timeline, CarouselTimeline, ImageCollage],
   extraFixedToolbarItems: [[{
     icon: 'i-lucide-blocks',

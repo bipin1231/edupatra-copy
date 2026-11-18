@@ -1,5 +1,12 @@
 import type { AdminDbType } from '#layers/autoadmin/server/utils/db'
-import { articles, articlesToAuthors, articlesToCategories, articlesToTags, authors, categories } from '~~/server/db/schema'
+import {
+  articles,
+  articlesToAuthors,
+  articlesToCategories,
+  articlesToTags,
+  authors,
+  categories,
+} from '~~/server/db/schema'
 import { eq, inArray } from 'drizzle-orm'
 import { ARCHIVE_OVERVIEW_TAG, ARTICLE_LIST_TAG } from './cacheTags'
 import { normalizeArticleSaveInput } from './articleSave'
@@ -7,6 +14,13 @@ import { purgeArticleCache, purgeCacheTags } from './purgeCache'
 
 export const articleAdminCrudOptions = {
   roles: ['admin'],
+  getAbsoluteUrl: (record: {
+    slug?: string | null
+    published?: boolean | null
+  }) => {
+    if (!record.slug || !record.published) return undefined
+    return `/news/${record.slug}`
+  },
   create: {
     route: {
       name: 'admin-article-create',
@@ -33,13 +47,25 @@ export const articleAdminCrudOptions = {
   slugFields: {
     slug: ['title'],
   },
-  formFields: ['title', 'slug', 'content',
-    'headerImage', 'featureImageSource', 'featureImage', 'generateExcerpt', 'excerpt',
-    'published', 'publishedAt', 'pinned', 'hideAuthorName',
+  formFields: [
+    'title',
+    'subtitle',
     {
       name: '___authors___authorId',
       type: 'relation-many',
     },
+    'byline',
+    'slug',
+    'content',
+    'headerImage',
+    'headerImageCaption',
+    'featureContent',
+    'featureImageSource',
+    'featureImage',
+    'generateExcerpt',
+    'excerpt',
+    'published',
+    'publishedAt',
     {
       name: '___categories___categoryId',
       type: 'relation-many',
@@ -47,7 +73,8 @@ export const articleAdminCrudOptions = {
     {
       name: '___tags___tagId',
       type: 'relation-many',
-    }],
+    },
+  ],
   fields: [
     {
       name: 'title',
@@ -79,7 +106,20 @@ export const articleAdminCrudOptions = {
       fieldAttrs: {
         class: 'w-full bg-white dark:bg-neutral-900',
       },
-      inputAttrs: { disabledHeadingLevels: [1] },
+      inputAttrs: {
+        disabledHeadingLevels: [1],
+        // Replaces Autoadmin's embed list, so the defaults are repeated and X is added.
+        embedTypes: [
+          'youtube',
+          'facebook',
+          'linkedin',
+          'pdf',
+          'video',
+          'audio',
+          'iframe',
+          'twitter',
+        ],
+      },
     },
     {
       name: 'generateExcerpt',
@@ -143,18 +183,6 @@ export const articleAdminCrudOptions = {
       },
     },
     {
-      name: 'pinned',
-      fieldAttrs: {
-        class: 'w-1/2',
-      },
-    },
-    {
-      name: 'hideAuthorName',
-      fieldAttrs: {
-        class: 'w-1/2',
-      },
-    },
-    {
       name: 'bsDate',
       fieldAttrs: {
         class: 'w-1/2',
@@ -208,15 +236,13 @@ export const articleCategoryAuthorFilterFields = [
     },
     queryConditions: async (db: AdminDbType, value: unknown) => {
       const categoryId = Number(value)
-      if (!Number.isFinite(categoryId))
-        return []
+      if (!Number.isFinite(categoryId)) return []
       const rows = await db
         .select({ articleId: articlesToCategories.articleId })
         .from(articlesToCategories)
         .where(eq(articlesToCategories.categoryId, categoryId))
-      const articleIds = rows.map(r => r.articleId)
-      if (articleIds.length === 0)
-        return [eq(articles.id, -1)]
+      const articleIds = rows.map((r) => r.articleId)
+      if (articleIds.length === 0) return [eq(articles.id, -1)]
       return [inArray(articles.id, articleIds)]
     },
   },
@@ -235,15 +261,13 @@ export const articleCategoryAuthorFilterFields = [
     },
     queryConditions: async (db: AdminDbType, value: unknown) => {
       const authorId = Number(value)
-      if (!Number.isFinite(authorId))
-        return []
+      if (!Number.isFinite(authorId)) return []
       const rows = await db
         .select({ articleId: articlesToAuthors.articleId })
         .from(articlesToAuthors)
         .where(eq(articlesToAuthors.authorId, authorId))
-      const articleIds = rows.map(r => r.articleId)
-      if (articleIds.length === 0)
-        return [eq(articles.id, -1)]
+      const articleIds = rows.map((r) => r.articleId)
+      if (articleIds.length === 0) return [eq(articles.id, -1)]
       return [inArray(articles.id, articleIds)]
     },
   },
@@ -253,7 +277,10 @@ export const articlePublishBulkAction = {
   label: 'Publish Selected',
   icon: 'i-lucide-check-circle',
   action: async (db: AdminDbType, rowIds: string[] | number[]) => {
-    await db.update(articles).set({ published: true }).where(inArray(articles.id, rowIds as number[]))
+    await db
+      .update(articles)
+      .set({ published: true })
+      .where(inArray(articles.id, rowIds as number[]))
     await purgeCacheTags([ARTICLE_LIST_TAG, ARCHIVE_OVERVIEW_TAG])
     return { message: `${rowIds.length} articles published.`, refresh: true }
   },

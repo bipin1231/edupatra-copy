@@ -40,14 +40,28 @@
               v-else-if="item.children"
               class="relative group"
             >
-              <button class="px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-accent transition-colors flex items-center gap-1">
+              <NuxtLink
+                v-if="item.to"
+                :to="item.to"
+                class="px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-accent transition-colors flex items-center gap-1"
+              >
+                {{ item.label }}
+                <UIcon
+                  name="lucide:chevron-down"
+                  class="w-4 h-4"
+                />
+              </NuxtLink>
+              <button
+                v-else
+                class="px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-accent transition-colors flex items-center gap-1"
+              >
                 {{ item.label }}
                 <UIcon
                   name="lucide:chevron-down"
                   class="w-4 h-4"
                 />
               </button>
-              <div class="absolute left-0 mt-0 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pt-2">
+              <div class="absolute left-0 mt-0 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pt-2">
                 <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-lg py-2">
                   <NuxtLink
                     v-for="child in item.children"
@@ -144,7 +158,18 @@
               index === 0 ? 'border-t-0 pt-0 mt-0' : '',
             ]"
           >
-            <span class="block px-3 py-1 text-xs font-semibold text-neutral-500 uppercase tracking-wider">{{ item.label }}</span>
+            <NuxtLink
+              v-if="item.to"
+              :to="item.to"
+              class="block px-3 py-1 text-xs font-semibold text-neutral-500 uppercase tracking-wider hover:text-accent"
+              @click="closeMobileMenu"
+            >
+              {{ item.label }}
+            </NuxtLink>
+            <span
+              v-else
+              class="block px-3 py-1 text-xs font-semibold text-neutral-500 uppercase tracking-wider"
+            >{{ item.label }}</span>
             <NuxtLink
               v-for="child in item.children"
               :key="child.to"

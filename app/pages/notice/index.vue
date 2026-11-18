@@ -1,6 +1,6 @@
 <template>
   <div class="main notice-board">
-    <h1 class="mb-7 text-[1.75rem] font-bold leading-tight text-neutral-800 dark:text-neutral-100">
+    <h1 class="mb-7 text-[1.75rem] font-semibold leading-tight text-neutral-800 dark:text-neutral-100">
       सूचना पाटी
     </h1>
 
@@ -14,7 +14,7 @@
         :to="`/notice/${notice.slug}`"
         class="flex min-h-[11.5rem] flex-col rounded-sm bg-white px-6 py-7 shadow-sm transition-shadow hover:shadow-md dark:bg-neutral-800 dark:shadow-none dark:ring-1 dark:ring-neutral-700 dark:hover:ring-neutral-600"
       >
-        <h2 class="mb-3 text-lg font-bold leading-snug text-neutral-800 dark:text-neutral-100">
+        <h2 class="mb-3 text-lg font-semibold leading-snug text-neutral-800 dark:text-neutral-100">
           {{ notice.title }}
         </h2>
 

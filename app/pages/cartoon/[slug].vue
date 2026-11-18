@@ -48,7 +48,7 @@
     <section class="border-t border-neutral-200 dark:border-neutral-700 pt-6">
       <NuxtLink
         to="/cartoon"
-        class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
+        class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
       >
         अन्य कार्टूनहरु
       </NuxtLink>

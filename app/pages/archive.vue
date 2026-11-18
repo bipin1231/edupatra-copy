@@ -1,60 +1,65 @@
 <template>
   <div class="main max-w-6xl mx-auto">
     <header class="mb-6">
-      <h1 class="heading mb-2">
-        अभिलेख
-      </h1>
-      <p class="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-        मिति, वर्ष र खोजमार्फत पुराना लेख र सामग्री खोज्नुहोस्।
-      </p>
-    </header>
-
-    <section
-      v-if="overview?.archivedCategories?.length"
-      class="mb-12"
-    >
-      <div class="mb-4 flex items-baseline justify-between gap-3">
-        <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-          अभिलेख क्याटेगरी
-        </h2>
+      <h1 class="heading mb-2">अभिलेख</h1>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <NuxtLink
-          to="/category/archived"
-          class="text-sm font-medium text-accent hover:underline"
+          to="/news"
+          class="group inline-flex items-center justify-between gap-2 border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
         >
-          सबै हेर्नुहोस् →
+          <span>सबै लेख</span>
+          <span
+            class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+            >→</span
+          >
+        </NuxtLink>
+        <NuxtLink
+          to="/category"
+          class="group inline-flex items-center justify-between gap-2 border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+        >
+          <span>क्याटेगरी</span>
+          <span
+            class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+            >→</span
+          >
+        </NuxtLink>
+        <NuxtLink
+          to="/notice"
+          class="group inline-flex items-center justify-between gap-2 border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+        >
+          <span>सूचना</span>
+          <span
+            class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+            >→</span
+          >
+        </NuxtLink>
+        <NuxtLink
+          to="/cartoon"
+          class="group inline-flex items-center justify-between gap-2 border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
+        >
+          <span>कार्टून</span>
+          <span
+            class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+            >→</span
+          >
         </NuxtLink>
       </div>
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <li
-          v-for="category in overview.archivedCategories"
-          :key="category.slug"
-        >
-          <NuxtLink
-            :to="`/category/${category.slug}`"
-            class="block border border-neutral-200 bg-white p-5 transition-colors hover:border-accent dark:border-neutral-700 dark:bg-neutral-900"
-          >
-            <h3 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-              {{ category.name }}
-            </h3>
-            <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
-              {{ category.articleCount }} लेख
-            </p>
-          </NuxtLink>
-        </li>
-      </ul>
-    </section>
+    </header>
 
     <section class="mb-12">
       <form
         class="archive-search border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900 sm:p-5"
         @submit.prevent="searchArchive"
       >
-        <div class="grid gap-3 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_auto] sm:items-end sm:gap-4">
+        <div
+          class="grid gap-3 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_auto] sm:items-end sm:gap-4"
+        >
           <div class="flex min-w-0 flex-col gap-1.5">
             <label
               id="archive-date-range-label"
               class="text-xs font-medium tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
-            >मिति दायरा</label>
+              >मिति दायरा</label
+            >
             <div
               class="archive-date-range min-w-0"
               aria-labelledby="archive-date-range-label"
@@ -73,7 +78,8 @@
             <label
               for="archive-search"
               class="text-xs font-medium tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
-            >शीर्षक खोज</label>
+              >शीर्षक खोज</label
+            >
             <div class="relative min-w-0">
               <UIcon
                 name="lucide:search"
@@ -85,7 +91,7 @@
                 type="search"
                 placeholder="परीक्षा, शिक्षक..."
                 class="h-10 w-full border border-neutral-300 bg-white pr-3 pl-9 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-500 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-400"
-              >
+              />
             </div>
           </div>
 
@@ -93,10 +99,7 @@
             type="submit"
             class="inline-flex h-10 items-center justify-center gap-2 bg-neutral-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
           >
-            <UIcon
-              name="lucide:search"
-              class="size-4"
-            />
+            <UIcon name="lucide:search" class="size-4" />
             खोज्नुहोस्
           </button>
         </div>
@@ -109,51 +112,49 @@
           {{ searchError }}
         </p>
       </form>
+    </section>
 
-      <div
-        v-if="overview?.recentArticles?.length"
-        class="mt-8"
-      >
-        <div class="mb-4 flex items-baseline justify-between gap-3">
-          <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-            हालैका लेख
-          </h2>
+    <section v-if="overview?.archivedCategories?.length" class="mb-12">
+      <div class="mb-4 flex items-baseline justify-between gap-3">
+        <h2
+          class="text-xl font-semibold text-neutral-900 dark:text-neutral-100"
+        >
+          क्याटेगरी
+        </h2>
+        <NuxtLink
+          to="/category/archived"
+          class="text-sm font-medium text-accent hover:underline"
+        >
+          सबै हेर्नुहोस् →
+        </NuxtLink>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li
+          v-for="category in overview.archivedCategories"
+          :key="category.slug"
+        >
           <NuxtLink
-            to="/news"
-            class="text-sm font-medium text-accent hover:underline"
+            :to="`/category/${category.slug}`"
+            class="block border border-neutral-200 bg-white p-5 transition-colors hover:border-accent dark:border-neutral-700 dark:bg-neutral-900"
           >
-            सबै हेर्नुहोस् →
+            <h3
+              class="text-lg font-semibold text-neutral-900 dark:text-neutral-100"
+            >
+              {{ category.name }}
+            </h3>
+            <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+              {{ category.articleCount }} लेख
+            </p>
           </NuxtLink>
-        </div>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <li
-            v-for="item in overview.recentArticles"
-            :key="item.slug"
-          >
-            <ArticleCard :obj="item" />
-          </li>
-        </ul>
-      </div>
-
-      <div class="mt-6 grid gap-3 sm:grid-cols-2">
-        <NuxtLink
-          to="/news"
-          class="inline-flex items-center justify-center border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-        >
-          सबै लेख हेर्नुहोस्
-        </NuxtLink>
-        <NuxtLink
-          to="/notice"
-          class="inline-flex items-center justify-center border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:border-accent hover:text-accent dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
-        >
-          सूचना पाटी
-        </NuxtLink>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section class="mb-10">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <h2 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+        <h2
+          class="text-xl font-semibold text-neutral-900 dark:text-neutral-100"
+        >
           कार्टून
         </h2>
         <NuxtLink
@@ -181,36 +182,6 @@
         </NuxtLink>
       </div>
     </section>
-
-    <footer class="border border-neutral-200 bg-neutral-50/70 px-3 py-3 dark:border-neutral-700 dark:bg-neutral-900/50">
-      <p class="mb-2 text-[11px] font-medium tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
-        थप खोजी
-      </p>
-      <nav class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-        <NuxtLink
-          to="/notice"
-          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
-        >
-          <span>सूचना</span>
-          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
-        </NuxtLink>
-        <NuxtLink
-          to="/category"
-          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
-        >
-          <span>क्याटेगरी</span>
-          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/news"
-          class="group inline-flex items-center justify-between gap-1 border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
-        >
-          <span>सबै लेख</span>
-          <span class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
-        </NuxtLink>
-      </nav>
-    </footer>
   </div>
 </template>
 
@@ -244,9 +215,12 @@ type OverviewResponse = {
 }
 
 const mirrorDocumentCache = useMirroredDocumentCache()
-const { data: overview, error } = await useFetch<OverviewResponse>('/api/archive/overview', {
-  onResponse: ({ response }) => mirrorDocumentCache(response),
-})
+const { data: overview, error } = await useFetch<OverviewResponse>(
+  '/api/archive/overview',
+  {
+    onResponse: ({ response }) => mirrorDocumentCache(response),
+  },
+)
 
 if (error.value) {
   showError({
@@ -265,16 +239,20 @@ function searchArchive() {
   searchError.value = ''
   const query: Record<string, string> = { page: '1' }
   const search = articleSearchInput.value.trim()
-  const range = typeof dateLookupRange.value === 'string' ? dateLookupRange.value : ''
+  const range =
+    typeof dateLookupRange.value === 'string' ? dateLookupRange.value : ''
   const [from, to] = range.split(',')
-  const hasDateRange = !!from && !!to && /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to)
+  const hasDateRange =
+    !!from &&
+    !!to &&
+    /^\d{4}-\d{2}-\d{2}$/.test(from) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(to)
 
   if (hasDateRange) {
     query.from = from
     query.to = to
   }
-  if (search)
-    query.q = search
+  if (search) query.q = search
 
   if (!hasDateRange && !search) {
     searchError.value = 'मिति दायरा वा शीर्षक खोज छान्नुहोस्।'
@@ -286,7 +264,8 @@ function searchArchive() {
 
 applyPageSeo({
   title: 'अभिलेख',
-  description: 'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री खोज्नुहोस्',
+  description:
+    'मिति, वर्ष र खोजमार्फत Edupatra का पुराना लेख र सामग्री खोज्नुहोस्',
   jsonLdType: 'WebPage',
 })
 </script>

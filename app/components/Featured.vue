@@ -6,6 +6,8 @@ interface Article {
   publishedAt: string | number | null
   categorySlug: string
   categoryName: string
+  byline?: string | null
+  hasFeaturedContent?: boolean
 }
 
 defineProps<{ obj: Article | null }>()
@@ -40,22 +42,29 @@ defineProps<{ obj: Article | null }>()
 
           <NuxtLink
             :to="`/news/${obj.slug}`"
-            class="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
+            class="text-3xl md:text-4xl font-semibold text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors"
           >
             {{ obj.title }}
           </NuxtLink>
+          <p
+            v-if="obj.byline?.trim()"
+            class="mt-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300"
+          >
+            {{ obj.byline.trim() }}
+          </p>
         </div>
 
         <!-- Image RIGHT -->
         <div class="flex items-center order-1 mx-auto">
           <NuxtLink
-            v-if="obj.featureImage"
+            v-if="obj.featureImage || obj.title"
             :to="`/news/${obj.slug}`"
-            class="block"
+            class="relative block"
             style="min-width: 14rem;"
           >
             <!-- provider="cloudflare" disabled: absolute media URLs -->
             <NuxtImg
+              v-if="obj.featureImage"
               :src="obj.featureImage"
               :alt="obj.title"
               class="max-h-52 object-cover w-full h-full hover:scale-105 transition-transform duration-300"
@@ -63,6 +72,25 @@ defineProps<{ obj: Article | null }>()
               height="400"
               loading="lazy"
             />
+            <img
+              v-else
+              :src="articleThumb(obj.title)"
+              :alt="obj.title"
+              class="max-h-52 object-cover w-full h-full hover:scale-105 transition-transform duration-300"
+              width="700"
+              height="400"
+              loading="lazy"
+            >
+            <div
+              v-if="obj.hasFeaturedContent"
+              class="pointer-events-none absolute inset-0 flex items-center justify-center bg-neutral-950/30"
+              aria-hidden="true"
+            >
+              <UIcon
+                name="lucide:circle-play"
+                class="size-12 text-white drop-shadow-md"
+              />
+            </div>
           </NuxtLink>
         </div>
       </div>

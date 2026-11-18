@@ -10,7 +10,7 @@ applyPageSeo({
 
 <template>
   <div class="max-w-2xl mx-auto p-6 mt-10 mb-24">
-    <h1 class="text-3xl font-bold mb-8 text-center text-accent">
+    <h1 class="text-3xl font-semibold mb-8 text-center text-accent">
       Privacy Policy
     </h1>
 

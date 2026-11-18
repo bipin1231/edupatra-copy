@@ -60,6 +60,8 @@ export default defineEventHandler(async (event) => {
     excerpt: articles.excerpt,
     featureImage: articles.featureImage,
     publishedAt: articles.publishedAt,
+    byline: articles.byline,
+    hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
   })
     .from(articles)
     .where(and(...conditions))

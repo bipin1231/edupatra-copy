@@ -38,7 +38,7 @@
     </div>
 
     <!-- Articles List -->
-    <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 my-6">
+    <h2 class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 my-6">
       {{ obj?.name }}का लेखहरू
     </h2>
 

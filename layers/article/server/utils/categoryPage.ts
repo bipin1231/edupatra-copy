@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3'
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
 import { articles, articlesToCategories } from '~~/server/db/schema'
-import { and, desc, eq, inArray } from 'drizzle-orm'
+import { and, desc, eq, inArray, sql } from 'drizzle-orm'
 
 export async function fetchCategoryPage(event: H3Event, slug: string) {
   const db = useDb()
@@ -16,6 +16,8 @@ export async function fetchCategoryPage(event: H3Event, slug: string) {
     excerpt: articles.excerpt,
     featureImage: articles.featureImage,
     publishedAt: articles.publishedAt,
+    byline: articles.byline,
+    hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
   })
     .from(articles)
     .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))

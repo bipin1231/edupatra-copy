@@ -97,7 +97,7 @@ applyPageSeo({
 .advertise-page__title {
   margin-bottom: 1.5rem;
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: #3a3a3a;
 }

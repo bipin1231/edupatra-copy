@@ -5,7 +5,7 @@
     aria-label="Related articles"
   >
     <header class="px-3 py-2">
-      <h2 class="font-sans! text-xl! font-bold uppercase tracking-tight text-neutral-800 dark:text-neutral-100 md:text-lg">
+      <h2 class="font-sans! text-xl! font-semibold uppercase tracking-tight text-neutral-800 dark:text-neutral-100 md:text-lg">
         Related
       </h2>
     </header>

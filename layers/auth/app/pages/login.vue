@@ -9,4 +9,8 @@ definePageMeta({
     only: 'guest',
   },
 })
+
+useSeoMeta({
+  robots: 'noindex, nofollow',
+})
 </script>

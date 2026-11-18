@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow:
+
+Sitemap: https://media.edupatra.com/sitemap/sitemap_index.xml

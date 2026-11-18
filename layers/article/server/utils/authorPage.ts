@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import { articles, articlesToAuthors, authors } from '~~/server/db/schema'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 
 export async function fetchAuthorPage(event: H3Event, slug: string) {
   const db = useDb()
@@ -25,6 +25,8 @@ export async function fetchAuthorPage(event: H3Event, slug: string) {
     excerpt: articles.excerpt,
     featureImage: articles.featureImage,
     publishedAt: articles.publishedAt,
+    byline: articles.byline,
+    hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
   }).from(articles).innerJoin(articlesToAuthors, eq(articles.id, articlesToAuthors.articleId)).where(and(eq(articlesToAuthors.authorId, author.id), eq(articles.published, true))).orderBy(desc(articles.publishedAt))
 
   return {

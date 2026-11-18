@@ -6,7 +6,7 @@
       aria-label="Open related article"
     >
       <header>
-        <h3 class="text-4xl font-bold leading-snug text-neutral-900 transition-colors dark:text-neutral-100">
+        <h3 class="text-4xl font-semibold leading-snug text-neutral-900 transition-colors dark:text-neutral-100">
           {{ article.title }}
         </h3>
         <div

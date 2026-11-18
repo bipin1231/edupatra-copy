@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lt, notInArray } from 'drizzle-orm'
+import { and, desc, eq, inArray, lt, notInArray, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 
@@ -10,6 +10,8 @@ export type HomeArticle = {
   publishedAt: string | null
   categorySlug: string
   categoryName: string
+  byline: string | null
+  hasFeaturedContent: boolean
 }
 
 export type HomepageArticlesResponse = {
@@ -56,6 +58,8 @@ type ArticleRow = {
   createdAt: Date
   categorySlug: string | null
   categoryName: string | null
+  byline: string | null
+  hasFeaturedContent: boolean
 }
 
 type FetchLatestArticlesOptions = {
@@ -73,6 +77,8 @@ const articleRowColumns = {
   createdAt: articles.createdAt,
   categorySlug: categories.slug,
   categoryName: categories.name,
+  byline: articles.byline,
+  hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
 }
 
 function publishedArticlesFilter() {
@@ -92,6 +98,8 @@ function serializeArticle(row: ArticleRow): HomeArticle {
     publishedAt: date ? date.toISOString() : null,
     categorySlug: row.categorySlug || '',
     categoryName: row.categoryName || 'Uncategorized',
+    byline: row.byline,
+    hasFeaturedContent: row.hasFeaturedContent,
   }
 }
 

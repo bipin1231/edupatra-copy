@@ -1,5 +1,5 @@
 import { articles, articlesToTags, tags } from '~~/server/db/schema'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 import { buildEntityCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 
@@ -38,6 +38,8 @@ export default defineEventHandler(async (event) => {
     excerpt: articles.excerpt,
     featureImage: articles.featureImage,
     publishedAt: articles.publishedAt,
+    byline: articles.byline,
+    hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
   }).from(articles).innerJoin(articlesToTags, eq(articles.id, articlesToTags.articleId)).where(and(eq(articlesToTags.tagId, tag.id), eq(articles.published, true))).orderBy(desc(articles.publishedAt))
 
   const articlesResult = resolvePaginatedImageFields(

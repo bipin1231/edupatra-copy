@@ -1,9 +1,12 @@
-import { BS_CALENDAR } from './nepdate-data'
+import { CalendarDate, createCalendar } from '@internationalized/date'
+import { toBsCalendarDate } from './calendarDate'
 
-const BS_EQUIV = [2000, 9, 17] as const
-const AD_EQUIV = [1944, 1, 1] as const
+const adCalendar = createCalendar('gregory')
 
 const MONTHS = ['बैशाख', 'जेष्ठ', 'आषाढ', 'श्रावण', 'भाद्र', 'आश्विन', 'कार्तिक', 'मंसिर', 'पौष', 'माघ', 'फाल्गुण', 'चैत्र']
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const WEEKDAYS = ['आइतबार', 'सोमबार', 'मंगलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार']
+const EN_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const CHARS = '०१२३४५६७८९'
 
 const REPLACEMENTS: Record<string, string> = {
@@ -27,7 +30,16 @@ const REPLACEMENTS: Record<string, string> = {
 type DateInput = Date | string | number | [number, number, number]
 
 function tupleFromDate(date: Date): [number, number, number] {
-  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+  // Published timestamps are wall-clock Nepal days, not the host TZ (SSR is often UTC).
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(date)
+  const numberPart = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find(part => part.type === type)?.value)
+  return [numberPart('year'), numberPart('month'), numberPart('day')]
 }
 
 function tupleFromString(value: string): [number, number, number] {
@@ -37,26 +49,6 @@ function tupleFromString(value: string): [number, number, number] {
   }
   const parts = value.split('-').map(Number)
   return [parts[0], parts[1], parts[2]]
-}
-
-function countAdDays(beginAdDate: readonly [number, number, number], endAdDate: readonly [number, number, number]) {
-  const begin = new Date(beginAdDate[0], beginAdDate[1] - 1, beginAdDate[2])
-  const end = new Date(endAdDate[0], endAdDate[1] - 1, endAdDate[2])
-  return Math.floor((end.getTime() - begin.getTime()) / (1000 * 60 * 60 * 24))
-}
-
-function addBsDays(bsDate: [number, number, number], numDays: number): [number, number, number] {
-  let [year, month, day] = bsDate
-  day += numDays
-  while (day > BS_CALENDAR[year][month - 1]) {
-    day -= BS_CALENDAR[year][month - 1]
-    month += 1
-    if (month > 12) {
-      month = 1
-      year += 1
-    }
-  }
-  return [year, month, day]
 }
 
 function normalizeAdDate(date: DateInput): [number, number, number] {
@@ -73,27 +65,46 @@ function normalizeAdDate(date: DateInput): [number, number, number] {
 }
 
 export function ad2bs(date: DateInput): [number, number, number] | undefined {
-  const adDate = normalizeAdDate(date)
-  const [year, month, day] = adDate
-  if (year < 1944 || year > 2033 || month < 1 || month > 12 || day < 1 || day > 31) {
+  const [year, month, day] = normalizeAdDate(date)
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) {
     return undefined
   }
-  const dateDelta = countAdDays(AD_EQUIV, adDate)
-  return addBsDays([...BS_EQUIV], dateDelta)
+  try {
+    const bs = toBsCalendarDate(new CalendarDate(adCalendar, year, month, day))
+    // Client must resolve the patched package; unpatched createCalendar('nepali')
+    // silently returns Gregory and would print AD month names as BS.
+    if (bs.calendar.identifier !== 'nepali') {
+      return undefined
+    }
+    return [bs.year, bs.month, bs.day]
+  }
+  catch {
+    return undefined
+  }
+}
+
+function toNepaliDigits(value: number) {
+  return String(value).replace(/\d/g, digit => CHARS[Number(digit)])
 }
 
 function bsTupleToStr(tup: [number, number, number]) {
-  let [year, month, day] = tup
-  let dayStr = String(day)
-  for (let index = 0; index < dayStr.length; index++) {
-    dayStr = dayStr.replace(dayStr[index], CHARS[Number(dayStr[index])])
-  }
-  let yearStr = String(year)
-  for (let index = 0; index < yearStr.length; index++) {
-    yearStr = yearStr.replace(yearStr[index], CHARS[Number(yearStr[index])])
-  }
-  const monthStr = MONTHS[month - 1]
-  return `${monthStr} ${dayStr}, ${yearStr}`
+  const [year, month, day] = tup
+  return `${MONTHS[month - 1]} ${toNepaliDigits(day)}, ${toNepaliDigits(year)}`
+}
+
+function kathmanduWeekday(date: DateInput) {
+  const [year, month, day] = normalizeAdDate(date)
+  return new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+}
+
+export function adToBsWeekday(date: DateInput) {
+  const index = kathmanduWeekday(date)
+  return WEEKDAYS[index] ?? ''
+}
+
+export function adToEnWeekday(date: DateInput) {
+  const index = kathmanduWeekday(date)
+  return EN_WEEKDAYS[index] ?? ''
 }
 
 export function adToBsStr(date: DateInput) {
@@ -102,6 +113,13 @@ export function adToBsStr(date: DateInput) {
     return ''
   }
   return bsTupleToStr(bsDate)
+}
+
+export function adToEnStr(date: DateInput) {
+  const [year, month, day] = normalizeAdDate(date)
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31)
+    return ''
+  return `${EN_MONTHS[month - 1]} ${day}, ${year}`
 }
 
 export function naturalTimeToNepali(value: string, short = true) {

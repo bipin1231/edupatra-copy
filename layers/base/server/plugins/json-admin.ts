@@ -28,8 +28,10 @@ export default defineNitroPlugin(() => {
     path: 'config/ads.json',
     icon: 'lucide:megaphone',
     storage: { kind: 'github' },
+    commitMessagePrefix: ADS_SAVE_COMMIT_PREFIX,
     elementSchema: z.object({
       slot: z.enum(adSlots),
+      published: z.boolean().default(true),
       description: z.string().optional(),
       desktopImage: z.string().optional(),
       mobileImage: z.string().optional(),
@@ -39,6 +41,7 @@ export default defineNitroPlugin(() => {
     list: {
       fields: [
         'slot',
+        'published',
         'description',
         'href',
       ],
@@ -49,6 +52,13 @@ export default defineNitroPlugin(() => {
         name: 'slot',
         type: 'select',
         label: 'Slot',
+        help: 'Each section can contain only one ad.',
+      },
+      {
+        name: 'published',
+        type: 'boolean',
+        label: 'Published',
+        help: 'Unpublished ads stay in this list and are hidden on the site. Saving does not update the live site until you deploy.',
       },
       {
         name: 'description',

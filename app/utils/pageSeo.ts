@@ -37,8 +37,12 @@ export function applyPageSeo(input: MaybeRefOrGetter<PageSeoInput>) {
   useSeoMeta({
     title: () => toValue(input).title?.trim() || undefined,
     description: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
+    ogTitle: () => toValue(input).title?.trim() || undefined,
+    ogDescription: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
     ogImage: () => toValue(input).image?.trim() || FALLBACK_IMAGE,
     ogType: () => toValue(input).ogType ?? 'website',
+    twitterTitle: () => toValue(input).title?.trim() || undefined,
+    twitterDescription: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
     twitterCard: () => toValue(input).image?.trim() ? 'summary_large_image' : 'summary',
   })
 

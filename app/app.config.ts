@@ -1,9 +1,7 @@
 export default defineAppConfig({
   navigation: {
-    menuItems: [
-    ],
-    footerLinks: {
-    },
+    menuItems: [],
+    footerLinks: {},
   },
   sidebar: {
     topItems: [
@@ -18,6 +16,15 @@ export default defineAppConfig({
         icon: 'i-lucide-megaphone',
         to: { name: 'jsonadmin-array-list', params: { modelKey: 'ads' } },
         type: 'link',
+      },
+    ],
+    // Replaces autoadmin GitHub/Help defaults (`[]` falls back to them).
+    additionalItems: [
+      {
+        label: 'View site',
+        icon: 'i-lucide-globe',
+        to: '/',
+        target: '_blank',
       },
     ],
   },

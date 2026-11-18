@@ -13,18 +13,19 @@
     "db:generate": "pnpm drizzle-kit generate",
     "db:migrate": "pnpm drizzle-kit migrate",
     "db:create-admin": "tsx scripts/create-admin-user.ts",
-    "db:migrate-legacy": "tsx server/scripts/migrate-legacy-data.ts"
+    "db:migrate-legacy": "tsx server/scripts/migrate-legacy-data.ts",
+    "sitemap:generate": "tsx --tsconfig ./.nuxt/tsconfig.server.json layers/sitemap/scripts/sitemap-generate.ts"
   },
   "dependencies": {
     "@internationalized/date": "3.8.1",
     "@nuxt/eslint": "^1.16.0",
+    "@nuxt/fonts": "^1.2.0",
     "@nuxt/image": "^2.0.0",
     "@nuxt/ui": "^4.9.0",
-    "@nuxtjs/seo": "^5.3.3",
     "@peculiar/webcrypto": "^1.7.1",
     "@tailwindcss/typography": "^0.5.20",
-    "@takumi-rs/core": "^2.4.0",
-    "@takumi-rs/wasm": "^2.4.0",
+    "@takumi-rs/core": "^2.20.0",
+    "@takumi-rs/wasm": "^2.20.0",
     "@tiptap/extension-file-handler": "^3.27.3",
     "@tiptap/extension-table": "^3.27.3",
     "@tiptap/extension-text-align": "^3.27.3",
@@ -37,6 +38,7 @@
     "drizzle-zod": "^0.8.3",
     "eslint": "^10.6.0",
     "nuxt": "^4.4.8",
+    "nuxt-og-image": "^7.0.7",
     "pg": "^8.22.0",
     "uuid": "^14.0.1",
     "vue": "^3.5.39",
@@ -45,6 +47,14 @@
     "yjs": "^13.6.31",
     "zod": "^4.4.3",
     "zodex": "^4.0.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "@internationalized/date": "3.8.1"
+    },
+    "patchedDependencies": {
+      "@internationalized/date@3.8.1": "patches/@internationalized__date@3.8.1__1.2.0.patch"
+    }
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.116",

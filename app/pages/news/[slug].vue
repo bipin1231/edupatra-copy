@@ -12,15 +12,31 @@
       <h1 class="heading">
         {{ obj.title }}
       </h1>
-      <!-- <p
+      <p
         v-if="obj.subtitle"
-        class="text-xl text-neutral-600 mb-4"
+        class="text-xl text-neutral-600 dark:text-neutral-300 mt-3 max-w-3xl whitespace-pre-wrap"
       >
         {{ obj.subtitle }}
-      </p> -->
+      </p>
+      <p
+        v-if="obj.byline?.trim()"
+        class="my-4 text-sm text-neutral-900 dark:text-neutral-100"
+      >
+        <span class="font-semibold">{{ obj.byline.trim() }}</span>
+        <template v-if="obj.publishedAt">
+          <span
+            class="mx-2 text-neutral-400 dark:text-neutral-500"
+            aria-hidden="true"
+          >·</span>
+          <BsTime
+            :datetime="obj.publishedAt"
+            class="text-sm text-neutral-500 dark:text-neutral-400"
+          />
+        </template>
+      </p>
       <!-- Authors with Date -->
       <div
-        v-if="obj.authors && obj.authors.length > 0"
+        v-else-if="obj.authors && obj.authors.length > 0"
         class="mb-4 flex flex-wrap gap-4"
       >
         <NuxtLink
@@ -62,12 +78,37 @@
       </div>
     </header>
 
-    <!-- Featured Image -->
+    <!-- Feature content replaces the header image when set -->
+    <!-- eslint-disable vue/no-v-html -->
     <div
-      v-if="obj.featureImage"
+      v-if="obj.featureContent?.trim()"
+      class="prose dark:prose-invert max-w-none mb-8"
+      v-html="obj.featureContent"
+    />
+    <!-- eslint-enable vue/no-v-html -->
+    <figure
+      v-else-if="obj.headerImage"
       class="mb-8"
     >
-      <!-- provider="cloudflare" disabled: absolute media URLs -->
+      <NuxtImg
+        :src="obj.headerImage"
+        :alt="obj.headerImageCaption?.trim() || obj.title"
+        class="max-h-96 w-full object-contain object-left"
+        width="1200"
+        height="675"
+        loading="eager"
+      />
+      <figcaption
+        v-if="obj.headerImageCaption?.trim()"
+        class="text-neutral-500 dark:text-neutral-400"
+      >
+        {{ obj.headerImageCaption.trim() }}
+      </figcaption>
+    </figure>
+    <div
+      v-else-if="obj.featureImage"
+      class="mb-8"
+    >
       <NuxtImg
         :src="obj.featureImage"
         :alt="obj.title"
@@ -77,16 +118,28 @@
         loading="lazy"
       />
     </div>
+    <figure
+      v-else-if="obj.title"
+      class="mb-8"
+    >
+      <img
+        :src="articleThumb(obj.title)"
+        :alt="obj.title"
+        class="max-h-96 w-full object-contain object-left"
+        width="1200"
+        height="628"
+        loading="eager"
+      >
+    </figure>
 
     <LazyAdSlot
-      v-if="obj.featureImage"
       v-bind="{ slot: 'Article Top' }"
       class="mb-8"
     />
 
     <!-- eslint-disable vue/no-v-html -->
     <div
-      class="prose dark:prose-invert max-w-none mb-8"
+      class="prose prose-lg dark:prose-invert max-w-none mb-8"
       v-html="obj.content"
     />
     <!-- eslint-enable vue/no-v-html -->
@@ -143,7 +196,7 @@
       <!-- Social Share -->
       <SocialShare
         :title="obj.title"
-        :description="`'${obj.title}' by ${obj.authors.map(author => author.name).join(', ')} on ${siteName}`"
+        :description="`'${obj.title}' by ${obj.byline?.trim() || obj.authors.map(author => author.name).join(', ')} on ${siteName}`"
       />
     </footer>
   </article>
@@ -161,10 +214,20 @@ if (error.value) {
   showError({ statusCode: error.value.statusCode, statusMessage: error.value.statusMessage })
 }
 
+const generatedOgImage = obj.value && !obj.value.featureImage && !obj.value.headerImage
+  ? defineOgImage('Article.takumi', { title: obj.value.title })
+  : []
+// defineOgImage() returns [] on the client while hydrating, so keep the SSR
+// value in the payload; otherwise pageSeo's logo fallback overwrites og:image.
+const generatedOgImageUrl = useState<string | undefined>(`article:og-image:${slug}`, () => {
+  const [path] = generatedOgImage
+  return path ? new URL(path, useRequestURL().origin).href : undefined
+})
+
 applyPageSeo(() => ({
   title: obj.value?.title,
   description: obj.value?.excerpt || obj.value?.subtitle || obj.value?.title,
-  image: obj.value?.featureImage || obj.value?.headerImage,
+  image: obj.value?.featureImage || obj.value?.headerImage || generatedOgImageUrl.value,
   ogType: 'article',
 }))
 useArticleJsonLd(() => obj.value, slug)

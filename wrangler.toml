@@ -1,15 +1,11 @@
 name = "edupatra"
-compatibility_flags = [ "nodejs_compat" ]
+compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2026-08-14"
-keep_vars= true
+keep_vars = true
 
 [[r2_buckets]]
 binding = "R2"
 bucket_name = "edusanjal"
-
-[[hyperdrive]]
-binding = "HYPERDRIVE"
-id = "acb256d3ca33412eb52f22b6b92f4e83"
 
 [placement]
 region = "aws:eu-central-1"

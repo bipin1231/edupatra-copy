@@ -3,9 +3,6 @@ compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2026-08-14"
 keep_vars = true
 
-[[r2_buckets]]
-binding = "R2"
-bucket_name = "edusanjal"
 
 [placement]
 region = "aws:eu-central-1"

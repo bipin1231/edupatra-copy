@@ -75,6 +75,8 @@ export default defineNuxtConfig({
     public: {
       googleCseId: process.env.NUXT_PUBLIC_GOOGLE_CSE_ID ?? '',
       r2PublicUrl: R2_PUBLIC_URL,
+      // Host that renders and caches the generated title cards (same as the image provider below).
+      imageResizeUrl: process.env.NUXT_PUBLIC_IMAGE_RESIZE_URL || 'https://edupatra.com',
       auth: {
         authRequiredByDefault: false,
         redirectGuestTo: '/login',

@@ -34,6 +34,9 @@ export function applyPageSeo(input: MaybeRefOrGetter<PageSeoInput>) {
   const requestURL = useRequestURL()
   const route = useRoute()
   const appConfig = useAppConfig()
+  // Cards come from the same host as the page's <NuxtImg> cards, so og:image is the exact
+  // image (and cache entry) the page shows, not a second render on whatever host served the page.
+  const cardOrigin = (useRuntimeConfig().public.imageResizeUrl || requestURL.origin).replace(/\/+$/, '')
 
   // Pages without an image share a generated title card (PNG, 1200x628) instead of the
   // SVG logo, which Facebook, WhatsApp, X and LinkedIn do not show as a preview.
@@ -41,7 +44,7 @@ export function applyPageSeo(input: MaybeRefOrGetter<PageSeoInput>) {
   const shareImage = () => {
     const value = toValue(input)
     const cardTitle = value.imageTitle?.trim() || value.title?.trim() || appConfig.siteName
-    return uploadedImage() || `${requestURL.origin}${generatedOgImagePath(cardTitle, route.path)}`
+    return uploadedImage() || `${cardOrigin}${generatedOgImagePath(cardTitle, route.path)}`
   }
 
   useSeoMeta({

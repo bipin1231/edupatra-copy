@@ -1,5 +1,6 @@
 import { fetchArticleBySlug } from '#layers/article/server/utils/articleDetail'
 import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
+import { mobileArticleImageUrl } from '#layers/article/server/utils/articleGeneratedImage'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -15,7 +16,13 @@ export default defineEventHandler(async (event) => {
   return {
     ...article,
     headerImage: buildCdnImageUrl(article.headerImage, 'header'),
-    featureImage: buildCdnImageUrl(article.featureImage, 'og'),
+    // Same order as the website's og:image: feature image, then header image, then the
+    // generated title card, so featureImage is never null.
+    featureImage: mobileArticleImageUrl(
+      { slug, title: article.title },
+      article.featureImage || article.headerImage,
+      'og',
+    ),
     authors: article.authors.map(author => ({
       ...author,
       image: buildCdnImageUrl(author.image, 'square'),

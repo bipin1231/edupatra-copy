@@ -1,5 +1,15 @@
 packages:
   - '.'
+
+# pnpm 10+ reads these from the workspace file, not package.json's "pnpm" field.
+overrides:
+  '@internationalized/date': 3.8.1
+
+patchedDependencies:
+  '@internationalized/date@3.8.1': patches/@internationalized__date@3.8.1__1.2.0.patch
+
+shamefullyHoist: true
+
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false

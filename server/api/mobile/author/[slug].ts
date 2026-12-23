@@ -1,5 +1,6 @@
 import { fetchAuthorPage } from '#layers/article/server/utils/authorPage'
 import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
+import { mobileArticleImageUrl } from '#layers/article/server/utils/articleGeneratedImage'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -19,7 +20,7 @@ export default defineEventHandler(async (event) => {
       ...author.articles,
       results: author.articles.results.map(article => ({
         ...article,
-        featureImage: buildCdnImageUrl(article.featureImage, 'snippet'),
+        featureImage: mobileArticleImageUrl(article, article.featureImage, 'snippet'),
       })),
     },
   }

@@ -10,8 +10,7 @@
         class="relative aspect-video w-full shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-900"
       >
         <NuxtImg
-          v-if="obj.featureImage"
-          :src="obj.featureImage"
+          :src="obj.featureImage || generatedOgImagePath(obj.title, `/news/${obj.slug}`)"
           :alt="obj.title"
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           width="700"
@@ -20,15 +19,6 @@
           format="auto"
           loading="lazy"
         />
-        <img
-          v-else
-          :src="articleThumb(obj.title)"
-          :alt="obj.title"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          width="700"
-          height="400"
-          loading="lazy"
-        >
         <div
           v-if="obj.featureImage && obj.hasFeaturedContent"
           class="pointer-events-none absolute inset-0 flex items-center justify-center bg-neutral-950/30"

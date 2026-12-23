@@ -1,5 +1,5 @@
 import { categories } from '~~/server/db/schema'
-import { eq, inArray } from 'drizzle-orm'
+import { eq } from 'drizzle-orm'
 import type { DbType } from '#layers/base/server/utils/db'
 
 export async function getCategoryDescendantIds(db: DbType, categoryId: number) {
@@ -23,7 +23,13 @@ export async function getCategoryDescendantIds(db: DbType, categoryId: number) {
 }
 
 export async function getCategoryBySlug(db: DbType, slug: string) {
-  const [category] = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1)
+  const [category] = await db.select({
+    id: categories.id,
+    name: categories.name,
+    slug: categories.slug,
+    description: categories.description,
+    image: categories.image,
+  }).from(categories).where(eq(categories.slug, slug)).limit(1)
   return category
 }
 
@@ -34,11 +40,4 @@ export async function getCategoryIdsBySlugWithDescendants(db: DbType, slug: stri
   }
   const ids = await getCategoryDescendantIds(db, category.id)
   return { category, ids }
-}
-
-export async function getCategoriesByIds(db: DbType, ids: number[]) {
-  if (!ids.length) {
-    return []
-  }
-  return db.select().from(categories).where(inArray(categories.id, ids))
 }

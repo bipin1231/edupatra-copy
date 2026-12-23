@@ -3,6 +3,7 @@ import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
 import { buildArchiveOverviewCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
 import { EDGE_CACHE_CONTROL_12H } from '#layers/base/shared/cachePolicy'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 const ARCHIVED_CATEGORIES_LIMIT = 15
 
@@ -10,7 +11,7 @@ const articleSelect = {
   title: articles.title,
   slug: articles.slug,
   excerpt: articles.excerpt,
-  featureImage: articles.featureImage,
+  featureImage: articleCardImageSql(),
   publishedAt: articles.publishedAt,
 } as const
 

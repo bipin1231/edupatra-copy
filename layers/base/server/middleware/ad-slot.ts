@@ -1,6 +1,6 @@
 import { useJsonResourceRegistry } from '#layers/autoadmin/server/utils/jsonResourceRegistry'
 import { createJsonStorageRepository } from '#layers/autoadmin/server/utils/jsonStorage/factory'
-import { useServerAuth } from '~~/layers/auth/server/utils/auth'
+import { useServerAuth } from '#layers/auth/server/utils/auth'
 
 export default defineEventHandler(async (event) => {
   if (event.method !== 'POST' && event.method !== 'PUT')
@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   if (!match)
     return
 
-  const session = event.context.auth ?? await useServerAuth().api.getSession({
+  const session = event.context.auth ?? await useServerAuth(event).api.getSession({
     headers: event.headers,
   })
   if (!session?.user)

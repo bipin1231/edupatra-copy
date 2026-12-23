@@ -2,6 +2,7 @@
   "name": "edupatra",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -10,8 +11,10 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "auth:generate": "nuxt-better-auth-generate server/db/auth_schema.ts",
     "db:generate": "pnpm drizzle-kit generate",
     "db:migrate": "pnpm drizzle-kit migrate",
+    "db:migrate:tunnel": "bash scripts/migrateViaTunnel.sh",
     "db:create-admin": "tsx scripts/create-admin-user.ts",
     "db:migrate-legacy": "tsx server/scripts/migrate-legacy-data.ts",
     "sitemap:generate": "tsx --tsconfig ./.nuxt/tsconfig.server.json layers/sitemap/scripts/sitemap-generate.ts"
@@ -33,13 +36,17 @@
     "@vueuse/router": "^14.3.0",
     "aws4fetch": "^1.0.20",
     "better-auth": "^1.6.23",
+    "defu": "^6.1.4",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
     "eslint": "^10.6.0",
     "nuxt": "^4.4.8",
+    "nuxt-better-auth-layer": "github:awecode/nuxt-better-auth-layer#v1.1.5",
+    "nuxt-gtag": "^5.1.0",
     "nuxt-og-image": "^7.0.7",
     "pg": "^8.22.0",
+    "ufo": "^1.6.1",
     "uuid": "^14.0.1",
     "vue": "^3.5.39",
     "vue-router": "^5.1.0",
@@ -48,18 +55,11 @@
     "zod": "^4.4.3",
     "zodex": "^4.0.1"
   },
-  "pnpm": {
-    "overrides": {
-      "@internationalized/date": "3.8.1"
-    },
-    "patchedDependencies": {
-      "@internationalized/date@3.8.1": "patches/@internationalized__date@3.8.1__1.2.0.patch"
-    }
-  },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.116",
     "@tailwindcss/vite": "^4.3.2",
     "@types/pg": "^8.20.0",
+    "auth": "^1.0.0",
     "drizzle-kit": "^0.31.10",
     "tailwindcss": "^4.3.2",
     "tsx": "^4.23.0",

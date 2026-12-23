@@ -67,7 +67,7 @@ export function buildLargeThumbnailUrl(path: string | null | undefined) {
   return buildImageUrl(path, '800x500')
 }
 
-export type CdnImageSize = 'snippet' | 'og' | 'header' | 'square' | '800x500' | 'full' | 'thumb'
+export type CdnImageSize = 'snippet' | 'og' | 'header' | 'square' | '800x500' | 'full' | 'thumb' | 'generated'
 
 // Target dimensions per size, mirroring the legacy renditions. `cover` crops to the
 // exact box; `contain` preserves the full image (used where cropping would hurt, e.g. cartoons).
@@ -79,6 +79,9 @@ const CDN_IMAGE_SIZES: Record<CdnImageSize, { width: number, height: number, fit
   '800x500': { width: 800, height: 500, fit: 'cover' },
   full: { width: 1200, height: 882, fit: 'contain' },
   thumb: { width: 600, height: 441, fit: 'contain' },
+  // Generated article title cards (nuxt-og-image, 1200x628): kept at native size so the
+  // text is never upscaled or cropped; only the format changes (WebP/AVIF).
+  generated: { width: 1200, height: 628, fit: 'contain' },
 }
 
 function getImageResizeBaseUrl() {

@@ -1,9 +1,9 @@
 import { fetchHomepageArticles } from '#layers/article/server/utils/homepageArticlesData'
 import type { HomeArticle } from '#layers/article/server/utils/homepageArticlesData'
-import { buildCdnImageUrl } from '#layers/base/server/utils/imageUrl'
+import { mobileArticleImageUrl } from '#layers/article/server/utils/articleGeneratedImage'
 
 function withCdnThumbnail(article: HomeArticle): HomeArticle {
-  return { ...article, featureImage: buildCdnImageUrl(article.featureImage, 'snippet') }
+  return { ...article, featureImage: mobileArticleImageUrl(article, article.featureImage, 'snippet') }
 }
 
 export default defineEventHandler(async () => {

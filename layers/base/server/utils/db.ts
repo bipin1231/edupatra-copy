@@ -1,9 +1,6 @@
-import process from 'node:process'
+import type { H3Event } from 'h3'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import * as schema from '~~/server/db/schema'
-import 'dotenv/config'
-
-let _db: ReturnType<typeof drizzle<typeof schema>> | undefined
 
 function getConnectionString(): string {
   // @ts-expect-error globalThis.__env__ is not defined
@@ -19,27 +16,22 @@ function getConnectionString(): string {
   return connectionString
 }
 
-export function useDb() {
-  if (import.meta.dev) {
-    if (!_db) {
-      _db = drizzle({
-        connection: {
-          connectionString: getConnectionString(),
-        },
-        schema,
-        casing: 'snake_case',
-      })
-    }
-    return _db
-  }
-
+/** A new client. Scripts outside Nitro, such as the better-auth CLI, pass `url`. */
+export function createDbClient(options: { url?: string } = {}) {
   return drizzle({
     connection: {
-      connectionString: getConnectionString(),
+      connectionString: options.url || getConnectionString(),
     },
     schema,
     casing: 'snake_case',
   })
 }
 
+/** Takes the event only so call sites match the auth layer. */
+export function useDb(_event?: H3Event) {
+  return createDbClient()
+}
+
 export type DbType = ReturnType<typeof useDb>
+/** The type the auth layer expects. */
+export type Db = DbType

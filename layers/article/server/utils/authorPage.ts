@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
 import { articles, articlesToAuthors, authors } from '~~/server/db/schema'
 import { and, desc, eq, sql } from 'drizzle-orm'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 export async function fetchAuthorPage(event: H3Event, slug: string) {
   const db = useDb()
@@ -23,7 +24,7 @@ export async function fetchAuthorPage(event: H3Event, slug: string) {
     title: articles.title,
     slug: articles.slug,
     excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
+    featureImage: articleCardImageSql(),
     publishedAt: articles.publishedAt,
     byline: articles.byline,
     hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),

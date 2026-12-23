@@ -122,14 +122,15 @@
       v-else-if="obj.title"
       class="mb-8"
     >
-      <img
-        :src="articleThumb(obj.title)"
+      <NuxtImg
+        :src="generatedOgImagePath(obj.title, `/news/${slug}`)"
         :alt="obj.title"
         class="max-h-96 w-full object-contain object-left"
         width="1200"
         height="628"
+        format="auto"
         loading="eager"
-      >
+      />
     </figure>
 
     <LazyAdSlot
@@ -214,20 +215,11 @@ if (error.value) {
   showError({ statusCode: error.value.statusCode, statusMessage: error.value.statusMessage })
 }
 
-const generatedOgImage = obj.value && !obj.value.featureImage && !obj.value.headerImage
-  ? defineOgImage('Article.takumi', { title: obj.value.title })
-  : []
-// defineOgImage() returns [] on the client while hydrating, so keep the SSR
-// value in the payload; otherwise pageSeo's logo fallback overwrites og:image.
-const generatedOgImageUrl = useState<string | undefined>(`article:og-image:${slug}`, () => {
-  const [path] = generatedOgImage
-  return path ? new URL(path, useRequestURL().origin).href : undefined
-})
-
 applyPageSeo(() => ({
   title: obj.value?.title,
   description: obj.value?.excerpt || obj.value?.subtitle || obj.value?.title,
-  image: obj.value?.featureImage || obj.value?.headerImage || generatedOgImageUrl.value,
+  // No photo: applyPageSeo falls back to the article's generated title card.
+  image: obj.value?.featureImage || obj.value?.headerImage,
   ogType: 'article',
 }))
 useArticleJsonLd(() => obj.value, slug)

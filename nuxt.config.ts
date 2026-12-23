@@ -1,3 +1,5 @@
+import { realpathSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { SITEMAP_REFRESH_CRON } from './layers/sitemap/shared/schedule'
@@ -11,12 +13,23 @@ const R2_PUBLIC_URL =
   process.env.NUXT_S3_PUBLIC_URL ||
   'https://media.edupatra.com/'
 
+// Bare package name fails under pnpm ("Cannot extend config from …"). Extend the
+// installed path; realpathSync so layer ~/ aliases match the files Vite loads.
+const authLayer = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), 'node_modules/nuxt-better-auth-layer'))
+
 export default defineNuxtConfig({
   extends: [
+    authLayer,
     ['github:awecode/autoadmin', { install: true }],
   ],
 
-  modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/fonts', 'nuxt-og-image'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/image',
+    '@nuxt/fonts',
+    'nuxt-og-image',
+    'nuxt-gtag',
+  ],
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
 
@@ -40,6 +53,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // Google Analytics 4
+  gtag: {
+    id: 'G-3QMXK04SC7',
+  },
+
   colorMode: {
     classSuffix: '',
     preference: 'light',
@@ -48,9 +66,19 @@ export default defineNuxtConfig({
   runtimeConfig: {
     DATABASE_URL: '',
     databaseUrl: '',
+    auth: {
+      // Public news site: pages are public unless marked auth: true.
+      // Keep CMS APIs behind a session (same as the old vendored layer defaults).
+      authenticatedOnlyApiRoutes: '/api/autoadmin',
+      adminOnlyApiRoutes: '/api/autoadmin',
+    },
     public: {
       googleCseId: process.env.NUXT_PUBLIC_GOOGLE_CSE_ID ?? '',
       r2PublicUrl: R2_PUBLIC_URL,
+      auth: {
+        authRequiredByDefault: false,
+        redirectGuestTo: '/login',
+      },
       autoadmin: {
         title: 'Edupatra',
         jsonadmin: {
@@ -75,7 +103,12 @@ export default defineNuxtConfig({
       dedupe: ['@internationalized/date'],
     },
     optimizeDeps: {
-      include: ['@internationalized/date'],
+      include: [
+        '@internationalized/date',
+        'better-auth/client',
+        'better-auth/client/plugins',
+        'better-auth/cookies',
+      ],
     },
   },
 
@@ -112,9 +145,14 @@ export default defineNuxtConfig({
         }
         page.meta.middleware = middlewareList
       }
-      const adsList = pages.find(page => page.name === 'jsonadmin-array-list')
+      const adsList = pages.find((page) => page.name === 'jsonadmin-array-list')
       if (adsList) {
-        adsList.file = fileURLToPath(new URL('./layers/base/app/json-admin/array-list.vue', import.meta.url))
+        adsList.file = fileURLToPath(
+          new URL(
+            './layers/base/app/json-admin/array-list.vue',
+            import.meta.url,
+          ),
+        )
       }
     },
   },

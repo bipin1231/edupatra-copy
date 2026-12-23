@@ -1,3 +1,4 @@
+import { getSessionCookie } from 'better-auth/cookies'
 import { BROWSER_CACHE_CONTROL } from '#layers/base/shared/cachePolicy'
 
 /**
@@ -7,6 +8,8 @@ import { BROWSER_CACHE_CONTROL } from '#layers/base/shared/cachePolicy'
  * gets `Cache-Control: no-store` from `setCachedResponseHeaders`. Mirroring both plus
  * `Cache-Tag` keeps tag purge invalidating the page and its API together.
  *
+ * Skip when a session cookie is present so SSR auth state never enters Workers Cache.
+ *
  * Usage:
  *   const mirrorDocumentCache = useMirroredDocumentCache()
  *   await useFetch('/api/…', { onResponse: ({ response }) => mirrorDocumentCache(response) })
@@ -15,9 +18,14 @@ export function useMirroredDocumentCache() {
   const cdnCacheControl = useResponseHeader('Cloudflare-CDN-Cache-Control')
   const cacheControl = useResponseHeader('Cache-Control')
   const cacheTag = useResponseHeader('Cache-Tag')
+  // Read during setup: onResponse runs after an await, outside the Nuxt context.
+  const event = useRequestEvent()
 
   return (response: Response) => {
     if (!import.meta.server || !response.ok) {
+      return
+    }
+    if (event && getSessionCookie(event.headers) !== null) {
       return
     }
     const tag = response.headers.get('cache-tag')

@@ -3,6 +3,7 @@ import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm'
 import { resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 import { BS_MAX_YEAR, BS_MIN_YEAR, bsYearToAdDateRange } from '#layers/base/utils/calendarDate'
 import { buildArticleListCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 /** Escape `%`, `_`, and `\` for use in `ILIKE ... ESCAPE '\\'`. */
 function escapeLikePattern(value: string): string {
@@ -58,7 +59,7 @@ export default defineEventHandler(async (event) => {
     title: articles.title,
     slug: articles.slug,
     excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
+    featureImage: articleCardImageSql(),
     publishedAt: articles.publishedAt,
     byline: articles.byline,
     hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),

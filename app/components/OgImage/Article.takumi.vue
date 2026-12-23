@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { articleThumbArt } from '~/utils/articleThumbArt'
-
 const { title = 'Edupatra' } = defineProps<{
   title?: string
 }>()

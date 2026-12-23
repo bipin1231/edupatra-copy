@@ -3,7 +3,7 @@ import { siteSettings, siteSettingsToTrendingTags, tags } from '~~/server/db/sch
 import { eq } from 'drizzle-orm'
 
 export async function getTrendingTags(db: DbType) {
-  const [settings] = await db.select().from(siteSettings).limit(1)
+  const [settings] = await db.select({ id: siteSettings.id }).from(siteSettings).limit(1)
   if (!settings) {
     return []
   }

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.edusanjal.edupatra",
+      "sha256_cert_fingerprints": [
+        "5C:F6:7A:05:13:F3:4E:A7:5E:CA:0B:DA:D6:6E:3C:50:19:76:56:97:1A:E4:1F:C7:EE:5F:00:72:2A:E4:3A:2C"
+      ]
+    }
+  }
+]

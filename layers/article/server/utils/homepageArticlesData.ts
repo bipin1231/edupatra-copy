@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, lt, notInArray, sql } from 'drizzle-orm'
 import { articles, articlesToCategories, categories } from '~~/server/db/schema'
 import { buildImageUrl } from '#layers/base/server/utils/imageUrl'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 export type HomeArticle = {
   slug: string
@@ -53,7 +54,6 @@ type ArticleRow = {
   title: string
   excerpt: string | null
   featureImage: string | null
-  thumbnail: string | null
   publishedAt: Date | null
   createdAt: Date
   categorySlug: string | null
@@ -71,8 +71,7 @@ const articleRowColumns = {
   slug: articles.slug,
   title: articles.title,
   excerpt: articles.excerpt,
-  featureImage: articles.featureImage,
-  thumbnail: articles.thumbnail,
+  featureImage: articleCardImageSql(),
   publishedAt: articles.publishedAt,
   createdAt: articles.createdAt,
   categorySlug: categories.slug,
@@ -94,7 +93,7 @@ function serializeArticle(row: ArticleRow): HomeArticle {
     slug: row.slug,
     title: row.title,
     excerpt: row.excerpt,
-    featureImage: buildImageUrl(row.featureImage || row.thumbnail || null),
+    featureImage: buildImageUrl(row.featureImage),
     publishedAt: date ? date.toISOString() : null,
     categorySlug: row.categorySlug || '',
     categoryName: row.categoryName || 'Uncategorized',

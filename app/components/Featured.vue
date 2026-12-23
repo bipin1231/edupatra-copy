@@ -64,23 +64,13 @@ defineProps<{ obj: Article | null }>()
           >
             <!-- provider="cloudflare" disabled: absolute media URLs -->
             <NuxtImg
-              v-if="obj.featureImage"
-              :src="obj.featureImage"
+              :src="obj.featureImage || generatedOgImagePath(obj.title, `/news/${obj.slug}`)"
               :alt="obj.title"
               class="max-h-52 object-cover w-full h-full hover:scale-105 transition-transform duration-300"
               width="700"
               height="400"
               loading="lazy"
             />
-            <img
-              v-else
-              :src="articleThumb(obj.title)"
-              :alt="obj.title"
-              class="max-h-52 object-cover w-full h-full hover:scale-105 transition-transform duration-300"
-              width="700"
-              height="400"
-              loading="lazy"
-            >
             <div
               v-if="obj.hasFeaturedContent"
               class="pointer-events-none absolute inset-0 flex items-center justify-center bg-neutral-950/30"

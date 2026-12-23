@@ -34,7 +34,16 @@ export async function getLatestNotices(db: DbType, limit: number) {
 }
 
 export async function getNoticeBySlug(db: DbType, slug: string) {
-  const [notice] = await db.select().from(notices).where(eq(notices.slug, slug)).limit(1)
+  const [notice] = await db.select({
+    id: notices.id,
+    title: notices.title,
+    slug: notices.slug,
+    content: notices.content,
+    published: notices.published,
+    bsDate: notices.bsDate,
+    thumbnail: notices.thumbnail,
+    createdAt: notices.createdAt,
+  }).from(notices).where(eq(notices.slug, slug)).limit(1)
   if (!notice || !notice.published) {
     return null
   }
@@ -75,9 +84,4 @@ export function getNoticesByTagSlugQuery(db: DbType, tagSlug: string) {
     .innerJoin(tags, eq(noticesToTags.tagId, tags.id))
     .where(and(eq(notices.published, true), eq(tags.slug, tagSlug)))
     .orderBy(desc(notices.createdAt))
-}
-
-export async function getNoticeTagBySlug(db: DbType, slug: string) {
-  const [tag] = await db.select().from(tags).where(eq(tags.slug, slug)).limit(1)
-  return tag ?? null
 }

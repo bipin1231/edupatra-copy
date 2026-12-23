@@ -2,6 +2,7 @@ import { articles, articlesToTags, tags } from '~~/server/db/schema'
 import { and, desc, eq, sql } from 'drizzle-orm'
 import { buildImageUrl, resolvePaginatedImageFields } from '#layers/base/server/utils/imageUrl'
 import { buildEntityCacheTags, setCachedResponseHeaders } from '#layers/article/server/utils/cacheTags'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -36,7 +37,7 @@ export default defineEventHandler(async (event) => {
     title: articles.title,
     slug: articles.slug,
     excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
+    featureImage: articleCardImageSql(),
     publishedAt: articles.publishedAt,
     byline: articles.byline,
     hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),

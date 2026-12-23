@@ -2,6 +2,7 @@ import type { H3Event } from 'h3'
 import { getCategoryIdsBySlugWithDescendants } from '#layers/base/server/utils/categoryTree'
 import { articles, articlesToCategories } from '~~/server/db/schema'
 import { and, desc, eq, inArray, sql } from 'drizzle-orm'
+import { articleCardImageSql } from '#layers/article/server/utils/articleCardImage'
 
 export async function fetchCategoryPage(event: H3Event, slug: string) {
   const db = useDb()
@@ -14,18 +15,21 @@ export async function fetchCategoryPage(event: H3Event, slug: string) {
     title: articles.title,
     slug: articles.slug,
     excerpt: articles.excerpt,
-    featureImage: articles.featureImage,
+    featureImage: articleCardImageSql(),
     publishedAt: articles.publishedAt,
     byline: articles.byline,
     hasFeaturedContent: sql<boolean>`nullif(btrim(${articles.featureContent}), '') is not null`.as('hasFeaturedContent'),
   })
     .from(articles)
-    .innerJoin(articlesToCategories, eq(articles.id, articlesToCategories.articleId))
+    // Semi-join: an article tagged with both the parent and a subcategory must appear once.
     .where(and(
       eq(articles.published, true),
-      inArray(articlesToCategories.categoryId, categoryData.ids),
+      inArray(articles.id, db
+        .select({ articleId: articlesToCategories.articleId })
+        .from(articlesToCategories)
+        .where(inArray(articlesToCategories.categoryId, categoryData.ids))),
     ))
-    .orderBy(desc(articles.publishedAt))
+    .orderBy(desc(articles.publishedAt), desc(articles.id))
 
   return {
     id: categoryData.category.id,

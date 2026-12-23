@@ -2,7 +2,6 @@ import type { MaybeRefOrGetter } from 'vue'
 import { toValue } from 'vue'
 
 const FALLBACK_DESCRIPTION = 'Edupatra का ताजा शिक्षा समाचार, लेख र सूचना'
-const FALLBACK_IMAGE = '/edupatra-logo.svg'
 
 export type PageJsonLdType =
   | 'WebPage'
@@ -15,6 +14,8 @@ export type PageSeoInput = {
   title?: string | null
   description?: string | null
   image?: string | null
+  /** Title drawn on the generated share card used when there is no image. Defaults to `title`. */
+  imageTitle?: string | null
   ogType?: 'website' | 'article'
   /** Defaults to WebPage. Skipped when ogType is article (NewsArticle JSON-LD is used instead). */
   jsonLdType?: PageJsonLdType
@@ -34,16 +35,28 @@ export function applyPageSeo(input: MaybeRefOrGetter<PageSeoInput>) {
   const route = useRoute()
   const appConfig = useAppConfig()
 
+  // Pages without an image share a generated title card (PNG, 1200x628) instead of the
+  // SVG logo, which Facebook, WhatsApp, X and LinkedIn do not show as a preview.
+  const uploadedImage = () => toValue(input).image?.trim() || undefined
+  const shareImage = () => {
+    const value = toValue(input)
+    const cardTitle = value.imageTitle?.trim() || value.title?.trim() || appConfig.siteName
+    return uploadedImage() || `${requestURL.origin}${generatedOgImagePath(cardTitle, route.path)}`
+  }
+
   useSeoMeta({
     title: () => toValue(input).title?.trim() || undefined,
     description: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
     ogTitle: () => toValue(input).title?.trim() || undefined,
     ogDescription: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
-    ogImage: () => toValue(input).image?.trim() || FALLBACK_IMAGE,
+    ogImage: shareImage,
+    ogImageType: () => uploadedImage() ? undefined : 'image/png',
+    ogImageWidth: () => uploadedImage() ? undefined : 1200,
+    ogImageHeight: () => uploadedImage() ? undefined : 628,
     ogType: () => toValue(input).ogType ?? 'website',
     twitterTitle: () => toValue(input).title?.trim() || undefined,
     twitterDescription: () => toValue(input).description?.trim() || FALLBACK_DESCRIPTION,
-    twitterCard: () => toValue(input).image?.trim() ? 'summary_large_image' : 'summary',
+    twitterCard: 'summary_large_image',
   })
 
   useHead({
@@ -54,7 +67,7 @@ export function applyPageSeo(input: MaybeRefOrGetter<PageSeoInput>) {
 
       const title = value.title?.trim()
       const description = value.description?.trim() || FALLBACK_DESCRIPTION
-      const image = value.image?.trim() || FALLBACK_IMAGE
+      const image = shareImage()
       const type = value.jsonLdType ?? 'WebPage'
       const pageUrl = new URL(route.path, requestURL.origin).href
 

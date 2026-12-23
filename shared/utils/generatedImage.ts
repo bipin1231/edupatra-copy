@@ -6,6 +6,13 @@
  * rendered and cached once by Cloudflare. URL signing is off (`ogImage.security.secret: false`).
  */
 
+/**
+ * Cache version of the card URLs. Cloudflare caches each card (and every resized copy) for days,
+ * including any drawn while rendering was broken. Bump this to make every cache fetch a fresh card.
+ * The renderer ignores the query, so only the cache key changes.
+ */
+const CARD_VERSION = 2
+
 function b64Encode(value: string) {
   let binary = ''
   for (const byte of new TextEncoder().encode(value)) {
@@ -24,11 +31,11 @@ function encodeTitle(title: string) {
     : encoded
 }
 
-/** e.g. `generatedOgImagePath(article.title, '/news/<slug>')` → `/_og/d/c_Article.takumi%2C….png` */
+/** e.g. `generatedOgImagePath(article.title, '/news/<slug>')` → `/_og/d/c_Article.takumi%2C….png?v=2` */
 export function generatedOgImagePath(title: string, pagePath: string) {
   const params = ['c_Article.takumi', `title_${encodeTitle(title.trim() ? title : 'Edupatra')}`]
   if (pagePath !== '/') {
     params.push(`p_${b64Encode(JSON.stringify(pagePath))}`)
   }
-  return `/_og/d/${params.join('%2C').replace(/\+/g, '%2B')}.png`
+  return `/_og/d/${params.join('%2C').replace(/\+/g, '%2B')}.png?v=${CARD_VERSION}`
 }
